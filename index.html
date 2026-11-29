@@ -1210,6 +1210,7 @@ function isCourse(c){ return /^B[12]-\d/.test(String(c.lesson||'')); }
 function shortLabel(c){
   const L = String(c.lessonLabel||''), id = String(c.lesson||'');
   if (isCourse(c)) return L.replace(' · Unterricht ', ' · U');
+  if (id.startsWith('mt/')) return L.replace('Modelltest ', 'MT').replace('Hören und Schreiben', 'Hören+Schreiben').replace('Sprachbausteine', 'Sprachb.').replace(' Teil ', ' ');
   if (id.startsWith('buch-')){
     const ch = (typeof BUCH!=='undefined' ? BUCH : []).find(x => 'buch-'+x.id===id);
     if (ch && ch.label) return (ch.book||'B2')+' · '+ch.label;
