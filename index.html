@@ -230,6 +230,21 @@ details.more.pr summary::before{content:none}
 details.more.pr summary::after{content:"▾";margin-left:auto;color:var(--muted);font-size:12px;transition:transform .2s}
 details.more.pr[open] summary::after{transform:rotate(180deg)}
 .pr-ic,.zer-ic{width:18px;height:18px;flex:none;display:block}
+details.sv{margin:14px 0 6px}
+details.sv>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;border-radius:10px;padding:10px 15px;font:700 15px var(--f-body);background:color-mix(in srgb,var(--muted) 10%,transparent);color:var(--ink)}
+details.sv>summary::-webkit-details-marker{display:none}
+details.sv>summary::after{content:"▾";margin-left:auto;color:var(--muted);font-size:12px;transition:transform .2s}
+details.sv[open]>summary::after{transform:rotate(180deg)}
+.sv-tip{margin:10px 0;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:14px;line-height:1.5}
+.sv-tip ul{margin:6px 0 0;padding-left:18px}.sv-tip li{margin:3px 0}
+.sv-gap{margin:10px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+.sv-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.sv-n{font:800 13px var(--f-body);background:var(--ink);color:var(--surface);border-radius:7px;padding:2px 8px}
+.sv-a{font:800 14px var(--f-body);color:#059669}[data-theme="dark"] .sv-a{color:#34d399}
+.sv-ctx{font:italic 400 16px/1.5 var(--f-word);color:var(--ink)}
+.sv-blank{font-style:normal;padding:0 5px;border-radius:5px;background:color-mix(in srgb,#059669 16%,transparent);color:inherit}
+.sv-why{margin-top:6px;font-size:14px;line-height:1.5}
+.sv-no{margin-top:4px;font-size:13px;line-height:1.5;color:var(--muted)}
 .items{display:flex;flex-direction:column;gap:7px;font-family:var(--f-word);font-size:16.5px;line-height:1.55;margin-top:10px}
 .it-ex{font-family:var(--f-word);font-style:italic;padding-left:12px;border-left:3px solid var(--line)}
 .it-rel::before{content:"→ ";color:var(--accent);font-weight:700}
@@ -1942,6 +1957,14 @@ function mtWsBox(scope, label){
     ${open ? `<div class="wl" style="margin-top:10px">${uniq(cs).map(c => `<div class="wl-row" style="--c:${STATUS[st(c)].c}"><div class="bar"></div><div><div class="w">${fmtWord(c.front)} <span class="mt-lv lv-${c.level.replace('+','p')}">${c.level}</span></div><div class="d">${fmt(c.def)}</div></div></div>`).join('')}</div>` : ''}
   </div>`;
 }
+function mtSolveHTML(v){
+  const gap = g => `<div class="sv-gap"><div class="sv-h"><span class="sv-n">${esc(g[0])}</span><span class="sv-a">${esc(g[2])} · ${fmt(g[3])}</span></div>
+    <div class="sv-ctx">„${fmt(g[1]).replace('___','<b class="sv-blank">'+fmt(g[3])+'</b>')}“</div>
+    <div class="sv-why">✅ ${fmt(g[4])}</div>${g[5]?`<div class="sv-no">✗ ${fmt(g[5])}</div>`:''}</div>`;
+  return `<details class="sv" open><summary><svg class="pr-ic" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3.5" fill="#059669"/><path d="M4.3 8.3l2.4 2.4 5-5.2" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${esc(v.title)}</span></summary>
+    <div class="sv-tip"><b>So gehst du vor</b><ul>${v.tip.map(t=>`<li>${fmt(t)}</li>`).join('')}</ul></div>
+    ${v.gaps.map(gap).join('')}${v.rest?`<p class="hint" style="margin:10px 2px 0">${fmt(v.rest)}</p>`:''}</details>`;
+}
 function renderMT(){
   const el = $('#mtArea'); if (!el) return;
   if (!MT.length){ el.innerHTML = '<div class="empty">Wird geladen …</div>'; return; }
@@ -1974,6 +1997,7 @@ function renderMT(){
   const back = s.parts.length===1 ? t.title : s.title, i = s.parts.indexOf(p), sc = t.id+'/'+s.id+'/'+p.id;
   el.innerHTML = `<div class="g-head"><button class="btn" data-mtup>← ${esc(back)}</button><h1>${esc(p.title)}</h1></div>
     ${mtWsBox(sc, p.title)}
+    ${p.solve? mtSolveHTML(p.solve) : ''}
     <div class="mt-nav">${i>0?`<button class="btn" data-mtp="${s.parts[i-1].id}">← ${esc(s.parts[i-1].title)}</button>`:'<span></span>'}${i<s.parts.length-1?`<button class="btn" data-mtp="${s.parts[i+1].id}">${esc(s.parts[i+1].title)} →</button>`:''}</div>`;
 }
 document.addEventListener('click', e => {
