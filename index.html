@@ -235,6 +235,7 @@ details.sv>summary{list-style:none;cursor:pointer;display:flex;align-items:cente
 details.sv>summary::-webkit-details-marker{display:none}
 details.sv>summary::after{content:"▾";margin-left:auto;color:var(--muted);font-size:12px;transition:transform .2s}
 details.sv[open]>summary::after{transform:rotate(180deg)}
+.sx-sug{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
 .sv-tip{margin:10px 0;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:14px;line-height:1.5}
 .sv-tip ul{margin:6px 0 0;padding-left:18px}.sv-tip li{margin:3px 0}
 .sv-gap{margin:10px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
@@ -1869,6 +1870,9 @@ function renderProfil(){
 }
 document.addEventListener('input', e => { if (e.target.id==='pfName'){ PROF.name = e.target.value.slice(0,30); PROF.t = Date.now(); updateProfBtn(); const av = document.querySelector('.pf-av'); if (av) av.textContent = PROF.name.trim()? PROF.name.trim()[0].toUpperCase() : '👤'; persist(); } });
 document.addEventListener('click', e => {
+  const sg = e.target.closest('[data-sxsug]');
+  if (sg){ const box = sg.closest('[id^="sxRes"]'); const inp = box && document.getElementById(box.id.replace('Res', ''));
+    if (inp){ inp.value = sg.dataset.sxsug; inp.dispatchEvent(new Event('input', {bubbles: true})); inp.focus(); } return; }
   const r = e.target.closest('[data-pfrange]'); if (r){ pfRange = r.dataset.pfrange; renderProfil(); return; }
   const zt = e.target.closest('[data-zer]'); if (zt && currentView()==='profil'){ PROF.zer = zt.dataset.zer==='1'; PROF.t = Date.now(); persist(); if (PROF.zer) loadZER(); renderProfil(); return; }
   const lg = e.target.closest('[data-lang]'); if (lg && currentView()==='profil'){ PROF.lang = lg.dataset.lang; PROF.t = Date.now(); persist(); loadTR(); renderProfil(); return; } // TR: Sprache wählen
@@ -2052,9 +2056,29 @@ function sxRun(q){
   other.sort((a, b) => SX_ORDER.indexOf(a[2])-SX_ORDER.indexOf(b[2]));
   return {word, other, hits: [...word, ...other].map(x => x[0])};
 }
+let SX_VOCAB = null;
+function sxLev(a, b, max){
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev = Array.from({length: b.length + 1}, (_, j) => j);
+  for (let i = 1; i <= a.length; i++){
+    const cur = [i]; let best = i;
+    for (let j = 1; j <= b.length; j++){ cur[j] = Math.min(prev[j] + 1, cur[j-1] + 1, prev[j-1] + (a[i-1] === b[j-1] ? 0 : 1)); best = Math.min(best, cur[j]); }
+    if (best > max) return max + 1; prev = cur;
+  }
+  return prev[b.length];
+}
+function sxSuggest(q){
+  if (!SX_VOCAB){ SX_VOCAB = new Map();
+    for (const {c} of sxAll()) for (const w of plainT(c.front).split(/[\s,/()+.;:!?„“"-]+/)) if (w.length >= 4 && /^[A-Za-zÄÖÜäöüß]+$/.test(w)) { const f = fold(w); if (!SX_VOCAB.has(f)) SX_VOCAB.set(f, w); } }
+  const fq = fold(q.trim()); if (fq.length < 4 || /\s/.test(fq)) return [];
+  const max = fq.length <= 6 ? 1 : 2, out = [];
+  for (const [f, w] of SX_VOCAB){ const d = sxLev(fq, f, max); if (d <= max) out.push([d, w]); }
+  return out.sort((a, b) => a[0] - b[0]).slice(0, 4).map(x => x[1]);
+}
 function sxHTML(q, scope){
   const {word, other, hits} = sxRun(q); sxHits = hits; sxBack = (scope==='buch'||scope==='bcat') ? 'buch' : scope==='mt' ? 'modell' : 'wortschatz';
-  if (!hits.length) return `<div class="sx-empty">Nichts gefunden für „${esc(q)}“.</div>`;
+  if (!hits.length){ const sug = sxSuggest(q);
+    return `<div class="sx-empty">Nichts gefunden für „${esc(q)}“.${sug.length ? `<div class="sx-sug">Meintest du: ${sug.map(w => `<button class="chip" data-sxsug="${esc(w)}">${esc(w)}</button>`).join(' ')}</div>` : ''}</div>`; }
   let i = 0;
   const row = ([c, [where, t], g]) => `<button class="wl-row sx-row" data-sx="${i++}" style="--c:${STATUS[st(c)].c}"><div class="bar"></div><div><div class="w">${fmtWord(c.front)}${where==='Wort' ? '' : ` <span class="sx-where">${where}</span>`}</div>
        <div class="d">${where==='Wort' ? esc(plainT(c.def||'').slice(0,110)) : sxMark(t, q)}</div><div class="sx-src">${esc(c.lessonLabel||g)}</div></div></button>`;
