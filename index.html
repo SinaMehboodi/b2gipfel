@@ -255,6 +255,8 @@ details.sv[open]>summary::after{transform:rotate(180deg)}
 .swipe-hint{position:absolute;top:50%;transform:translateY(-50%);font-weight:800;font-size:15px;padding:8px 12px;border-radius:10px;opacity:0;pointer-events:none;z-index:3}
 .answer{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:720px;margin:18px auto 0}
 .answer button{border:1.5px solid var(--c);background:var(--surface);color:var(--c);border-radius:14px;padding:13px 8px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;transition:background .12s,transform .1s}
+.answer .ivl{font-size:11px;font-weight:600;opacity:.75;line-height:1}
+.answer .ivl:empty{display:none}
 .answer button:hover{background:var(--cb)}
 .answer button:active{transform:scale(.97)}
 .answer button kbd{font:600 11px var(--f-body);opacity:.65}
@@ -761,7 +763,7 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
       <div class="panel">
         <div class="ws-h"><h1>Wortschatz aus dem Unterricht</h1><button class="btn primary" id="wNew">▶ Neue Wörter</button></div>
         <div class="stackbar" id="totalBar" role="img" aria-label="Lernstand"></div>
-        <button class="pile smart sbar" id="pSmart" data-pile="smart"><span><span class="l"><span class="emo">🔁</span> Smarte Wiederholung</span><br><small>Erst 😕, dann 🤔, dann Altes</small></span><span class="n" id="nSmart">0</span></button>
+        <button class="pile smart sbar" id="pSmart" data-pile="smart"><span><span class="l"><span class="emo">🔁</span> Smarte Wiederholung</span><br><small>Heute fällig: 😕 · 🤔 · ✅</small></span><span class="n" id="nSmart">0</span></button>
         <div class="b-secs st" id="totalLegend" style="border:0;padding:0;margin-top:8px"></div>
         <div class="legend-colors" style="margin-top:14px">Farben wie im Unterricht: <span class="hl akk">AKK</span><span class="hl dat">DAT</span><span class="hl gen">GEN</span><span class="hl rede">Redemittel</span></div>
         <div class="today">
@@ -806,9 +808,9 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
       </div>
       <button class="btn primary flipbtn" id="flipBtn">Umdrehen <span style="opacity:.7;font-weight:400">(Leertaste)</span></button>
       <div class="answer" id="answer" hidden>
-        <button data-s="x" style="--c:var(--bad);--cb:var(--bad-bg)"><span class="emo">😕</span> Weiß ich nicht<kbd>1</kbd></button>
-        <button data-s="u" style="--c:var(--mid);--cb:var(--mid-bg)"><span class="emo">🤔</span> Unsicher<kbd>2</kbd></button>
-        <button data-s="k" style="--c:var(--ok);--cb:var(--ok-bg)"><span class="emo">✅</span> Kann ich<kbd>3</kbd></button>
+        <button data-s="x" style="--c:var(--bad);--cb:var(--bad-bg)"><span class="emo">😕</span> Weiß ich nicht<small class="ivl" id="ivlx"></small><kbd>1</kbd></button>
+        <button data-s="u" style="--c:var(--mid);--cb:var(--mid-bg)"><span class="emo">🤔</span> Unsicher<small class="ivl" id="ivlu"></small><kbd>2</kbd></button>
+        <button data-s="k" style="--c:var(--ok);--cb:var(--ok-bg)"><span class="emo">✅</span> Kann ich<small class="ivl" id="ivlk"></small><kbd>3</kbd></button>
       </div>
       <div class="navrow">
         <button class="btn ghost" id="prevCard">← Zurück</button>
@@ -1055,13 +1057,38 @@ function bar(o, total){
 function uniq(cards){ const s = new Set(); return cards.filter(c => s.has(c.key) ? false : (s.add(c.key), true)); }
 function visibleLessons(){ return LESSONS.filter(l => level==='all' || l.level===level); }
 
-function smartQueue(src){
-  const now = Date.now(), week = 6*864e5;
-  const all = uniq(src || CARDS);
-  const x = all.filter(c => st(c)==='x'), u = all.filter(c => st(c)==='u');
-  const old = all.filter(c => st(c)==='k' && now - (P[c.key].t||0) > week);
-  return [...shuffle(x), ...shuffle(u), ...shuffle(old)].slice(0, 40);
+/* ---------- Wiederholung mit wachsenden Abständen (wie Anki) ----------
+   Kann ich: Stufe +1 → 2, 5, 12, 30, 60, 120 Tage
+   Unsicher: Stufe −1, morgen wieder · Weiß ich nicht: Stufe 0, sofort wieder */
+const SRS_DAYS = [2, 5, 12, 30, 60, 120], DAY = 864e5;
+const SRS_MIG = Date.UTC(2026, 10, 30);   // alte grüne Karten: Stufe 3, verteilt auf 3–21 Tage
+function hashKey(k){ let h = 0; for (let i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) | 0; return Math.abs(h); }
+function levelOf(p){ return p && typeof p.g === 'number' ? p.g : (p && p.s === 'k' ? 3 : 0); }
+function dueOf(key, p){
+  p = p || P[key]; if (!p || !p.s) return 0;
+  if (typeof p.due === 'number') return p.due;
+  if (p.s === 'k') return SRS_MIG + (3 + hashKey(key) % 19) * DAY;
+  if (p.s === 'u') return (p.t || 0) + DAY;
+  return 0;
 }
+function schedule(s, before){
+  const now = Date.now(), g0 = before && before.s ? levelOf(before) : 0;
+  if (s === 'x') return {g: 0, due: now};
+  if (s === 'u') return {g: Math.max(0, g0 - 1), due: now + DAY - 2*3600e3};
+  // Kann ich: nur aufsteigen, wenn die Karte fällig war (oder neu/nicht grün) – sonst Termin behalten
+  if (before && before.s === 'k' && before.due && now < before.due - 12*3600e3) return {g: g0, due: before.due};
+  const g = Math.min(SRS_DAYS.length, g0 + 1);
+  return {g, due: now + SRS_DAYS[g - 1] * DAY - 2*3600e3};
+}
+function isDue(c, now){ return st(c) !== 'new' && dueOf(c.key) <= now; }
+function smartAll(src){
+  const now = Date.now(), all = uniq(src || CARDS);
+  const x = all.filter(c => st(c)==='x');
+  const u = all.filter(c => st(c)==='u' && isDue(c, now));
+  const k = all.filter(c => st(c)==='k' && isDue(c, now)).sort((a, b) => dueOf(a.key) - dueOf(b.key));
+  return [...shuffle(x), ...shuffle(u), ...k];
+}
+function smartQueue(src){ return smartAll(src).slice(0, 40); }
 const NEW_PER_RUN = 10;
 // Neue (noch nie bewertete) Karten, ab dem ersten Unterricht mit neuen Wörtern
 function newQueue(src, n=NEW_PER_RUN){
@@ -1089,7 +1116,7 @@ function renderOverview(){
   if (!DAYS[todayKey()]) d.setDate(d.getDate()-1);
   for(;;){ const k = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); if (DAYS[k]) { streak++; d.setDate(d.getDate()-1);} else break; }
   $('#tStreak').textContent = streak;
-  const sq = smartQueue().length; $('#nSmart').textContent = sq; $('#pSmart').disabled = !sq;
+  const sq = smartAll().length; $('#nSmart').textContent = sq; $('#pSmart').disabled = !sq;
   $('#wNew').disabled = !o.new; $('#wNew').textContent = '▶ Neue Wörter'+(o.new?' ('+o.new+')':'');
 
   $('#lvlTabs').innerHTML = ['B2','B1+'].map(lv => { const ls = LESSONS.filter(l => l.level===lv); const o = counts(CARDS.filter(c => c.level===lv));
@@ -1294,13 +1321,22 @@ function renderCard(){
   $('#prevCard').disabled = S.i===0;
   $('#faceBack').scrollTop = 0;
 }
-function flip(){ if(!S) return; S.flipped = !S.flipped; $('#flip').classList.toggle('flipped', S.flipped); $('#flipBtn').hidden = S.flipped; $('#answer').hidden = !S.flipped; }
+function fmtIvl(ms){ const d = Math.round(ms / DAY); if (d < 1) return 'gleich wieder'; if (d === 1) return 'morgen'; if (d < 30) return 'in '+d+' Tagen'; const m = Math.round(d/30); return m===1 ? 'in 1 Monat' : 'in '+m+' Monaten'; }
+function updateIvl(){
+  if (!S) return; const c = S.cards[S.i]; if (!c) return; const prev = P[c.key] || {};
+  const before = (S.g0 && S.g0[S.i]) || {g: prev.g, due: prev.s ? dueOf(c.key, prev) : 0, s: prev.s};
+  const now = Date.now();
+  for (const k of ['x','u','k']){ const el = document.getElementById('ivl'+k); if (el) el.textContent = fmtIvl(schedule(k, before).due - now + 2*3600e3); }
+}
+function flip(){ if(!S) return; S.flipped = !S.flipped; if (S.flipped) updateIvl(); $('#flip').classList.toggle('flipped', S.flipped); $('#flipBtn').hidden = S.flipped; $('#answer').hidden = !S.flipped; }
 function rate(s){
   if (!S) return;
   const c = S.cards[S.i];
   const prev = P[c.key] || {};
   const firstThisSession = S.results[S.i]===undefined;
-  P[c.key] = {...prev, s, t:Date.now(), n:(prev.n||0)+(firstThisSession?1:0), w:(prev.w||0)+(s==='x'&&firstThisSession?1:0)};
+  S.g0 = S.g0 || {}; if (firstThisSession) S.g0[S.i] = {g: prev.g, due: prev.s ? dueOf(c.key, prev) : 0, s: prev.s};
+  const sch = schedule(s, S.g0[S.i]);
+  P[c.key] = {...prev, s, t:Date.now(), n:(prev.n||0)+(firstThisSession?1:0), w:(prev.w||0)+(s==='x'&&firstThisSession?1:0), g:sch.g, due:sch.due};
   if (firstThisSession){ const k = todayKey(); DAYS[k] = (DAYS[k]||0)+1; }
   S.results[S.i] = s;
   persist();
@@ -1639,15 +1675,15 @@ const bookAll = () => BUCH.flatMap(bookCards);
 const PILES = [['x','Weiß ich nicht','--bad'],['u','Unsicher','--mid'],['b','Markiert','--mark'],['k','Kann ich','--ok']];
 const pileFilter = (cs, p) => !p ? cs : cs.filter(c => p==='b' ? marked(c) : p==='new' ? st(c)==='new' : st(c)===p);
 function pilesHTML(cs, attr){
-  const o = counts(cs), sq = smartQueue(cs).length;
-  return `<div class="pile-grid"><button class="pile smart" ${attr}="smart" ${sq?'':'disabled'}><span><span class="l"><span class="emo">🔁</span> Smarte Wiederholung</span><br><small>Erst 😕, dann 🤔, dann Altes</small></span><span class="n">${sq}</span></button>
+  const o = counts(cs), sq = smartAll(cs).length;
+  return `<div class="pile-grid"><button class="pile smart" ${attr}="smart" ${sq?'':'disabled'}><span><span class="l"><span class="emo">🔁</span> Smarte Wiederholung</span><br><small>Heute fällig: 😕 · 🤔 · ✅</small></span><span class="n">${sq}</span></button>
     ${PILES.map(([p,l,c]) => `<button class="pile" ${attr}="${p}" style="--c:var(${c})" ${o[p]?'':'disabled'}><span class="n">${o[p]}</span><span class="l"><span class="emo">${EMO[p]}</span> ${l}</span></button>`).join('')}</div>`;
 }
-const smartBar = (attr, n) => `<button class="pile smart sbar" ${attr} ${n?'':'disabled'}><span><span class="l"><span class="emo">🔁</span> Smarte Wiederholung</span><br><small>Erst 😕, dann 🤔, dann Altes</small></span><span class="n">${n}</span></button>`;
+const smartBar = (attr, n) => `<button class="pile smart sbar" ${attr} ${n?'':'disabled'}><span><span class="l"><span class="emo">🔁</span> Smarte Wiederholung</span><br><small>Heute fällig: 😕 · 🤔 · ✅</small></span><span class="n">${n}</span></button>`;
 const bScope = () => bCat ? BUCH.filter(ch => !!ch.label === (bCat==='anh')).sort((x, y) => !!x.book - !!y.book).flatMap(ch => bookCards(ch)) : bookAll();
 const bScopeName = () => bCat==='kap' ? 'Linie B2 · alle Kapitel' : bCat==='anh' ? 'Linie B2 · Anhang' : 'Linie B2';
 function bWsBox(cs, label){
-  const o = counts(cs), sq = smartQueue(cs).length;
+  const o = counts(cs), sq = smartAll(cs).length;
   const chips = PILES.map(([p,l]) => [p,EMO[p],l,o[p]])
     .map(([p,e,l,n]) => `<button class="chip" data-bpile="${p}" ${n?'':'disabled'}>${e} ${l} <b>${n}</b></button>`).join('');
   return `<div class="mt-ws">
@@ -1708,7 +1744,7 @@ function renderBuch(){
   $('#buchArea').innerHTML = `<div class="g-head"><button class="btn" id="bBack">← ${bCat==='anh'?'Anhang':'Kapitel'}</button><h1>${ch.label? esc(ch.title) : chName(ch)+': '+esc(ch.title||'')}</h1></div>
     <div class="mt-ws"><div class="mt-ws-h"><div><div class="lbl">📚 Wortschatz · ${esc(chName(ch))}</div><b>${uniq(all).length} Wörter</b><div class="hint">${counts(all).k} gekonnt</div></div>
       <div class="mt-ws-b">${bStatus ? `<button class="btn primary" id="bStudy" ${cs.length?'':'disabled'}>▶ Auswahl lernen (${cs.length})</button>` : newBtn('id="bNew"', newAll(inSec).length)}</div></div>
-      <span class="minibar">${bar(counts(all), counts(all).total)}</span>${smartBar('id="bSmart"', smartQueue(inSec).length)}${secBtns}${stBtns}</div>
+      <span class="minibar">${bar(counts(all), counts(all).total)}</span>${smartBar('id="bSmart"', smartAll(inSec).length)}${secBtns}${stBtns}</div>
     ${cs.length? '' : '<div class="empty">Keine Karten in diesem Stapel.</div>'}
     <div class="wl">${cs.map(c => `<div class="wl-row" style="--c:${STATUS[st(c)].c}"><div class="bar"></div><div><div class="w">${fmtWord(c.front)}</div><div class="d">${fmt(c.def)}</div>${c.forms? `<div class="src">${esc(c.pres? c.pres+' · ':'')}${esc(c.forms[1])} · ${esc(c.forms[2])}</div>`:''}</div></div>`).join('')}</div>`;
 }
@@ -1956,7 +1992,7 @@ function mtWsBox(scope, label){
     <div class="mt-ws-h"><div><div class="lbl">📚 Wortschatz · ${esc(label)}</div><b>${cs.length} Wörter</b><div class="hint">${o.k} gekonnt</div></div>
       <div class="mt-ws-b"><button class="btn" data-mtwsl>${open?'Liste zu':'Wörter'}</button>${newBtn('data-mtlearn', o.new)}</div></div>
     <span class="minibar">${bar(o, o.total)}</span>
-    ${smartBar('data-mtpile="smart"', smartQueue(cs).length)}
+    ${smartBar('data-mtpile="smart"', smartAll(cs).length)}
     <div class="b-secs st" style="border:0;padding:0;margin-top:8px">${chips}</div>
     ${open ? `<div class="wl" style="margin-top:10px">${uniq(cs).map(c => `<div class="wl-row" style="--c:${STATUS[st(c)].c}"><div class="bar"></div><div><div class="w">${fmtWord(c.front)} <span class="mt-lv lv-${c.level.replace('+','p')}">${c.level}</span></div><div class="d">${fmt(c.def)}</div></div></div>`).join('')}</div>` : ''}
   </div>`;
