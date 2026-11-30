@@ -975,20 +975,20 @@ function hl(h){
   const C = {'':'akk','':'dat','':'gen','':'rede'};
   let color = null, bold = false, cur = '', out = '', ws = '';
   const want = () => [color ? 'hl '+color : '', bold ? 'b' : ''].join(' ').trim();
-  let inTag = false;
-  for (const ch of h){
-    if (ch===''){ color = null; continue; }
+  // case pills (HTML from fmt) are atomic: close any open style span before them, copy them unchanged
+  for (const part of h.split(/(<span class="case [A-Z]+">[A-Z]+<\/span>)/)){
+   if (part.startsWith('<span class="case ')){ if (cur) out += '</span>'; cur = ''; out += ws + part; ws = ''; continue; }
+   for (const ch of part){
+    if (ch==='\ue000'){ color = null; continue; }
     if (C[ch]){ color = C[ch]; continue; }
-    if (ch===''){ bold = true; continue; }
-    if (ch===''){ bold = false; continue; }
-    if (inTag || ch==='<'){ // HTML from fmt (e.g. case pills) passes through unchanged
-      if (ch==='<') inTag = true; else if (ch==='>') inTag = false;
-      out += ws; ws = ''; out += ch; continue; }
+    if (ch==='\ue005'){ bold = true; continue; }
+    if (ch==='\ue006'){ bold = false; continue; }
     if (/\s/.test(ch)){ ws += ch; continue; }
     const w = want();
     if (w !== cur){ if (cur) out += '</span>'; out += ws; ws = ''; if (w) out += '<span class="'+w+'">'; cur = w; }
     else { out += ws; ws = ''; }
     out += ch;
+   }
   }
   if (cur) out += '</span>';
   return out + ws;
