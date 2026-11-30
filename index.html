@@ -236,16 +236,19 @@ details.sv>summary::-webkit-details-marker{display:none}
 details.sv>summary::after{content:"▾";margin-left:auto;color:var(--muted);font-size:12px;transition:transform .2s}
 details.sv[open]>summary::after{transform:rotate(180deg)}
 .sx-sug{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
-#aud{position:relative;margin:2px auto 8px;width:min(560px,calc(100% - 16px));background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.14);padding:6px 8px;display:flex;align-items:center;gap:6px}
+#aud{flex:1 1 auto;min-width:0;height:46px;box-sizing:border-box;display:flex;align-items:center;gap:4px;padding:3px 6px 3px 4px;border:1.5px solid color-mix(in srgb,#7c5cc4 55%,var(--line));border-radius:14px;background:color-mix(in srgb,#7c5cc4 7%,var(--surface))}
 #aud[hidden]{display:none}
-body.aud-on main, body.aud-on > .view, body.aud-on #app{scroll-margin-top:70px}
-#aud button{border:0;background:none;color:var(--ink);font:700 13px var(--f-body);padding:6px 5px;cursor:pointer;flex:none}
-#aud .aud-play{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--surface);font-size:14px;padding:0}
-.aud-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
-.aud-t{font:700 12px var(--f-body);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;justify-content:space-between;gap:6px}
+body.aud-on .top .brand .bname{display:none}
+body.aud-on .top .sync{display:none}
+#aud button{border:0;background:none;color:var(--ink);font:700 12.5px var(--f-body);padding:4px 3px;cursor:pointer;flex:none;line-height:1}
+#aud .aud-play{width:34px;height:34px;border-radius:50%;background:#7c5cc4;color:#fff;font-size:13px;padding:0}
+.aud-mid{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.aud-t{font:700 11.5px var(--f-body);color:var(--ink);white-space:nowrap;display:flex;justify-content:space-between;gap:4px;overflow:hidden}
+#audTitle{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .aud-tm{font:600 11px var(--f-body);color:var(--muted);font-variant-numeric:tabular-nums;flex:none}
-#audSeek{width:100%;margin:0;height:16px;accent-color:#7c5cc4}
-#aud .aud-x{color:var(--muted)}
+#audSeek{width:100%;margin:0;height:14px;accent-color:#7c5cc4}
+#aud .aud-x{color:var(--muted);font-size:14px}
+@media (max-width:480px){ body.aud-on .top .brand{display:none} #audFwd,#audRate{display:none} }
 .aud-box{margin:12px 0;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .aud-box .aud-h{flex:1 1 100%;font:700 15px var(--f-body);color:var(--ink);display:flex;align-items:center;gap:8px}
 .aud-box small{flex:1 1 100%;color:var(--muted);font-size:12.5px;line-height:1.4}
@@ -758,6 +761,16 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#wortschatz" style="text-decoration:none;color:inherit"><svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"> <defs> <linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#10b981"/><stop offset=".55" stop-color="#059669"/><stop offset="1" stop-color="#0d9488"/> </linearGradient> <linearGradient id="lgm" x1="0" y1="0" x2="0" y2="1"> <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d1fae5"/> </linearGradient> </defs> <rect width="512" height="512" rx="116" fill="url(#lgbg)"/> <circle cx="150" cy="150" r="38" fill="#fde68a" opacity=".9"/> <path d="M60 410 L190 220 L240 285 L300 160 L452 410 Z" fill="url(#lgm)"/> <path d="M300 160 L338 222 L318 214 L300 236 L282 212 L262 222 Z" fill="#059669" opacity=".18"/> <path d="M300 160 V78" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/> <path d="M306 80 L378 100 L306 122 Z" fill="#f59e0b"/> <path d="M60 410 H452" stroke="#ffffff" stroke-width="0"/> </svg><span class="bname">B2-Gipfel<small>Wortschatz · Grammatik · Prüfung</small></span></a>
+  <div id="aud" hidden>
+  <audio id="audEl" preload="metadata"></audio>
+  <button id="audBack" aria-label="10 Sekunden zurück">↺10</button>
+  <button id="audPlay" class="aud-play" aria-label="Abspielen">▶</button>
+  <button id="audFwd" aria-label="10 Sekunden vor">10↻</button>
+  <div class="aud-mid"><div class="aud-t"><span id="audTitle">Hörtexte</span><span class="aud-tm"><span id="audCur">0:00</span> / <span id="audDur">0:00</span></span></div>
+    <input type="range" id="audSeek" min="0" max="1000" value="0" aria-label="Position"></div>
+  <button id="audRate" aria-label="Geschwindigkeit">1×</button>
+  <button class="aud-x" id="audClose" aria-label="Player schließen">✕</button>
+</div>
   <nav class="tabs" aria-label="Bereiche">
     <a href="#wortschatz" data-nav="wortschatz">Wortschatz</a>
     <a href="#buch" data-nav="buch">Linie B2</a>
@@ -768,17 +781,7 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
   <a class="prof-btn" id="profBtn" href="#profil" aria-label="Profil" title="Profil"><span class="ring"></span><span class="ini" id="profIni">👤</span></a>
   <button class="theme-btn" id="themeBtn" type="button" aria-label="Hell / Dunkel umschalten" title="Hell / Dunkel"><span class="t-sun">☀️</span><span class="t-moon">🌙</span></button>
   <div class="sync" id="sync" title="Speicherort deines Lernstands"><i></i><span id="syncText">Auf diesem Gerät</span></div>
-</div><div id="aud" hidden>
-  <audio id="audEl" preload="metadata"></audio>
-  <button id="audBack" aria-label="10 Sekunden zurück">↺10</button>
-  <button id="audPlay" class="aud-play" aria-label="Abspielen">▶</button>
-  <button id="audFwd" aria-label="10 Sekunden vor">10↻</button>
-  <div class="aud-mid"><div class="aud-t"><span id="audTitle">Hörtexte</span><span class="aud-tm"><span id="audCur">0:00</span> / <span id="audDur">0:00</span></span></div>
-    <input type="range" id="audSeek" min="0" max="1000" value="0" aria-label="Position"></div>
-  <button id="audRate" aria-label="Geschwindigkeit">1×</button>
-  <button class="aud-x" id="audClose" aria-label="Player schließen">✕</button>
-</div>
-</header>
+</div></header>
 
 <main class="wrap">
   <!-- OVERVIEW -->
@@ -2480,7 +2483,7 @@ async function audOpen(id){
     const pos = +(localStorage.getItem('b2g-audpos-'+id)||0);
     el.addEventListener('loadedmetadata', () => { if (pos && pos < el.duration - 3) el.currentTime = pos; }, {once:true});
   }
-  $('#audTitle').textContent = '🎧 '+(t ? t.title.replace('Modelltest ','MT') : '')+' · Hören';
+  $('#audTitle').textContent = (t ? t.title.replace('Modelltest ','MT') : '')+' · Hören';
   $('#aud').hidden = false; document.body.classList.add('aud-on');
   try{ await el.play(); }catch(e){}
   if ('mediaSession' in navigator){ try{ navigator.mediaSession.metadata = new MediaMetadata({title:(t?t.title:'')+' · Hörtexte', artist:'B2-Gipfel'});
