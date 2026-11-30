@@ -236,6 +236,20 @@ details.sv>summary::-webkit-details-marker{display:none}
 details.sv>summary::after{content:"▾";margin-left:auto;color:var(--muted);font-size:12px;transition:transform .2s}
 details.sv[open]>summary::after{transform:rotate(180deg)}
 .sx-sug{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+#aud{position:relative;margin:2px auto 8px;width:min(560px,calc(100% - 16px));background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.14);padding:6px 8px;display:flex;align-items:center;gap:6px}
+#aud[hidden]{display:none}
+body.aud-on main, body.aud-on > .view, body.aud-on #app{scroll-margin-top:70px}
+#aud button{border:0;background:none;color:var(--ink);font:700 13px var(--f-body);padding:6px 5px;cursor:pointer;flex:none}
+#aud .aud-play{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--surface);font-size:14px;padding:0}
+.aud-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.aud-t{font:700 12px var(--f-body);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;justify-content:space-between;gap:6px}
+.aud-tm{font:600 11px var(--f-body);color:var(--muted);font-variant-numeric:tabular-nums;flex:none}
+#audSeek{width:100%;margin:0;height:16px;accent-color:#7c5cc4}
+#aud .aud-x{color:var(--muted)}
+.aud-box{margin:12px 0;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.aud-box .aud-h{flex:1 1 100%;font:700 15px var(--f-body);color:var(--ink);display:flex;align-items:center;gap:8px}
+.aud-box small{flex:1 1 100%;color:var(--muted);font-size:12.5px;line-height:1.4}
+.aud-box label.btn{cursor:pointer}
 .sv-tip{margin:10px 0;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:14px;line-height:1.5}
 .sv-tip ul{margin:6px 0 0;padding-left:18px}.sv-tip li{margin:3px 0}
 .sv-gap{margin:10px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
@@ -754,7 +768,17 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
   <a class="prof-btn" id="profBtn" href="#profil" aria-label="Profil" title="Profil"><span class="ring"></span><span class="ini" id="profIni">👤</span></a>
   <button class="theme-btn" id="themeBtn" type="button" aria-label="Hell / Dunkel umschalten" title="Hell / Dunkel"><span class="t-sun">☀️</span><span class="t-moon">🌙</span></button>
   <div class="sync" id="sync" title="Speicherort deines Lernstands"><i></i><span id="syncText">Auf diesem Gerät</span></div>
-</div></header>
+</div><div id="aud" hidden>
+  <audio id="audEl" preload="metadata"></audio>
+  <button id="audBack" aria-label="10 Sekunden zurück">↺10</button>
+  <button id="audPlay" class="aud-play" aria-label="Abspielen">▶</button>
+  <button id="audFwd" aria-label="10 Sekunden vor">10↻</button>
+  <div class="aud-mid"><div class="aud-t"><span id="audTitle">Hörtexte</span><span class="aud-tm"><span id="audCur">0:00</span> / <span id="audDur">0:00</span></span></div>
+    <input type="range" id="audSeek" min="0" max="1000" value="0" aria-label="Position"></div>
+  <button id="audRate" aria-label="Geschwindigkeit">1×</button>
+  <button class="aud-x" id="audClose" aria-label="Player schließen">✕</button>
+</div>
+</header>
 
 <main class="wrap">
   <!-- OVERVIEW -->
@@ -2024,6 +2048,7 @@ function renderMT(){
   if (!s){
     el.innerHTML = `<div class="g-head"><button class="btn" data-mtup>← Modelltests</button><h1>${esc(t.title)}</h1></div>
       ${mtWsBox(t.id, t.title)}
+      <div id="audBox" data-test="${t.id}">${audBoxHTML(t)}</div>
       <div class="g-grid">${t.sections.map(x => tile(`data-mts="${x.id}"`, `${x.emo} ${x.parts.length>1? x.parts.length+' Teile':'1 Teil'}`, x.title, t.id+'/'+x.id)).join('')}</div>`;
     return;
   }
@@ -2422,6 +2447,77 @@ async function boot(){
     let reloaded = false; navigator.serviceWorker.addEventListener('controllerchange', () => { if (reloaded || S) return; reloaded = true; location.reload(); }); }
 }
 boot();
+
+/* ---------- Hörtexte: eigene Audiodatei, nur auf diesem Gerät (IndexedDB) ---------- */
+const AUD_DB = 'b2g-audio';
+function audDb(){ return new Promise((res, rej) => { const r = indexedDB.open(AUD_DB, 1); r.onupgradeneeded = () => r.result.createObjectStore('f'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+async function audGet(id){ try{ const db = await audDb(); return await new Promise(res => { const q = db.transaction('f').objectStore('f').get(id); q.onsuccess = () => res(q.result||null); q.onerror = () => res(null); }); }catch(e){ return null; } }
+async function audPut(id, v){ const db = await audDb(); return new Promise((res, rej) => { const tx = db.transaction('f','readwrite'); tx.objectStore('f').put(v, id); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); }
+async function audDel(id){ const db = await audDb(); return new Promise(res => { const tx = db.transaction('f','readwrite'); tx.objectStore('f').delete(id); tx.oncomplete = res; tx.onerror = res; }); }
+const AUD_META = {}; let audCur = null, audUrl = null;
+const fmtT = x => { x = Math.max(0, Math.floor(x||0)); return Math.floor(x/60)+':'+String(x%60).padStart(2,'0'); };
+function audBoxHTML(t){
+  const m = AUD_META[t.id];
+  if (m === undefined){ audGet(t.id).then(v => { AUD_META[t.id] = v ? {name:v.name, size:v.blob.size} : null; const b = document.getElementById('audBox'); if (b && b.dataset.test===t.id) b.innerHTML = audBoxHTML(t); }); return ''; }
+  const ic = '<svg class="pr-ic" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3.5" fill="#7c5cc4"/><path d="M5 10.5V6.2l6-1.4v4.4" stroke="#fff" stroke-width="1.1" fill="none"/><circle cx="4.4" cy="10.6" r="1.4" fill="#fff"/><circle cx="10.4" cy="9.3" r="1.4" fill="#fff"/></svg>';
+  if (!m) return `<div class="aud-box"><div class="aud-h">${ic}<span>Hörtexte (Audio)</span></div>
+    <label class="btn">＋ Audiodatei wählen<input type="file" accept="audio/*" data-audfile="${t.id}" hidden></label>
+    <small>Die Datei bleibt nur auf diesem Gerät gespeichert. Danach kannst du sie hier abspielen und gleichzeitig in der App weiterlernen.</small></div>`;
+  const playing = audCur===t.id;
+  return `<div class="aud-box"><div class="aud-h">${ic}<span>Hörtexte (Audio)</span></div>
+    <button class="btn primary" data-audplay="${t.id}">${playing?'🎧 Player öffnen':'▶ Abspielen'}</button>
+    <label class="btn">Ersetzen<input type="file" accept="audio/*" data-audfile="${t.id}" hidden></label>
+    <button class="btn ghost" data-auddel="${t.id}">Löschen</button>
+    <small>${esc(m.name)} · ${(m.size/1048576).toFixed(1)} MB · nur auf diesem Gerät</small></div>`;
+}
+function audRefreshBox(){ const b = document.getElementById('audBox'); if (b){ const t = MT.find(x => x.id===b.dataset.test); if (t) b.innerHTML = audBoxHTML(t); } }
+async function audOpen(id){
+  audInit(); const v = await audGet(id); if (!v) return;
+  const el = $('#audEl'), t = MT.find(x => x.id===id);
+  if (audCur !== id){
+    if (audUrl) URL.revokeObjectURL(audUrl);
+    audUrl = URL.createObjectURL(v.blob); el.src = audUrl; audCur = id;
+    const pos = +(localStorage.getItem('b2g-audpos-'+id)||0);
+    el.addEventListener('loadedmetadata', () => { if (pos && pos < el.duration - 3) el.currentTime = pos; }, {once:true});
+  }
+  $('#audTitle').textContent = '🎧 '+(t ? t.title.replace('Modelltest ','MT') : '')+' · Hören';
+  $('#aud').hidden = false; document.body.classList.add('aud-on');
+  try{ await el.play(); }catch(e){}
+  if ('mediaSession' in navigator){ try{ navigator.mediaSession.metadata = new MediaMetadata({title:(t?t.title:'')+' · Hörtexte', artist:'B2-Gipfel'});
+    navigator.mediaSession.setActionHandler('seekbackward', () => el.currentTime -= 10); navigator.mediaSession.setActionHandler('seekforward', () => el.currentTime += 10); }catch(e){} }
+  audRefreshBox();
+}
+let audInited = false;
+function audInit(){
+  const el = $('#audEl'); if (!el || audInited) return; audInited = true;
+  const upd = () => { $('#audCur').textContent = fmtT(el.currentTime); $('#audDur').textContent = fmtT(el.duration);
+    if (!audSeeking && el.duration) $('#audSeek').value = Math.round(el.currentTime/el.duration*1000);
+    $('#audPlay').textContent = el.paused ? '▶' : '❚❚'; };
+  let audSeeking = false, lastSave = 0;
+  el.addEventListener('timeupdate', () => { upd(); if (audCur && Date.now()-lastSave > 3000){ lastSave = Date.now(); try{ localStorage.setItem('b2g-audpos-'+audCur, el.currentTime); }catch(e){} } });
+  ['play','pause','loadedmetadata','ended'].forEach(ev => el.addEventListener(ev, upd));
+  $('#audSeek').addEventListener('input', e => { audSeeking = true; if (el.duration) $('#audCur').textContent = fmtT(e.target.value/1000*el.duration); });
+  $('#audSeek').addEventListener('change', e => { if (el.duration) el.currentTime = e.target.value/1000*el.duration; audSeeking = false; });
+  $('#audPlay').onclick = () => el.paused ? el.play() : el.pause();
+  $('#audBack').onclick = () => el.currentTime = Math.max(0, el.currentTime-10);
+  $('#audFwd').onclick = () => el.currentTime = Math.min(el.duration||0, el.currentTime+10);
+  const RATES = [1, 1.25, 0.85]; $('#audRate').onclick = () => { const i = (RATES.indexOf(el.playbackRate)+1) % RATES.length; el.playbackRate = RATES[i]; $('#audRate').textContent = RATES[i]+'×'; };
+  $('#audClose').onclick = () => { el.pause(); $('#aud').hidden = true; document.body.classList.remove('aud-on'); };
+}
+document.addEventListener('change', async e => {
+  const f = e.target.closest && e.target.closest('[data-audfile]'); if (!f || !f.files || !f.files[0]) return;
+  const id = f.dataset.audfile, file = f.files[0];
+  try{ await audPut(id, {name:file.name, blob:file}); AUD_META[id] = {name:file.name, size:file.size};
+    if (audCur===id){ audCur = null; } localStorage.removeItem('b2g-audpos-'+id); audRefreshBox(); }
+  catch(err){ alert('Die Datei konnte nicht gespeichert werden (zu wenig Speicher?).'); }
+});
+document.addEventListener('click', async e => {
+  const p = e.target.closest('[data-audplay]'); if (p){ audOpen(p.dataset.audplay); return; }
+  const d = e.target.closest('[data-auddel]'); if (d){ const id = d.dataset.auddel;
+    if (audCur===id){ $('#audEl').pause(); $('#audEl').removeAttribute('src'); audCur = null; $('#aud').hidden = true; document.body.classList.remove('aud-on'); }
+    await audDel(id); AUD_META[id] = null; localStorage.removeItem('b2g-audpos-'+id); audRefreshBox(); }
+});
+
 })();
 </script>
 </body>
