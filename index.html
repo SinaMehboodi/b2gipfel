@@ -1303,7 +1303,7 @@ function head(c){
   return `<div class="face-head"><div class="fh-tags">
     <span class="tag lv${isCourse(c)?' kurs':''}" title="${esc(c.lessonLabel)}">${esc(shortLabel(c))}</span>
     ${c.label ? `<span class="tag lab">${esc(c.label)}</span>`:''}
-    ${s!=='new' ? `<span class="tag st-${s}">${STATUS[s].label}</span>`:''}</div>
+</div>
     ${c.level!=='G' && c.level!=='S' ? `<a class="iconbtn leo" href="https://dict.leo.org/german-english/${encodeURIComponent(leoTerm(c.front))}" target="_blank" rel="noopener" title="In LEO nachschlagen" aria-label="In LEO nachschlagen">🦁</a>`:''}
     <button class="iconbtn" data-act="speak" title="Vorlesen (S)" aria-label="Vorlesen">🔊</button>
     <button class="iconbtn" data-act="mark" title="Markieren (M)" aria-label="Markieren" aria-pressed="${marked(c)}">${marked(c)?'★':'☆'}</button>
