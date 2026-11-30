@@ -154,7 +154,7 @@ main.wrap{padding-top:28px;padding-bottom:120px}
 .face::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--stc,transparent)}
 .face.front{background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--lvc) 10%,var(--surface)) 0%,var(--surface) 62%)}
 .face.back{transform:rotateY(180deg);overflow:auto}
-.face-head{display:flex;align-items:center;gap:8px;padding:16px 18px 0 22px;flex:none}
+.face-head{display:flex;align-items:flex-start;gap:8px;padding:16px 18px 0 22px;flex:none}
 .tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--new-bg);color:var(--muted);white-space:nowrap}
 .tag.lv{background:color-mix(in srgb,var(--lvc) 14%,transparent);color:var(--lvc)}
 .tag.lv{min-width:0;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
@@ -162,7 +162,7 @@ main.wrap{padding-top:28px;padding-bottom:120px}
 .face-head .iconbtn{flex-shrink:0}.face-head .sp{min-width:0}
 .tag.st-k{background:var(--ok-bg);color:var(--ok)} .tag.st-u{background:var(--mid-bg);color:var(--mid)} .tag.st-x{background:var(--bad-bg);color:var(--bad)}
 .tag.lab{background:transparent;border:1px solid var(--line)}
-.face-head .sp{flex:1}
+.face-head .sp{flex:1}.fh-tags{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.fh-tags .tag{flex-shrink:0}
 .iconbtn{border:1px solid var(--line);background:var(--surface);border-radius:12px;width:40px;height:40px;display:grid;place-items:center;font-size:17px;color:var(--muted)}
 .iconbtn:hover{color:var(--ink)}
 .iconbtn.leo{font-size:19px;line-height:1;text-decoration:none}
@@ -1300,11 +1300,10 @@ function shortLabel(c){
 }
 function head(c){
   const s = st(c);
-  return `<div class="face-head">
+  return `<div class="face-head"><div class="fh-tags">
     <span class="tag lv${isCourse(c)?' kurs':''}" title="${esc(c.lessonLabel)}">${esc(shortLabel(c))}</span>
     ${c.label ? `<span class="tag lab">${esc(c.label)}</span>`:''}
-    ${s!=='new' ? `<span class="tag st-${s}">${STATUS[s].label}</span>`:''}
-    <span class="sp"></span>
+    ${s!=='new' ? `<span class="tag st-${s}">${STATUS[s].label}</span>`:''}</div>
     ${c.level!=='G' && c.level!=='S' ? `<a class="iconbtn leo" href="https://dict.leo.org/german-english/${encodeURIComponent(leoTerm(c.front))}" target="_blank" rel="noopener" title="In LEO nachschlagen" aria-label="In LEO nachschlagen">🦁</a>`:''}
     <button class="iconbtn" data-act="speak" title="Vorlesen (S)" aria-label="Vorlesen">🔊</button>
     <button class="iconbtn" data-act="mark" title="Markieren (M)" aria-label="Markieren" aria-pressed="${marked(c)}">${marked(c)?'★':'☆'}</button>
