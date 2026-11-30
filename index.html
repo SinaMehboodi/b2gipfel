@@ -2461,12 +2461,12 @@ function audBoxHTML(t){
   if (m === undefined){ audGet(t.id).then(v => { AUD_META[t.id] = v ? {name:v.name, size:v.blob.size} : null; const b = document.getElementById('audBox'); if (b && b.dataset.test===t.id) b.innerHTML = audBoxHTML(t); }); return ''; }
   const ic = '<svg class="pr-ic" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3.5" fill="#7c5cc4"/><path d="M5 10.5V6.2l6-1.4v4.4" stroke="#fff" stroke-width="1.1" fill="none"/><circle cx="4.4" cy="10.6" r="1.4" fill="#fff"/><circle cx="10.4" cy="9.3" r="1.4" fill="#fff"/></svg>';
   if (!m) return `<div class="aud-box"><div class="aud-h">${ic}<span>Hörtexte (Audio)</span></div>
-    <label class="btn">＋ Audiodatei wählen<input type="file" accept="audio/*" data-audfile="${t.id}" hidden></label>
+    <label class="btn">＋ Audiodatei wählen<input type="file" accept=".mp3,.m4a,.aac,.wav,.ogg,audio/mpeg,audio/mp4,audio/x-m4a" data-audfile="${t.id}" hidden></label>
     <small>Die Datei bleibt nur auf diesem Gerät gespeichert. Danach kannst du sie hier abspielen und gleichzeitig in der App weiterlernen.</small></div>`;
   const playing = audCur===t.id;
   return `<div class="aud-box"><div class="aud-h">${ic}<span>Hörtexte (Audio)</span></div>
     <button class="btn primary" data-audplay="${t.id}">${playing?'🎧 Player öffnen':'▶ Abspielen'}</button>
-    <label class="btn">Ersetzen<input type="file" accept="audio/*" data-audfile="${t.id}" hidden></label>
+    <label class="btn">Ersetzen<input type="file" accept=".mp3,.m4a,.aac,.wav,.ogg,audio/mpeg,audio/mp4,audio/x-m4a" data-audfile="${t.id}" hidden></label>
     <button class="btn ghost" data-auddel="${t.id}">Löschen</button>
     <small>${esc(m.name)} · ${(m.size/1048576).toFixed(1)} MB · nur auf diesem Gerät</small></div>`;
 }
