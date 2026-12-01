@@ -429,7 +429,7 @@ table.g th{text-align:left;background:var(--bg);font:700 12px var(--f-body);text
 table.g td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
 table.g td:first-child{font-weight:700}
 table.g tr:last-child td{border-bottom:0}
-table.g td.w{font-family:var(--f-word)}
+table.g td.w{font-family:var(--f-word)}table.g.ft td:first-child{width:38%;font-weight:400}.ft-l{font-weight:700;font-size:14px}.ft-f{font-size:12.5px;line-height:1.45;color:var(--muted);margin-top:4px}.ft-f b,.ft-f .b{color:var(--text)}table.g.ft td.ft-x{font-size:17px;line-height:1.5;padding-top:11px}
 .rule ul li b,.dk b{font-weight:700}
 /* Allgemeine Grammatik (Deklination) */
 .g-feature{display:block;width:100%;text-align:left;margin-top:18px;border:1px solid var(--line);border-radius:18px;padding:18px 20px;cursor:pointer;color:var(--ink);
@@ -1545,6 +1545,7 @@ function renderGram(){
   }
   const t = GRAM.find(x => x.id===gTopic);
   const blocks = t.blocks.map(b => {
+    if (b.type==='table' && b.head.length===3 && b.head[1]==='Formel') return `<div class="tbl-wrap"><table class="g ft"><thead><tr><th>${esc(b.head[0])}</th><th>${esc(b.head[2])}</th></tr></thead><tbody>${b.rows.map(r => `<tr><td><div class="ft-l">${cellHTML(r[0])}</div><div class="ft-f">${cellHTML(r[1])}</div></td><td class="w ft-x">${cellHTML(r[2])}</td></tr>`).join('')}</tbody></table></div>`;
     if (b.type==='table') return `<div class="tbl-wrap"><table class="g"><thead><tr>${b.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map((c,i)=>`<td class="${i?'w':''}">${cellHTML(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     return `<div class="rules">${b.items.map(([h,n,ex]) => `<div class="rule"><h3>${fmt(h)}</h3>${n?`<div class="note">${fmt(n)}</div>`:''}${ex&&ex.length?`<ul>${ex.map(e=>`<li>${fmt(e)}</li>`).join('')}</ul>`:''}</div>`).join('')}</div>`;
   }).join('');
