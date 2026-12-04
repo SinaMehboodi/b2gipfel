@@ -373,7 +373,7 @@ body.aud-on .top .sync{display:none}
 
 .datapanel{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .datapanel p{margin:0;color:var(--muted);font-size:14px;max-width:60ch}
-.datapanel .acts{display:flex;gap:8px;flex-wrap:wrap}
+.datapanel .acts{display:flex;gap:8px;flex-wrap:wrap}.dn-box{flex:1 1 100%;border:1.5px solid var(--note-o);border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--note-o) 9%,transparent)}.dn-box h3{margin:0 0 8px;font-size:15.5px;color:var(--note-o)}.dn-box ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.45;color:var(--ink)}.dn-box b{font-weight:700}#dataNote:empty{display:none}
 dialog{border:0;border-radius:20px;padding:0;max-width:520px;width:calc(100% - 32px);background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
 dialog::backdrop{background:rgba(16,19,29,.45)}
 .dlg{padding:22px;display:flex;flex-direction:column;gap:14px}
@@ -819,7 +819,17 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
     <div class="lvl-tabs" id="lvlTabs" role="tablist" aria-label="Niveau"></div>
     <div class="lessons" id="lessons"></div>
     <div class="panel datapanel">
-      <p id="dataNote">Dein Lernstand wird auf diesem Gerät gespeichert. Mach ab und zu ein Backup, besonders bevor du das Handy wechselst.</p>
+      <div class="dn-box">
+        <h3>⚠️ Wo werden deine Daten gespeichert?</h3>
+        <ul>
+          <li><b>App vom Home-Bildschirm / Browser:</b> Alles bleibt <b>nur auf diesem Handy</b>: Lernstand, Notizen, Sterne, Kurzvortrag-Texte, Profil.</li>
+          <li><b>Alles ist weg, wenn du</b> die App vom Home-Bildschirm löschst, in Safari „Verlauf und Websitedaten löschen“ tippst, oder das Handy wechselst bzw. zurücksetzt.</li>
+          <li><b>In Claude geöffnet:</b> Der Lernstand wird zusätzlich automatisch im Claude-Konto gespeichert.</li>
+          <li><b>Tipp:</b> Etwa einmal pro Woche <b>„Backup speichern“</b> tippen und die Datei in <b>Dateien → iCloud Drive</b> sichern (nicht nur „Auf meinem iPhone“). Mit <b>„Backup laden“</b> holst du alles zurück, auch auf einem neuen Handy.</li>
+          <li>Hören-Audiodateien sind <b>nicht</b> im Backup – die musst du nach dem Löschen neu auswählen.</li>
+        </ul>
+      </div>
+      <p id="dataNote"></p>
       <div class="acts">
         <button class="btn" id="backupSave">Backup speichern</button>
         <button class="btn" id="backupLoadBtn">Backup laden</button>
