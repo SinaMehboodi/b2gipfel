@@ -2065,7 +2065,7 @@ function renderMT(){
       ${mtWsBox('', 'alle Modelltests')}
       <label class="sx-box sx-gap"><span aria-hidden="true">🔍</span><input id="sxM" type="search" placeholder="In allen Wörtern der App suchen …" aria-label="In den Modelltests suchen" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(sxQM)}"></label>
       <div id="sxResM" hidden></div>
-      <div id="mtBody"><div class="g-grid">${MT.map(x => tile(`data-mtt="${x.id}"`, '📝 '+esc(x.sub), x.title, x.id)).join('')}</div></div>`;
+      <div id="mtBody"><div class="g-grid">${MT.slice().reverse().map(x => tile(`data-mtt="${x.id}"`, '📝 '+esc(x.sub), x.title, x.id)).join('')}</div></div>`;
     renderSearchM(); return;
   }
   if (!s){
