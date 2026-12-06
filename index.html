@@ -191,8 +191,8 @@ main.wrap{padding-top:28px;padding-bottom:120px}
 .lbl .gen-tag{margin-left:6px;font-size:10px;letter-spacing:.04em;text-transform:none;font-weight:600;color:var(--amber);background:color-mix(in srgb,var(--amber) 14%,transparent);padding:2px 6px;border-radius:999px}
 .lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px}
 .def{font:400 20px/1.45 var(--f-word)}
-.forms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.forms span{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+.forms{display:flex;flex-wrap:wrap;gap:8px}.forms div{flex:1 1 auto;min-width:0}
+.forms span{overflow-wrap:normal;word-break:normal;hyphens:manual}
 .forms.four{grid-template-columns:repeat(2,minmax(0,1fr))}
 .b-sub{font-size:19px;margin:26px 0 0}
 .b-secs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
