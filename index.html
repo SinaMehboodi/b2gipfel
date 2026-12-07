@@ -270,6 +270,20 @@ body.aud-on .top .sync{display:none}
 #aud .aud-x{color:var(--muted);font-size:14px}
 @media (max-width:480px){ body.aud-on .top .brand, body.aud-on .top .prof-btn, body.aud-on .top .theme-btn{display:none} #aud{height:48px;padding:4px 8px;gap:6px} #aud .aud-play{width:38px;height:38px} #aud button{font-size:13.5px} }
 .aud-box{margin:0 0 16px;padding:14px 16px;border-radius:16px;border:1px solid transparent;border-top-width:3px;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(90deg,#7c5cc4,#a48be8) border-box;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.aud-box{display:block!important;padding:6px 12px!important}
+.ab-row{display:flex;align-items:center;gap:10px;padding:8px 0;min-height:44px}
+.ab-row+.ab-row{border-top:1px dashed color-mix(in srgb,#7c5cc4 35%,var(--line))}
+.ab-ic{flex:none;display:grid;place-items:center;width:22px}.ab-ic .pr-ic{width:20px;height:20px}
+.ab-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.ab-t b{font:700 14.5px var(--f-body);color:var(--ink)}
+.ab-t small{color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ab-btns{flex:none;display:flex;gap:6px}
+.ab-b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1.5px solid color-mix(in srgb,#7c5cc4 45%,var(--line));background:var(--surface);color:#7c5cc4;cursor:pointer;padding:0;font-size:15px}
+.ab-b svg{width:18px;height:18px}
+.ab-b.main{background:#7c5cc4;border-color:#7c5cc4;color:#fff}
+.ab-b.del{color:var(--bad)}
+.ab-b:disabled{opacity:.35;cursor:default}
+.tx-acts{display:flex;gap:4px}.tx-acts .btn{padding:6px 10px}
 .aud-box .aud-h{flex:1 1 100%;font:700 15px var(--f-body);color:var(--ink);display:flex;align-items:center;gap:8px}
 .aud-box small{flex:1 1 100%;color:var(--muted);font-size:12.5px;line-height:1.4}
 .aud-box label.btn{cursor:pointer}
@@ -905,7 +919,7 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 
   <section class="view" id="v-kurzvortrag"><div id="kvArea"></div></section>
   <section class="view" id="v-buch"><div id="buchArea"></div></section>
-  <div id="txv" hidden><div class="tx-bar"><b id="txTitle">Transkript</b><button class="btn ghost" id="txClose" aria-label="Schließen">✕ Schließen</button></div><div id="txBody"></div></div>
+  <div id="txv" hidden><div class="tx-bar"><b id="txTitle">Transkript</b><span class="tx-acts"><button class="btn ghost" id="txEdit" aria-label="Text bearbeiten">✍️</button><button class="btn ghost" id="txClose" aria-label="Schließen">✕</button></span></div><div id="txBody"></div></div>
   <section class="view" id="v-profil"><div id="profArea"></div></section>
   <section class="view" id="v-pruefung">
     <h1 class="page-h1">Prüfungsvorbereitung</h1>
@@ -1079,7 +1093,7 @@ function mergeRemote(r){
   if (Array.isArray(r.my)){ const m = new Map(MY.map(x => [x.id, x])); r.my.forEach(x => { const a = m.get(x.id); if (!a || (x.t||0) > (a.t||0)) m.set(x.id, x); }); MY = [...m.values()]; }
   if (r.pr){ const tm = {...PROF.tm}; for (const k in (r.pr.tm||{})) tm[k] = Math.max(tm[k]||0, r.pr.tm[k]);
     const cat = {...(PROF.cat||{})}; for (const d in (r.pr.cat||{})){ cat[d] = {...(cat[d]||{})}; for (const c in r.pr.cat[d]) cat[d][c] = Math.max(cat[d][c]||0, r.pr.cat[d][c]); }
-    if ((r.pr.t||0) > (PROF.t||0)) PROF = {...PROF, goal:r.pr.goal||PROF.goal, name:r.pr.name||'', lang:r.pr.lang||PROF.lang||'none', zer:!!r.pr.zer, tx:!!r.pr.tx, t:r.pr.t}; PROF.tm = tm; PROF.cat = cat; }
+    if ((r.pr.t||0) > (PROF.t||0)) PROF = {...PROF, goal:r.pr.goal||PROF.goal, name:r.pr.name||'', lang:r.pr.lang||PROF.lang||'none', zer:!!r.pr.zer, tx:!!r.pr.tx, au:r.pr.au!==false, t:r.pr.t}; PROF.tm = tm; PROF.cat = cat; }
 }
 async function initCloud(){
   if (!window.claude || !window.claude.use) return;
@@ -1966,6 +1980,9 @@ function renderProfil(){
       <p style="margin:6px 0 0">Zeigt hinten auf den Karten den Kasten „Wort zerlegt &amp; Wortfamilie“: Teile des Wortes, Sinn, ein kurzes Beispiel und verwandte Wörter.</p>
       <div class="pf-langs"><button data-zer="0" class="${PROF.zer?'':'on'}"><span class="tr-flag">🚫</span>Aus</button><button data-zer="1" class="${PROF.zer?'on':''}"><span class="tr-flag"><svg class="zer-ic" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3.5" fill="#d93a3a"/><path d="M6.5 3h3v3.5H13v3H9.5V13h-3V9.5H3v-3h3.5z" fill="#fff"/></svg></span>An</button></div>
       <p class="hint" style="margin:10px 0 0">⚠️ Mit KI (Claude) erstellt – nicht aus dem Protokoll. Bitte selbst prüfen.</p></div>
+    <div class="panel pf-sec"><div class="lbl">Hören (Audio)</div>
+      <p style="margin:6px 0 0">Zeigt in den Modelltests den Kasten zum Abspielen der Hörtexte (deine eigene Audiodatei).</p>
+      <div class="pf-langs"><button data-aus="0" class="${PROF.au===false?'on':''}"><span class="tr-flag">🚫</span>Aus</button><button data-aus="1" class="${PROF.au===false?'':'on'}"><span class="tr-flag">🎧</span>An</button></div></div>
     <div class="panel pf-sec"><div class="lbl">Transkript (Hörtexte)</div>
       <p style="margin:6px 0 0">Zeigt im Audio-Kasten der Modelltests einen Bereich für das Transkript. Du wählst die Datei (PDF oder Fotos) selbst – sie bleibt nur auf diesem Gerät.</p>
       <div class="pf-langs"><button data-txs="0" class="${PROF.tx?'':'on'}"><span class="tr-flag">🚫</span>Aus</button><button data-txs="1" class="${PROF.tx?'on':''}"><span class="tr-flag">📄</span>An</button></div></div>
@@ -1981,6 +1998,7 @@ document.addEventListener('click', e => {
   if (sg){ const box = sg.closest('[id^="sxRes"]'); const inp = box && document.getElementById(box.id.replace('Res', ''));
     if (inp){ inp.value = sg.dataset.sxsug; inp.dispatchEvent(new Event('input', {bubbles: true})); inp.focus(); } return; }
   const r = e.target.closest('[data-pfrange]'); if (r){ pfRange = r.dataset.pfrange; renderProfil(); return; }
+  const aus = e.target.closest('[data-aus]'); if (aus && currentView()==='profil'){ PROF.au = aus.dataset.aus==='1'; PROF.t = Date.now(); persist(); renderProfil(); return; }
   const txs = e.target.closest('[data-txs]'); if (txs && currentView()==='profil'){ PROF.tx = txs.dataset.txs==='1'; PROF.t = Date.now(); persist(); renderProfil(); return; }
   const zt = e.target.closest('[data-zer]'); if (zt && currentView()==='profil'){ PROF.zer = zt.dataset.zer==='1'; PROF.t = Date.now(); persist(); if (PROF.zer) loadZER(); renderProfil(); return; }
   const lg = e.target.closest('[data-lang]'); if (lg && currentView()==='profil'){ PROF.lang = lg.dataset.lang; PROF.t = Date.now(); persist(); loadTR(); renderProfil(); return; } // TR: Sprache wählen
@@ -2504,35 +2522,38 @@ async function audPut(id, v){ const db = await audDb(); return new Promise((res,
 async function audDel(id){ const db = await audDb(); return new Promise(res => { const tx = db.transaction('f','readwrite'); tx.objectStore('f').delete(id); tx.oncomplete = res; tx.onerror = res; }); }
 const AUD_META = {}; let audCur = null, audUrl = null;
 const fmtT = x => { x = Math.max(0, Math.floor(x||0)); return Math.floor(x/60)+':'+String(x%60).padStart(2,'0'); };
-function txPart(t){
-  if (!PROF.tx) return '';
-  const k = 'tx-'+t.id, m = AUD_META[k];
-  if (m === undefined){ audGet(k).then(v => { AUD_META[k] = v ? {name:v.name, n:v.files.length} : null; audRefreshBox(); }); return ''; }
-  const acc = 'accept="text/plain,.txt,application/pdf,.pdf,image/*" multiple';
-  if (!m) return `<div class="tx-part"><div class="aud-h"><span class="tx-ic">📄</span><span>Transkript</span></div>
-    <button class="btn primary" data-txpaste="${t.id}">✍️ Text einfügen</button>
-    <label class="btn">＋ Datei wählen (TXT, PDF, Fotos)<input type="file" ${acc} data-txfile="${t.id}" hidden></label>
-    <small>Tipp: Auf dem iPhone kannst du Text direkt aus einem Foto kopieren (Text im Foto lange drücken → „Alle auswählen“ → „Kopieren“) und hier einfügen. Bleibt nur auf diesem Gerät.</small></div>`;
-  return `<div class="tx-part"><div class="aud-h"><span class="tx-ic">📄</span><span>Transkript</span></div>
-    <button class="btn primary" data-txopen="${t.id}">📖 Text lesen</button>
-    <button class="btn" data-txpaste="${t.id}">✍️ Text einfügen</button>
-    <label class="btn">Ersetzen<input type="file" ${acc} data-txfile="${t.id}" hidden></label>
-    <button class="btn ghost" data-txdel="${t.id}">Löschen</button>
-    <small>${esc(m.name)}${m.n>1?' + '+(m.n-1)+' weitere':''} · nur auf diesem Gerät</small></div>`;
-}
+const SVG = {
+  play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',
+  up:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M5 15v4h14v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  del:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7m-7 0 1 12.5h8L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  read:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1V19c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6.5V20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>'};
+const TX_ACC = 'accept="text/plain,.txt,application/pdf,.pdf,image/*" multiple';
+const AU_ACC = 'accept=".mp3,.m4a,.aac,.wav,.ogg,audio/mpeg,audio/mp4,audio/x-m4a"';
+function aRow(ic, label, meta, btns){ return `<div class="ab-row"><span class="ab-ic">${ic}</span><span class="ab-t"><b>${label}</b><small>${meta}</small></span><span class="ab-btns">${btns}</span></div>`; }
 function audBoxHTML(t){
-  const m = AUD_META[t.id];
-  if (m === undefined){ audGet(t.id).then(v => { AUD_META[t.id] = v ? {name:v.name, size:v.blob.size} : null; const b = document.getElementById('audBox'); if (b && b.dataset.test===t.id) b.innerHTML = audBoxHTML(t); }); return ''; }
-  const ic = '<svg class="pr-ic" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3.5" fill="#7c5cc4"/><path d="M5 10.5V6.2l6-1.4v4.4" stroke="#fff" stroke-width="1.1" fill="none"/><circle cx="4.4" cy="10.6" r="1.4" fill="#fff"/><circle cx="10.4" cy="9.3" r="1.4" fill="#fff"/></svg>';
-  if (!m) return `<div class="aud-box"><div class="aud-h">${ic}<span>Hörtexte (Audio)</span></div>
-    <label class="btn">＋ Audiodatei wählen<input type="file" accept=".mp3,.m4a,.aac,.wav,.ogg,audio/mpeg,audio/mp4,audio/x-m4a" data-audfile="${t.id}" hidden></label>
-    <small>Die Datei bleibt nur auf diesem Gerät gespeichert. Danach kannst du sie hier abspielen und gleichzeitig in der App weiterlernen.</small>${txPart(t)}</div>`;
-  const playing = audCur===t.id;
-  return `<div class="aud-box"><div class="aud-h">${ic}<span>Hörtexte (Audio)</span></div>
-    <button class="btn primary" data-audplay="${t.id}">${playing?'🎧 Player öffnen':'▶ Abspielen'}</button>
-    <label class="btn">Ersetzen<input type="file" accept=".mp3,.m4a,.aac,.wav,.ogg,audio/mpeg,audio/mp4,audio/x-m4a" data-audfile="${t.id}" hidden></label>
-    <button class="btn ghost" data-auddel="${t.id}">Löschen</button>
-    <small>${esc(m.name)} · ${(m.size/1048576).toFixed(1)} MB · nur auf diesem Gerät</small>${txPart(t)}</div>`;
+  const showA = PROF.au !== false, showT = !!PROF.tx;
+  if (!showA && !showT) return '';
+  const m = AUD_META[t.id], k = 'tx-'+t.id, x = AUD_META[k];
+  if (showA && m === undefined){ audGet(t.id).then(v => { AUD_META[t.id] = v ? {name:v.name, size:v.blob.size} : null; audRefreshBox(); }); return ''; }
+  if (showT && x === undefined){ audGet(k).then(v => { AUD_META[k] = v ? {name:v.name, n:v.files.length} : null; audRefreshBox(); }); return ''; }
+  const off = (lbl) => `<button class="ab-b" disabled aria-label="${lbl}">`;
+  let rows = '';
+  if (showA){
+    const playing = audCur===t.id;
+    rows += aRow('<svg class="pr-ic" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3.5" fill="#7c5cc4"/><path d="M5 10.5V6.2l6-1.4v4.4" stroke="#fff" stroke-width="1.1" fill="none"/><circle cx="4.4" cy="10.6" r="1.4" fill="#fff"/><circle cx="10.4" cy="9.3" r="1.4" fill="#fff"/></svg>', 'Hören (Audio)',
+      m ? esc(m.name)+' · '+(m.size/1048576).toFixed(1)+' MB' : 'Noch keine Datei – nur auf diesem Gerät',
+      (m ? `<button class="ab-b main" data-audplay="${t.id}" aria-label="${playing?'Player öffnen':'Abspielen'}" title="Abspielen">${SVG.play}</button>` : off('Abspielen')+SVG.play+'</button>')
+      + `<label class="ab-b" title="${m?'Ersetzen':'Audiodatei wählen'}" aria-label="Audiodatei wählen">${SVG.up}<input type="file" ${AU_ACC} data-audfile="${t.id}" hidden></label>`
+      + (m ? `<button class="ab-b del" data-auddel="${t.id}" aria-label="Löschen" title="Löschen">${SVG.del}</button>` : off('Löschen')+SVG.del+'</button>'));
+  }
+  if (showT){
+    rows += aRow('<span class="tx-ic">📄</span>', 'Transkript',
+      x ? esc(x.name)+(x.n>1?' + '+(x.n-1)+' weitere':'') : 'TXT, PDF oder Fotos – nur auf diesem Gerät',
+      (x ? `<button class="ab-b main" data-txopen="${t.id}" aria-label="Text lesen" title="Text lesen">${SVG.read}</button>` : `<button class="ab-b main" data-txpaste="${t.id}" aria-label="Text einfügen" title="Text einfügen">✍️</button>`)
+      + `<label class="ab-b" title="Datei wählen" aria-label="Transkript-Datei wählen">${SVG.up}<input type="file" ${TX_ACC} data-txfile="${t.id}" hidden></label>`
+      + (x ? `<button class="ab-b del" data-txdel="${t.id}" aria-label="Löschen" title="Löschen">${SVG.del}</button>` : off('Löschen')+SVG.del+'</button>'));
+  }
+  return `<div class="aud-box">${rows}</div>`;
 }
 function audRefreshBox(){ const b = document.getElementById('audBox'); if (b){ const t = MT.find(x => x.id===b.dataset.test); if (t) b.innerHTML = audBoxHTML(t); } }
 async function audOpen(id, noPlay){
@@ -2578,7 +2599,7 @@ async function txOpen(id){
   if (AUD_META[id]) audOpen(id, true);
   $('#txTitle').textContent = (t ? t.title : '')+' · Transkript';
   const body = $('#txBody'); body.innerHTML = '<p class="tx-load">Wird geladen …</p>';
-  $('#txv').hidden = false; document.body.classList.add('tx-on'); txPlace(); body.scrollTop = +(localStorage.getItem('b2g-txpos-'+id)||0);
+  $('#txv').hidden = false; document.body.classList.add('tx-on'); txPlace(); $('#txEdit').hidden = false; body.scrollTop = +(localStorage.getItem('b2g-txpos-'+id)||0);
   const out = document.createElement('div');
   for (const f of v.files){
     if (f.type==='text/plain' || /\.txt$/i.test(f.name||'')){
@@ -2628,7 +2649,7 @@ async function txPaste(id){
   $('#txTitle').textContent = (t ? t.title : '')+' · Text einfügen';
   $('#txBody').innerHTML = `<div class="tx-edit"><p class="hint">Füge hier den Text ein. Zeilen wie „Hören Teil 1“ oder „Nummer 22“ werden Überschriften, „Name: …“ wird fett. Bleibt nur auf diesem Gerät.</p>
     <textarea id="txArea" placeholder="Text hier einfügen …">${esc(txt)}</textarea><div class="tx-ebar"><button class="btn primary" data-txsave="${id}">💾 Speichern</button><button class="btn ghost" id="txClose">Abbrechen</button></div></div>`;
-  $('#txv').hidden = false; document.body.classList.add('tx-on'); txPlace();
+  $('#txv').hidden = false; document.body.classList.add('tx-on'); txPlace(); $('#txEdit').hidden = true;
 }
 document.addEventListener('click', async e => {
   const ps = e.target.closest('[data-txpaste]'); if (ps){ txPaste(ps.dataset.txpaste); return; }
@@ -2638,6 +2659,7 @@ document.addEventListener('click', async e => {
     catch(err){ alert('Der Text konnte nicht gespeichert werden.'); } return; }
   const o = e.target.closest('[data-txopen]'); if (o){ txOpen(o.dataset.txopen); return; }
   if (e.target.closest('#txClose')){ txClose(); return; }
+  if (e.target.closest('#txEdit')){ const id = txOpenId || $('#audBox')?.dataset.test; if (id) txPaste(id); return; }
   const d = e.target.closest('[data-txdel]'); if (d){ const id = d.dataset.txdel; if (txOpenId===id) txClose(); await audDel('tx-'+id); AUD_META['tx-'+id] = null; localStorage.removeItem('b2g-txpos-'+id); audRefreshBox(); }
 });
 document.addEventListener('scroll', e => { if (e.target && e.target.id==='txBody' && txOpenId){ try{ localStorage.setItem('b2g-txpos-'+txOpenId, e.target.scrollTop); }catch(_){} } }, true);
