@@ -278,11 +278,16 @@ body.aud-on .top .sync{display:none}
 .ab-t b{font:700 14.5px var(--f-body);color:var(--ink)}
 .ab-t small{color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ab-btns{flex:none;display:flex;gap:6px}
-.ab-b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1.5px solid color-mix(in srgb,#7c5cc4 45%,var(--line));background:var(--surface);color:#7c5cc4;cursor:pointer;padding:0;font-size:15px}
-.ab-b svg{width:18px;height:18px}
-.ab-b.main{background:#7c5cc4;border-color:#7c5cc4;color:#fff}
-.ab-b.del{color:var(--bad)}
-.ab-b:disabled{opacity:.35;cursor:default}
+.ab-b{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:0;cursor:pointer;padding:0;color:#fff;position:relative;
+  background:linear-gradient(145deg,#4fb3e8,#2f7fd1);box-shadow:0 3px 10px -3px rgba(47,127,209,.65),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .12s ease,box-shadow .12s ease}
+.ab-b::after{content:"";position:absolute;inset:2px;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%);pointer-events:none}
+.ab-b svg{width:19px;height:19px;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.ab-b.main{background:linear-gradient(145deg,#a98bf0,#6d49c9);box-shadow:0 3px 10px -3px rgba(109,73,201,.7),inset 0 1px 0 rgba(255,255,255,.35)}
+.ab-b.del{background:linear-gradient(145deg,#ff8a8a,#e04848);box-shadow:0 3px 10px -3px rgba(224,72,72,.6),inset 0 1px 0 rgba(255,255,255,.35)}
+.ab-b:active{transform:scale(.92)}
+.ab-b:disabled{background:color-mix(in srgb,var(--muted) 28%,var(--surface));box-shadow:none;color:color-mix(in srgb,var(--muted) 70%,transparent);cursor:default}
+.ab-b:disabled::after{display:none}
+.ab-btns{gap:8px!important}
 .tx-acts{display:flex;gap:4px}.tx-acts .btn{padding:6px 10px}
 .aud-box .aud-h{flex:1 1 100%;font:700 15px var(--f-body);color:var(--ink);display:flex;align-items:center;gap:8px}
 .aud-box small{flex:1 1 100%;color:var(--muted);font-size:12.5px;line-height:1.4}
@@ -2526,6 +2531,7 @@ const SVG = {
   play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',
   up:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M5 15v4h14v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   del:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7m-7 0 1 12.5h8L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  pen:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
   read:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1V19c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6.5V20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>'};
 const TX_ACC = 'accept="text/plain,.txt,application/pdf,.pdf,image/*" multiple';
 const AU_ACC = 'accept=".mp3,.m4a,.aac,.wav,.ogg,audio/mpeg,audio/mp4,audio/x-m4a"';
@@ -2547,9 +2553,9 @@ function audBoxHTML(t){
       + (m ? `<button class="ab-b del" data-auddel="${t.id}" aria-label="Löschen" title="Löschen">${SVG.del}</button>` : off('Löschen')+SVG.del+'</button>'));
   }
   if (showT){
-    rows += aRow('<span class="tx-ic">📄</span>', 'Transkript',
+    rows += aRow('<svg class="pr-ic" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3.5" fill="#2f7fd1"/><path d="M5 4h4.2L11.5 6.3V12H5z" fill="none" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/><path d="M6.5 8h3.5M6.5 9.8h3.5" stroke="#fff" stroke-width="1"/></svg>', 'Transkript',
       x ? esc(x.name)+(x.n>1?' + '+(x.n-1)+' weitere':'') : 'TXT, PDF oder Fotos – nur auf diesem Gerät',
-      (x ? `<button class="ab-b main" data-txopen="${t.id}" aria-label="Text lesen" title="Text lesen">${SVG.read}</button>` : `<button class="ab-b main" data-txpaste="${t.id}" aria-label="Text einfügen" title="Text einfügen">✍️</button>`)
+      (x ? `<button class="ab-b main" data-txopen="${t.id}" aria-label="Text lesen" title="Text lesen">${SVG.read}</button>` : `<button class="ab-b main" data-txpaste="${t.id}" aria-label="Text einfügen" title="Text einfügen">${SVG.pen}</button>`)
       + `<label class="ab-b" title="Datei wählen" aria-label="Transkript-Datei wählen">${SVG.up}<input type="file" ${TX_ACC} data-txfile="${t.id}" hidden></label>`
       + (x ? `<button class="ab-b del" data-txdel="${t.id}" aria-label="Löschen" title="Löschen">${SVG.del}</button>` : off('Löschen')+SVG.del+'</button>'));
   }
