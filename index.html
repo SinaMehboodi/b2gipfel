@@ -247,6 +247,14 @@ body.tx-on{overflow:hidden}
 #txBody>div{display:flex;flex-direction:column;align-items:center;gap:12px}
 .tx-page{display:block;max-width:100%;height:auto;background:#fff;border-radius:6px;box-shadow:0 1px 6px rgba(0,0,0,.18)}
 .tx-load{color:var(--muted);text-align:center;margin:30px 0}
+.tx-text{width:100%;max-width:720px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 18px 22px;font:400 17px/1.65 var(--f-word);color:var(--ink)}
+.tx-text h3{font:800 18px var(--f-body);color:#7c5cc4;margin:22px 0 8px;padding-bottom:6px;border-bottom:1.5px solid color-mix(in srgb,#7c5cc4 35%,var(--line))}
+.tx-text h3:first-child{margin-top:0}
+.tx-text h4{font:700 14px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.tx-text p{margin:0 0 10px}.tx-text b{font-weight:700;color:var(--ink)}
+.tx-edit{width:100%;max-width:720px;display:flex;flex-direction:column;gap:10px}
+#txArea{width:100%;min-height:55vh;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:12px;font:400 16px/1.5 var(--f-body);background:var(--surface);color:var(--ink)}
+.tx-ebar{display:flex;gap:8px}
 .tx-part{flex:1 1 100%;margin-top:12px;padding-top:12px;border-top:1px dashed color-mix(in srgb,#7c5cc4 40%,var(--line));display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .tx-part .aud-h{flex:1 1 100%}.tx-part small{flex:1 1 100%}
 .tx-ic{font-size:15px}
@@ -2500,12 +2508,14 @@ function txPart(t){
   if (!PROF.tx) return '';
   const k = 'tx-'+t.id, m = AUD_META[k];
   if (m === undefined){ audGet(k).then(v => { AUD_META[k] = v ? {name:v.name, n:v.files.length} : null; audRefreshBox(); }); return ''; }
-  const acc = 'accept="application/pdf,.pdf,image/*" multiple';
+  const acc = 'accept="text/plain,.txt,application/pdf,.pdf,image/*" multiple';
   if (!m) return `<div class="tx-part"><div class="aud-h"><span class="tx-ic">📄</span><span>Transkript</span></div>
-    <label class="btn">＋ Transkript wählen (PDF oder Fotos)<input type="file" ${acc} data-txfile="${t.id}" hidden></label>
-    <small>Wähle das Transkript aus deinem Buch (PDF oder Fotos der Seiten). Es bleibt nur auf diesem Gerät.</small></div>`;
+    <button class="btn primary" data-txpaste="${t.id}">✍️ Text einfügen</button>
+    <label class="btn">＋ Datei wählen (TXT, PDF, Fotos)<input type="file" ${acc} data-txfile="${t.id}" hidden></label>
+    <small>Tipp: Auf dem iPhone kannst du Text direkt aus einem Foto kopieren (Text im Foto lange drücken → „Alle auswählen“ → „Kopieren“) und hier einfügen. Bleibt nur auf diesem Gerät.</small></div>`;
   return `<div class="tx-part"><div class="aud-h"><span class="tx-ic">📄</span><span>Transkript</span></div>
     <button class="btn primary" data-txopen="${t.id}">📖 Text lesen</button>
+    <button class="btn" data-txpaste="${t.id}">✍️ Text einfügen</button>
     <label class="btn">Ersetzen<input type="file" ${acc} data-txfile="${t.id}" hidden></label>
     <button class="btn ghost" data-txdel="${t.id}">Löschen</button>
     <small>${esc(m.name)}${m.n>1?' + '+(m.n-1)+' weitere':''} · nur auf diesem Gerät</small></div>`;
@@ -2571,6 +2581,19 @@ async function txOpen(id){
   $('#txv').hidden = false; document.body.classList.add('tx-on'); txPlace(); body.scrollTop = +(localStorage.getItem('b2g-txpos-'+id)||0);
   const out = document.createElement('div');
   for (const f of v.files){
+    if (f.type==='text/plain' || /\.txt$/i.test(f.name||'')){
+      const art = document.createElement('article'); art.className = 'tx-text';
+      (await f.blob.text()).replace(/\r/g,'').split(/\n/).forEach(l => {
+        l = l.trim(); if (!l) return;
+        let el;
+        if (/^(Hören( Teil \d+| und Schreiben)|Lesen Teil \d+|Modelltest \d+|Teil \d+)\b.{0,40}$/i.test(l)){ el = document.createElement('h3'); el.textContent = l; }
+        else if (/^(Nummer|Aufgabe|Nr\.)\s*\d+.{0,30}$/i.test(l)){ el = document.createElement('h4'); el.textContent = l; }
+        else { el = document.createElement('p'); const m = l.match(/^([A-ZÄÖÜ][^:]{0,30}):\s*(.*)$/);
+          if (m){ const b = document.createElement('b'); b.textContent = m[1]+': '; el.appendChild(b); el.appendChild(document.createTextNode(m[2])); } else el.textContent = l; }
+        art.appendChild(el);
+      });
+      out.appendChild(art); continue;
+    }
     if (f.type==='application/pdf' || /\.pdf$/i.test(f.name||'')){
       try{
         if (!pdfLib){ pdfLib = await import('./lib/pdf.min.mjs'); pdfLib.GlobalWorkerOptions.workerSrc = './lib/pdf.worker.min.mjs'; }
@@ -2598,7 +2621,21 @@ document.addEventListener('change', async e => {
   try{ await audPut('tx-'+id, {name:files[0].name, files:files.map(x => ({name:x.name, type:x.type, blob:x}))}); AUD_META['tx-'+id] = {name:files[0].name, n:files.length}; localStorage.removeItem('b2g-txpos-'+id); audRefreshBox(); }
   catch(err){ alert('Die Datei konnte nicht gespeichert werden (zu wenig Speicher?).'); }
 });
+async function txPaste(id){
+  const cur = await audGet('tx-'+id); let txt = '';
+  if (cur){ for (const f of cur.files) if (f.type==='text/plain' || /\.txt$/i.test(f.name||'')) txt += (txt?'\n':'')+await f.blob.text(); }
+  const t = MT.find(x => x.id===id); txOpenId = null;
+  $('#txTitle').textContent = (t ? t.title : '')+' · Text einfügen';
+  $('#txBody').innerHTML = `<div class="tx-edit"><p class="hint">Füge hier den Text ein. Zeilen wie „Hören Teil 1“ oder „Nummer 22“ werden Überschriften, „Name: …“ wird fett. Bleibt nur auf diesem Gerät.</p>
+    <textarea id="txArea" placeholder="Text hier einfügen …">${esc(txt)}</textarea><div class="tx-ebar"><button class="btn primary" data-txsave="${id}">💾 Speichern</button><button class="btn ghost" id="txClose">Abbrechen</button></div></div>`;
+  $('#txv').hidden = false; document.body.classList.add('tx-on'); txPlace();
+}
 document.addEventListener('click', async e => {
+  const ps = e.target.closest('[data-txpaste]'); if (ps){ txPaste(ps.dataset.txpaste); return; }
+  const sv = e.target.closest('[data-txsave]'); if (sv){ const id = sv.dataset.txsave, txt = $('#txArea').value.trim();
+    if (!txt){ txClose(); return; }
+    try{ await audPut('tx-'+id, {name:'Eingefügter Text', files:[{name:'transkript.txt', type:'text/plain', blob:new Blob([txt], {type:'text/plain'})}]}); AUD_META['tx-'+id] = {name:'Eingefügter Text', n:1}; audRefreshBox(); txOpen(id); }
+    catch(err){ alert('Der Text konnte nicht gespeichert werden.'); } return; }
   const o = e.target.closest('[data-txopen]'); if (o){ txOpen(o.dataset.txopen); return; }
   if (e.target.closest('#txClose')){ txClose(); return; }
   const d = e.target.closest('[data-txdel]'); if (d){ const id = d.dataset.txdel; if (txOpenId===id) txClose(); await audDel('tx-'+id); AUD_META['tx-'+id] = null; localStorage.removeItem('b2g-txpos-'+id); audRefreshBox(); }
