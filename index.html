@@ -2546,7 +2546,7 @@ const SVG = {
   del:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7m-7 0 1 12.5h8L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   pen:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
   read:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1V19c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6.5V20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>'};
-const TX_ACC = 'accept="text/plain,.txt,application/pdf,.pdf,image/*" multiple';
+const TX_ACC = 'accept="text/plain,.txt,text/markdown,.md,.markdown,application/pdf,.pdf,image/*" multiple';
 const AU_ACC = 'accept=".mp3,.m4a,.aac,.wav,.ogg,audio/mpeg,audio/mp4,audio/x-m4a"';
 function aRow(ic, label, meta, btns){ return `<div class="ab-row"><span class="ab-ic">${ic}</span><span class="ab-t"><b>${label}</b><small>${meta}</small></span><span class="ab-btns">${btns}</span></div>`; }
 function audBoxHTML(t){
@@ -2646,7 +2646,7 @@ async function txOpen(id){
   $('#txv').hidden = false; document.body.classList.add('tx-on'); txPlace(); $('#txEdit').hidden = false; body.scrollTop = +(localStorage.getItem('b2g-txpos-'+id)||0);
   const out = document.createElement('div');
   for (const f of v.files){
-    if (f.type==='text/plain' || /\.txt$/i.test(f.name||'')){
+    if (/^text\//.test(f.type||'') || /\.(txt|md|markdown)$/i.test(f.name||'')){
       const art = document.createElement('article'); art.className = 'tx-text';
       art.innerHTML = txMd(await f.blob.text());
       out.appendChild(art); continue;
@@ -2680,7 +2680,7 @@ document.addEventListener('change', async e => {
 });
 async function txPaste(id){
   const cur = await audGet('tx-'+id); let txt = '';
-  if (cur){ for (const f of cur.files) if (f.type==='text/plain' || /\.txt$/i.test(f.name||'')) txt += (txt?'\n':'')+await f.blob.text(); }
+  if (cur){ for (const f of cur.files) if (/^text\//.test(f.type||'') || /\.(txt|md|markdown)$/i.test(f.name||'')) txt += (txt?'\n':'')+await f.blob.text(); }
   const t = MT.find(x => x.id===id); txOpenId = null;
   $('#txTitle').textContent = (t ? t.title : '')+' · Text einfügen';
   $('#txBody').innerHTML = `<div class="tx-edit"><details class="tx-help"><summary>✨ Formatieren – so geht’s</summary><table>
