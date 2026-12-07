@@ -238,6 +238,18 @@ details.sv[open]>summary::after{transform:rotate(180deg)}
 .sx-sug{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
 #aud{flex:1 1 auto;min-width:0;height:46px;box-sizing:border-box;display:flex;align-items:center;gap:4px;padding:3px 6px 3px 4px;border:1.5px solid color-mix(in srgb,#7c5cc4 55%,var(--line));border-radius:14px;background:color-mix(in srgb,#7c5cc4 7%,var(--surface))}
 #aud[hidden]{display:none}
+#txv{position:fixed;left:0;right:0;bottom:0;top:64px;z-index:40;display:flex;flex-direction:column;background:var(--bg)}
+#txv[hidden]{display:none}
+body.tx-on{overflow:hidden}
+.tx-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;border-bottom:1.5px solid color-mix(in srgb,#7c5cc4 45%,var(--line));background:color-mix(in srgb,#7c5cc4 7%,var(--surface))}
+.tx-bar b{font:700 15px var(--f-body);color:var(--ink)}
+#txBody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px calc(24px + env(safe-area-inset-bottom))}
+#txBody>div{display:flex;flex-direction:column;align-items:center;gap:12px}
+.tx-page{display:block;max-width:100%;height:auto;background:#fff;border-radius:6px;box-shadow:0 1px 6px rgba(0,0,0,.18)}
+.tx-load{color:var(--muted);text-align:center;margin:30px 0}
+.tx-part{flex:1 1 100%;margin-top:12px;padding-top:12px;border-top:1px dashed color-mix(in srgb,#7c5cc4 40%,var(--line));display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tx-part .aud-h{flex:1 1 100%}.tx-part small{flex:1 1 100%}
+.tx-ic{font-size:15px}
 body.aud-on .top .brand .bname{display:none}
 body.aud-on .top .sync{display:none}
 #aud button{border:0;background:none;color:var(--ink);font:700 12.5px var(--f-body);padding:4px 3px;cursor:pointer;flex:none;line-height:1}
@@ -885,6 +897,7 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 
   <section class="view" id="v-kurzvortrag"><div id="kvArea"></div></section>
   <section class="view" id="v-buch"><div id="buchArea"></div></section>
+  <div id="txv" hidden><div class="tx-bar"><b id="txTitle">Transkript</b><button class="btn ghost" id="txClose" aria-label="Schließen">✕ Schließen</button></div><div id="txBody"></div></div>
   <section class="view" id="v-profil"><div id="profArea"></div></section>
   <section class="view" id="v-pruefung">
     <h1 class="page-h1">Prüfungsvorbereitung</h1>
@@ -1058,7 +1071,7 @@ function mergeRemote(r){
   if (Array.isArray(r.my)){ const m = new Map(MY.map(x => [x.id, x])); r.my.forEach(x => { const a = m.get(x.id); if (!a || (x.t||0) > (a.t||0)) m.set(x.id, x); }); MY = [...m.values()]; }
   if (r.pr){ const tm = {...PROF.tm}; for (const k in (r.pr.tm||{})) tm[k] = Math.max(tm[k]||0, r.pr.tm[k]);
     const cat = {...(PROF.cat||{})}; for (const d in (r.pr.cat||{})){ cat[d] = {...(cat[d]||{})}; for (const c in r.pr.cat[d]) cat[d][c] = Math.max(cat[d][c]||0, r.pr.cat[d][c]); }
-    if ((r.pr.t||0) > (PROF.t||0)) PROF = {...PROF, goal:r.pr.goal||PROF.goal, name:r.pr.name||'', lang:r.pr.lang||PROF.lang||'none', zer:!!r.pr.zer, t:r.pr.t}; PROF.tm = tm; PROF.cat = cat; }
+    if ((r.pr.t||0) > (PROF.t||0)) PROF = {...PROF, goal:r.pr.goal||PROF.goal, name:r.pr.name||'', lang:r.pr.lang||PROF.lang||'none', zer:!!r.pr.zer, tx:!!r.pr.tx, t:r.pr.t}; PROF.tm = tm; PROF.cat = cat; }
 }
 async function initCloud(){
   if (!window.claude || !window.claude.use) return;
@@ -1945,6 +1958,9 @@ function renderProfil(){
       <p style="margin:6px 0 0">Zeigt hinten auf den Karten den Kasten „Wort zerlegt &amp; Wortfamilie“: Teile des Wortes, Sinn, ein kurzes Beispiel und verwandte Wörter.</p>
       <div class="pf-langs"><button data-zer="0" class="${PROF.zer?'':'on'}"><span class="tr-flag">🚫</span>Aus</button><button data-zer="1" class="${PROF.zer?'on':''}"><span class="tr-flag"><svg class="zer-ic" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3.5" fill="#d93a3a"/><path d="M6.5 3h3v3.5H13v3H9.5V13h-3V9.5H3v-3h3.5z" fill="#fff"/></svg></span>An</button></div>
       <p class="hint" style="margin:10px 0 0">⚠️ Mit KI (Claude) erstellt – nicht aus dem Protokoll. Bitte selbst prüfen.</p></div>
+    <div class="panel pf-sec"><div class="lbl">Transkript (Hörtexte)</div>
+      <p style="margin:6px 0 0">Zeigt im Audio-Kasten der Modelltests einen Bereich für das Transkript. Du wählst die Datei (PDF oder Fotos) selbst – sie bleibt nur auf diesem Gerät.</p>
+      <div class="pf-langs"><button data-txs="0" class="${PROF.tx?'':'on'}"><span class="tr-flag">🚫</span>Aus</button><button data-txs="1" class="${PROF.tx?'on':''}"><span class="tr-flag">📄</span>An</button></div></div>
     <div class="panel pf-sec"><div class="lbl">Über diese App</div>
       <p style="margin:6px 0 0;line-height:1.55">B2-Gipfel ist eine Lernhilfe für unseren Deutsch-Intensivkurs (B1+ und B2). Die Wörter kommen aus den Unterrichts-Protokollen des Kurses, aus dem Kursbuch <i>Linie B2</i> und aus den Modelltests, die wir im Kurs gemacht haben.</p>
       <p style="margin:8px 0 0;line-height:1.55">Erklärungen, Beispiele mit <span class="gen-tag">ergänzt</span>, Übersetzungen und Teile der Grammatik wurden mit KI (Claude) erstellt. Die App ersetzt nicht den Unterricht und deckt nicht alle Wörter ab. Fehler sind möglich – bitte alles selbst prüfen. Im Zweifel gilt immer das Protokoll bzw. die Lehrkraft.</p>
@@ -1957,6 +1973,7 @@ document.addEventListener('click', e => {
   if (sg){ const box = sg.closest('[id^="sxRes"]'); const inp = box && document.getElementById(box.id.replace('Res', ''));
     if (inp){ inp.value = sg.dataset.sxsug; inp.dispatchEvent(new Event('input', {bubbles: true})); inp.focus(); } return; }
   const r = e.target.closest('[data-pfrange]'); if (r){ pfRange = r.dataset.pfrange; renderProfil(); return; }
+  const txs = e.target.closest('[data-txs]'); if (txs && currentView()==='profil'){ PROF.tx = txs.dataset.txs==='1'; PROF.t = Date.now(); persist(); renderProfil(); return; }
   const zt = e.target.closest('[data-zer]'); if (zt && currentView()==='profil'){ PROF.zer = zt.dataset.zer==='1'; PROF.t = Date.now(); persist(); if (PROF.zer) loadZER(); renderProfil(); return; }
   const lg = e.target.closest('[data-lang]'); if (lg && currentView()==='profil'){ PROF.lang = lg.dataset.lang; PROF.t = Date.now(); persist(); loadTR(); renderProfil(); return; } // TR: Sprache wählen
   const b = e.target.closest('[data-goal],[data-goalstep]'); if (!b) return;
@@ -2479,22 +2496,36 @@ async function audPut(id, v){ const db = await audDb(); return new Promise((res,
 async function audDel(id){ const db = await audDb(); return new Promise(res => { const tx = db.transaction('f','readwrite'); tx.objectStore('f').delete(id); tx.oncomplete = res; tx.onerror = res; }); }
 const AUD_META = {}; let audCur = null, audUrl = null;
 const fmtT = x => { x = Math.max(0, Math.floor(x||0)); return Math.floor(x/60)+':'+String(x%60).padStart(2,'0'); };
+function txPart(t){
+  if (!PROF.tx) return '';
+  const k = 'tx-'+t.id, m = AUD_META[k];
+  if (m === undefined){ audGet(k).then(v => { AUD_META[k] = v ? {name:v.name, n:v.files.length} : null; audRefreshBox(); }); return ''; }
+  const acc = 'accept="application/pdf,.pdf,image/*" multiple';
+  if (!m) return `<div class="tx-part"><div class="aud-h"><span class="tx-ic">📄</span><span>Transkript</span></div>
+    <label class="btn">＋ Transkript wählen (PDF oder Fotos)<input type="file" ${acc} data-txfile="${t.id}" hidden></label>
+    <small>Wähle das Transkript aus deinem Buch (PDF oder Fotos der Seiten). Es bleibt nur auf diesem Gerät.</small></div>`;
+  return `<div class="tx-part"><div class="aud-h"><span class="tx-ic">📄</span><span>Transkript</span></div>
+    <button class="btn primary" data-txopen="${t.id}">📖 Text lesen</button>
+    <label class="btn">Ersetzen<input type="file" ${acc} data-txfile="${t.id}" hidden></label>
+    <button class="btn ghost" data-txdel="${t.id}">Löschen</button>
+    <small>${esc(m.name)}${m.n>1?' + '+(m.n-1)+' weitere':''} · nur auf diesem Gerät</small></div>`;
+}
 function audBoxHTML(t){
   const m = AUD_META[t.id];
   if (m === undefined){ audGet(t.id).then(v => { AUD_META[t.id] = v ? {name:v.name, size:v.blob.size} : null; const b = document.getElementById('audBox'); if (b && b.dataset.test===t.id) b.innerHTML = audBoxHTML(t); }); return ''; }
   const ic = '<svg class="pr-ic" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3.5" fill="#7c5cc4"/><path d="M5 10.5V6.2l6-1.4v4.4" stroke="#fff" stroke-width="1.1" fill="none"/><circle cx="4.4" cy="10.6" r="1.4" fill="#fff"/><circle cx="10.4" cy="9.3" r="1.4" fill="#fff"/></svg>';
   if (!m) return `<div class="aud-box"><div class="aud-h">${ic}<span>Hörtexte (Audio)</span></div>
     <label class="btn">＋ Audiodatei wählen<input type="file" accept=".mp3,.m4a,.aac,.wav,.ogg,audio/mpeg,audio/mp4,audio/x-m4a" data-audfile="${t.id}" hidden></label>
-    <small>Die Datei bleibt nur auf diesem Gerät gespeichert. Danach kannst du sie hier abspielen und gleichzeitig in der App weiterlernen.</small></div>`;
+    <small>Die Datei bleibt nur auf diesem Gerät gespeichert. Danach kannst du sie hier abspielen und gleichzeitig in der App weiterlernen.</small>${txPart(t)}</div>`;
   const playing = audCur===t.id;
   return `<div class="aud-box"><div class="aud-h">${ic}<span>Hörtexte (Audio)</span></div>
     <button class="btn primary" data-audplay="${t.id}">${playing?'🎧 Player öffnen':'▶ Abspielen'}</button>
     <label class="btn">Ersetzen<input type="file" accept=".mp3,.m4a,.aac,.wav,.ogg,audio/mpeg,audio/mp4,audio/x-m4a" data-audfile="${t.id}" hidden></label>
     <button class="btn ghost" data-auddel="${t.id}">Löschen</button>
-    <small>${esc(m.name)} · ${(m.size/1048576).toFixed(1)} MB · nur auf diesem Gerät</small></div>`;
+    <small>${esc(m.name)} · ${(m.size/1048576).toFixed(1)} MB · nur auf diesem Gerät</small>${txPart(t)}</div>`;
 }
 function audRefreshBox(){ const b = document.getElementById('audBox'); if (b){ const t = MT.find(x => x.id===b.dataset.test); if (t) b.innerHTML = audBoxHTML(t); } }
-async function audOpen(id){
+async function audOpen(id, noPlay){
   audInit(); const v = await audGet(id); if (!v) return;
   const el = $('#audEl'), t = MT.find(x => x.id===id);
   if (audCur !== id){
@@ -2505,7 +2536,7 @@ async function audOpen(id){
   }
   $('#audTitle').textContent = (t ? t.title.replace('Modelltest ','MT') : '')+' · Hören';
   $('#aud').hidden = false; document.body.classList.add('aud-on');
-  try{ await el.play(); }catch(e){}
+  if (!noPlay){ try{ await el.play(); }catch(e){} }
   if ('mediaSession' in navigator){ try{ navigator.mediaSession.metadata = new MediaMetadata({title:(t?t.title:'')+' · Hörtexte', artist:'B2-Gipfel'});
     navigator.mediaSession.setActionHandler('seekbackward', () => el.currentTime -= 10); navigator.mediaSession.setActionHandler('seekforward', () => el.currentTime += 10); }catch(e){} }
   audRefreshBox();
@@ -2527,6 +2558,53 @@ function audInit(){
   const RATES = [1, 1.25, 0.85]; $('#audRate').onclick = () => { const i = (RATES.indexOf(el.playbackRate)+1) % RATES.length; el.playbackRate = RATES[i]; $('#audRate').textContent = RATES[i]+'×'; };
   $('#audClose').onclick = () => { el.pause(); $('#aud').hidden = true; document.body.classList.remove('aud-on'); };
 }
+/* ---------- Transkript-Leser (Datei nur lokal) ---------- */
+let txUrls = [], txOpenId = null, pdfLib = null;
+function txClose(){ const v = $('#txv'); if (!v) return; v.hidden = true; document.body.classList.remove('tx-on'); txUrls.forEach(u => URL.revokeObjectURL(u)); txUrls = []; $('#txBody').innerHTML = ''; txOpenId = null; }
+function txPlace(){ const v = $('#txv'); if (!v || v.hidden) return; const h = document.querySelector('header.top'); v.style.top = (h ? Math.round(h.getBoundingClientRect().bottom) : 0)+'px'; }
+async function txOpen(id){
+  const v = await audGet('tx-'+id); if (!v) return;
+  const t = MT.find(x => x.id===id); txOpenId = id;
+  if (AUD_META[id]) audOpen(id, true);
+  $('#txTitle').textContent = (t ? t.title : '')+' · Transkript';
+  const body = $('#txBody'); body.innerHTML = '<p class="tx-load">Wird geladen …</p>';
+  $('#txv').hidden = false; document.body.classList.add('tx-on'); txPlace(); body.scrollTop = +(localStorage.getItem('b2g-txpos-'+id)||0);
+  const out = document.createElement('div');
+  for (const f of v.files){
+    if (f.type==='application/pdf' || /\.pdf$/i.test(f.name||'')){
+      try{
+        if (!pdfLib){ pdfLib = await import('./lib/pdf.min.mjs'); pdfLib.GlobalWorkerOptions.workerSrc = './lib/pdf.worker.min.mjs'; }
+        const doc = await pdfLib.getDocument({data: new Uint8Array(await f.blob.arrayBuffer())}).promise;
+        const W = Math.min(body.clientWidth - 24, 900), dpr = Math.min(window.devicePixelRatio||1, 3);
+        for (let p = 1; p <= doc.numPages; p++){
+          const pg = await doc.getPage(p), vp0 = pg.getViewport({scale:1}), sc = W/vp0.width, vp = pg.getViewport({scale:sc*dpr});
+          const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height; c.className = 'tx-page'; c.style.width = W+'px';
+          await pg.render({canvasContext:c.getContext('2d'), viewport:vp}).promise; out.appendChild(c);
+          if (txOpenId!==id) return;
+        }
+      }catch(err){ const p = document.createElement('p'); p.className = 'tx-load'; p.textContent = 'PDF konnte nicht geöffnet werden.'; out.appendChild(p); }
+    } else {
+      const u = URL.createObjectURL(f.blob); txUrls.push(u);
+      const im = new Image(); im.src = u; im.className = 'tx-page'; im.alt = ''; out.appendChild(im);
+    }
+  }
+  if (txOpenId!==id) return;
+  body.innerHTML = ''; body.appendChild(out); body.scrollTop = +(localStorage.getItem('b2g-txpos-'+id)||0);
+}
+window.addEventListener('resize', txPlace);
+document.addEventListener('change', async e => {
+  const f = e.target.closest && e.target.closest('[data-txfile]'); if (!f || !f.files || !f.files.length) return;
+  const id = f.dataset.txfile, files = [...f.files].sort((a,b) => a.name.localeCompare(b.name, undefined, {numeric:true}));
+  try{ await audPut('tx-'+id, {name:files[0].name, files:files.map(x => ({name:x.name, type:x.type, blob:x}))}); AUD_META['tx-'+id] = {name:files[0].name, n:files.length}; localStorage.removeItem('b2g-txpos-'+id); audRefreshBox(); }
+  catch(err){ alert('Die Datei konnte nicht gespeichert werden (zu wenig Speicher?).'); }
+});
+document.addEventListener('click', async e => {
+  const o = e.target.closest('[data-txopen]'); if (o){ txOpen(o.dataset.txopen); return; }
+  if (e.target.closest('#txClose')){ txClose(); return; }
+  const d = e.target.closest('[data-txdel]'); if (d){ const id = d.dataset.txdel; if (txOpenId===id) txClose(); await audDel('tx-'+id); AUD_META['tx-'+id] = null; localStorage.removeItem('b2g-txpos-'+id); audRefreshBox(); }
+});
+document.addEventListener('scroll', e => { if (e.target && e.target.id==='txBody' && txOpenId){ try{ localStorage.setItem('b2g-txpos-'+txOpenId, e.target.scrollTop); }catch(_){} } }, true);
+window.addEventListener('hashchange', txClose);
 document.addEventListener('change', async e => {
   const f = e.target.closest && e.target.closest('[data-audfile]'); if (!f || !f.files || !f.files[0]) return;
   const id = f.dataset.audfile, file = f.files[0];
