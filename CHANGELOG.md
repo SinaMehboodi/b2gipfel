@@ -6,6 +6,12 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.5.0 — 2026-12-08 (Build 150)
+- Neue Kopfzeile auf allen Unterseiten (Modell H2): schmale, mitlaufende Pfad-Leiste mit rundem Zurück-Knopf, z. B. „‹  Linie B2 › Kapitel 4: Tourismus“. Gilt für Linie B2, Grammatik, Schreiben, Kurzvortrag, Modelltests, Wortliste und Profil.
+- Der Seitentitel steht jetzt in der Wortschatz-Box (statt darüber); der Hinweistext wandert mit in die Box.
+- Titel ohne Aktion (Grammatik, Prüfung, Schreiben, Kurzvortrag …) stehen ohne Rahmen – Boxen gibt es nur noch für Dinge, die man antippen oder benutzen kann.
+- Geprüft: 120 Seiten/Unterseiten, keine Fehler, nichts ragt heraus.
+
 ## 2.4.3 — 2026-12-08 (Build 149)
 - Typo-Raster: Titel 21 px (Seiten-Box) / 19 px (Kacheln) / 17 px (Abschnitte im Inhalt), Beschreibungstext 14 px.
 - Labels überall schlicht (Unterricht-Datum nicht mehr GROSS/fett).

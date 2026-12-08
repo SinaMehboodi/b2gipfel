@@ -940,6 +940,18 @@ a.g-tile.hub{text-decoration:none;color:inherit}
 .kv-bar:not(.static) .kv-seg{align-items:center;text-align:center;padding:6px 2px}
 .kv-bar:not(.static) .kv-seg b{font-size:15px}
 .kv-leg{display:flex;flex-wrap:wrap;gap:4px 12px;margin:8px 0 10px;font-size:13px;color:var(--muted)}.kv-leg b{color:var(--ink)}
+/* Pfad-Leiste (v2.5.0) */
+.crumb{position:sticky;top:calc(var(--hdr,57px) + 4px);z-index:15;display:flex;align-items:center;gap:10px;margin:-12px 0 12px;padding:5px 14px 5px 5px;border-radius:999px;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 16px -10px rgba(0,0,0,.35)}
+.cr-back{flex:none;width:32px;height:32px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;color:#fff;cursor:pointer;position:relative;background:linear-gradient(145deg,#5b8ff0,#2f6fd6);box-shadow:0 3px 10px -3px rgba(47,111,214,.7),inset 0 1px 0 rgba(255,255,255,.35);text-decoration:none}
+.cr-back svg{width:17px;height:17px;display:block}.cr-back:active{transform:scale(.9)}
+.cr-path{flex:1;min-width:0;display:flex;align-items:baseline;gap:6px;font-size:14px;color:var(--muted);white-space:nowrap;cursor:pointer}
+.cr-up{flex:none}.cr-sep{flex:none;opacity:.55}
+.cr-path b{color:var(--ink);font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.wsh-d{font-size:14px;color:var(--muted);line-height:1.45;margin-top:4px}
+.page-box .wsh-b:empty{display:none}
+.wsh-t .tl-i{width:24px;height:24px;border-radius:7px;vertical-align:-3px}.wsh-t .tl-i svg{width:15px;height:15px}
+/* Titel ohne Aktion: keine Box (v2.5.0) */
+.mt-ws.page-box{background:none!important;border:0!important;box-shadow:none!important;padding:2px 2px 0!important;border-radius:0!important}
 </style>
 
 <style id="infoTeal">
@@ -1059,7 +1071,7 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 
   <!-- LIST -->
   <section class="view" id="v-liste">
-    <h1 style="font-size:32px">Wortliste</h1>
+    <div class="g-head"><a class="btn" href="#wortschatz">← Wortschatz</a><h1>Wortliste</h1></div>
     <div class="filters">
       <input id="q" type="search" placeholder="Wort oder Erklärung suchen …" aria-label="Suchen">
       <select id="fLesson" aria-label="Unterricht"></select>
@@ -1216,7 +1228,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.4.3', APP_BUILD = 149, APP_DATE = '8. Dezember 2026';
+const APP_VERSION = '2.5.0', APP_BUILD = 150, APP_DATE = '8. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 // eigene Wörter: {id, w, pos, art, pl, pres, prat, perf, def, ex1, ex2, t, del}
@@ -2111,7 +2123,7 @@ function renderProfil(){
   const chart = (arr, goal) => { const mx = Math.max(goal||0, ...arr.map(x=>x.s), 60) * 1.12;
     return `<div class="pf-chart">${goal? `<div class="goal" style="bottom:calc(${(goal/mx*100).toFixed(1)}% * (150 - 40) / 150 + 22px)"><span>Ziel</span></div>`:''}${arr.map(x => `<div class="col"><span class="v">${x.s>=60? Math.round(x.s/60):''}</span><div class="bar${goal && x.s<goal?' low':''}" style="height:${(x.s/mx*100*(110/150)).toFixed(1)}%"></div><span class="lb">${x.lb}</span></div>`).join('')}</div>`; };
   const presets = [10,15,20,30,45,60];
-  $('#profArea').innerHTML = `
+  $('#profArea').innerHTML = `<div class="g-head"><button class="btn" id="pfBack">← Zurück</button><h1>Mein Profil</h1></div>
     <div class="panel"><div class="pf-head"><div class="pf-av">${PROF.name? esc(PROF.name.trim()[0].toUpperCase()) : '👤'}</div>
       <input class="pf-name" id="pfName" value="${esc(PROF.name||'')}" placeholder="Dein Name" maxlength="30" autocomplete="off"></div>
       <p class="hint" style="margin:8px 0 0">Gezählt wird nur echtes Lernen: Karteikarten üben, ein Grammatik-Thema, eine Schreib-Aufgabe oder dein Kurzvortrag. Menüs und Übersichten zählen nicht, Pausen über 1,5 Minuten auch nicht. Alles bleibt nur auf deinem Gerät.</p></div>
@@ -2780,15 +2792,50 @@ const LBL_ICO = {
  '🧩':['#e04848','<path d="M9 3h6v3a2 2 0 1 0 4 0h2v6h-3a2 2 0 1 0 0 4h3v5H3v-5h3a2 2 0 1 0 0-4H3V6h6z" fill="currentColor"/>']};
 const LBL_RE = new RegExp('^\\s*('+Object.keys(LBL_ICO).map(k => k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\s*');
 function decoLabels(root){
-  (root||document).querySelectorAll('.src, .lbl, .g-head h1').forEach(el => {
+  (root||document).querySelectorAll('.src, .lbl, .g-head h1, .wsh-t').forEach(el => {
     const tn = [...el.childNodes].find(n => n.nodeType===3 && n.nodeValue.trim()); if (!tn) return;
     const m = tn.nodeValue.match(LBL_RE); if (!m) return;
     const [c, path] = LBL_ICO[m[1]]; const sp = document.createElement('span'); sp.className = 'tl-i'; sp.style.background = c; sp.setAttribute('aria-hidden','true');
     sp.innerHTML = '<svg viewBox="0 0 24 24">'+path+'</svg>'; tn.nodeValue = tn.nodeValue.slice(m[0].length); el.insertBefore(sp, tn);
   });
 }
-new MutationObserver(() => { clearTimeout(decoLabels.t); decoLabels.t = setTimeout(() => decoLabels(), 0); }).observe(document.body, {childList:true, subtree:true});
-setTimeout(() => decoLabels(), 0);
+/* Kopfzeile der Unterseiten (v2.5.0, Modell H2): Pfad-Leiste + Titel in der Box */
+const CHEV_L = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function crumbs(){
+  document.querySelectorAll('.g-head:not([data-cr])').forEach(gh => {
+    gh.dataset.cr = '1';
+    const back = gh.querySelector('.btn:not(.primary)'), h1 = gh.querySelector('h1'); if (!back || !h1) return;
+    const extra = [...gh.querySelectorAll('.btn')].filter(b => b!==back);
+    const label = back.textContent.replace(/^\s*←\s*/,'').replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u,'').trim();
+    const cur = h1.textContent.replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u,'').trim();
+    const bar = document.createElement('div'); bar.className = 'crumb';
+    back.className = 'cr-back'; back.removeAttribute('style'); back.setAttribute('aria-label','Zurück zu '+label); back.innerHTML = CHEV_L;
+    const path = document.createElement('span'); path.className = 'cr-path';
+    path.innerHTML = `<span class="cr-up">${esc(label)}</span><span class="cr-sep">›</span><b>${esc(cur)}</b>`;
+    path.addEventListener('click', () => back.click());
+    bar.append(back, path);
+    // nächstes Inhaltselement suchen (Hinweis überspringen)
+    let nx = gh.nextElementSibling, hint = null;
+    if (nx && nx.matches('p.hint')) { hint = nx; nx = nx.nextElementSibling; }
+    const box = nx && nx.matches('.mt-ws') && nx.querySelector(':scope > .wsh');
+    const tHTML = h1.innerHTML;
+    if (box){
+      box.querySelector('.wsh-t').innerHTML = tHTML;
+      if (hint){ const d = document.createElement('div'); d.className = 'wsh-d'; d.innerHTML = hint.innerHTML; box.querySelector('.wsh-m').after(d); hint.remove(); }
+      if (extra.length){ const b = box.querySelector('.wsh-b'); extra.forEach(x => b.prepend(x)); }
+    } else {
+      const pb = document.createElement('div'); pb.className = 'mt-ws page-box';
+      pb.innerHTML = `<div class="wsh"><h2 class="wsh-t">${tHTML}</h2><div class="wsh-m">${hint ? hint.innerHTML : ''}</div><div class="wsh-b"></div></div>`;
+      extra.forEach(x => pb.querySelector('.wsh-b').append(x));
+      if (hint) hint.remove();
+      gh.after(pb);
+    }
+    gh.replaceWith(bar);
+  });
+}
+new MutationObserver(() => { crumbs(); clearTimeout(decoLabels.t); decoLabels.t = setTimeout(() => decoLabels(), 0); }).observe(document.body, {childList:true, subtree:true});
+setTimeout(() => { crumbs(); decoLabels(); }, 0);
+document.addEventListener('click', e => { if (e.target.closest('#pfBack')) { if (history.length > 1) history.back(); else location.hash = '#wortschatz'; } });
 
 /* ---------- Transkript-Leser (Datei nur lokal) ---------- */
 let txUrls = [], txOpenId = null, pdfLib = null;
