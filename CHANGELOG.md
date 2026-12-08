@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.5.6 — 2026-12-09 (Build 156)
+- Wortschatz-Startbox kompakter (Modell W1): Farben-Legende entfernt, Zahlen „heute geübt / Tage in Folge / Wörter insgesamt“ kleiner.
+
 ## 2.5.5 — 2026-12-09 (Build 155)
 - Profil: unter 1 Minute steht „<1 Min“ statt „0 Min“ (passt jetzt zu Prozent und Balken); farbige Symbole statt Emojis bei „Wofür du deine Zeit nutzt“; Diagramm „Jetzt“ statt „Diese“.
 - Profil-Leiste zeigt, woher man kommt (z. B. „Grammatik › Mein Profil“).
