@@ -958,7 +958,8 @@ a.g-tile.hub{text-decoration:none;color:inherit}
 .flipbtn[hidden],.answer[hidden]{display:none!important}
 .answer button{height:100%!important;padding:4px!important;justify-content:center}
 .navrow{margin-top:6px!important;min-height:40px}
-.word .case,.front .case{font-size:.5em!important;vertical-align:.18em!important;padding:.1em .4em!important}
+.word .case,.front .case,.back-word .case{font-size:max(14px,.5em)!important;vertical-align:.18em!important;padding:.12em .42em!important;border-radius:7px!important}
+.fam .case{font-size:12px!important}
 /* v2.5.1: Profil-Statistik (Modell P1) */
 .pf-today{flex-direction:column;align-items:stretch!important;gap:14px!important}.pf-today>.pf-ring{align-self:center}.pf-msg{text-align:center;font-size:15px}
 .pf-ring{width:120px!important;height:120px!important}.pf-ring div{width:96px!important;height:96px!important}.pf-ring b{font-size:26px!important}
@@ -1253,7 +1254,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.5.2', APP_BUILD = 152, APP_DATE = '8. Dezember 2026';
+const APP_VERSION = '2.5.3', APP_BUILD = 153, APP_DATE = '8. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 // eigene Wörter: {id, w, pos, art, pl, pres, prat, perf, def, ex1, ex2, t, del}

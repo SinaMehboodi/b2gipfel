@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.5.3 — 2026-12-09 (Build 153)
+- AKK/DAT/GEN-Pills auf allen Karten mit Mindestgröße 14 px (Vorder- und Rückseite), auch bei langen Wörtern mit kleinerer Schrift; Wortfamilie 12 px. Geprüft an allen 2700 Karten.
+
 ## 2.5.2 — 2026-12-09 (Build 152)
 - Meine Wörter: „Neues Wort“ und „Lernen“ als zwei gleich breite, neutrale Knöpfe über die ganze Breite, mit farbigem rundem Symbol (lila ＋, grün ▶).
 
