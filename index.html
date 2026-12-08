@@ -158,7 +158,7 @@ main.wrap{padding-top:28px;padding-bottom:120px}
 .tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--new-bg);color:var(--muted);white-space:nowrap}
 .tag.lv{background:color-mix(in srgb,var(--lvc) 14%,transparent);color:var(--lvc)}
 .tag.lv{min-width:0;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
-.tag.lv.kurs{background:color-mix(in srgb,var(--c-violet) 14%,transparent);color:var(--c-violet)}
+
 .face-head .iconbtn{flex-shrink:0}.face-head .sp{min-width:0}
 .tag.st-k{background:var(--ok-bg);color:var(--ok)} .tag.st-u{background:var(--mid-bg);color:var(--mid)} .tag.st-x{background:var(--bad-bg);color:var(--bad)}
 .tag.lab{background:transparent;border:1px solid var(--line)}
@@ -344,6 +344,22 @@ button.ac.ic{width:32px;height:32px;padding:0!important}
 .pn-lbl{font:800 11.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:10px 0 6px}
 .pn-line{padding:9px 12px;border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) 6%,transparent);border-radius:0 10px 10px 0;margin-bottom:8px;font:400 16.5px/1.55 var(--f-word)}
 .pn-line small{display:block;margin-top:4px;font:600 11.5px var(--f-body);color:var(--muted)}
+
+:root{--s-kurs:#7c5cc4;--s-buch:#2f6fd6;--s-mt:#0e8fa3;--s-gram:#d0457c;--s-rm:#b58a00;--s-mein:#e2702a;--s-mix:#1aa37a}
+:root[data-theme="dark"]{--s-kurs:#a48be8;--s-buch:#5b8ff0;--s-mt:#29c0d6;--s-gram:#ec6f9f;--s-rm:#e3b53b;--s-mein:#f28c4a;--s-mix:#34c995}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--s-kurs:#a48be8;--s-buch:#5b8ff0;--s-mt:#29c0d6;--s-gram:#ec6f9f;--s-rm:#e3b53b;--s-mein:#f28c4a;--s-mix:#34c995}}
+#v-lernen{--dk:var(--s-mix)}
+.study-top{display:flex!important;align-items:center;gap:10px!important;margin-bottom:12px!important;padding:8px 12px 8px 8px;border-radius:18px;background:var(--surface);border:1px solid color-mix(in srgb,var(--dk) 32%,var(--line))}
+.sb-back{width:34px;height:34px;flex:none;border-radius:50%;border:0;padding:0;display:grid;place-items:center;color:#fff;cursor:pointer;position:relative;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--dk) 65%,#fff),var(--dk));box-shadow:0 3px 9px -3px color-mix(in srgb,var(--dk) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .12s ease}
+.sb-back:active{transform:scale(.9)}.sb-back svg{width:16px;height:16px;display:block}
+.sb-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.sb-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.study-top .title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 12.5px var(--f-body)!important;color:var(--muted)!important}
+.study-top .title b{font:700 15px var(--f-body);color:var(--ink)}
+.study-top .count{font:700 13px var(--f-body);color:var(--muted);white-space:nowrap;flex:none}.study-top .count b{color:var(--ink)}
+.study-top .progress{height:6px!important;flex:none!important;background:color-mix(in srgb,var(--muted) 22%,transparent)!important}
+.study-top .progress span{background:var(--dk)!important}
 .pf-ver{display:flex;align-items:center;gap:10px;margin:8px 0 2px;color:var(--muted);font-size:13px}.pf-vb{font:800 13px var(--f-body);color:#fff;background:linear-gradient(145deg,#a98bf0,#6d49c9);border-radius:999px;padding:3px 10px}
 .iconbtn.cbz{width:32px;height:32px;min-width:0;border-radius:50%;border:0;padding:0;display:grid;place-items:center;color:#fff;position:relative;text-decoration:none;transition:transform .12s ease}
 .iconbtn.cbz svg{width:16px;height:16px;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
@@ -965,10 +981,9 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
   <!-- STUDY -->
   <section class="view" id="v-lernen">
     <div class="study-top">
-      <button class="btn" id="exitStudy">← Zurück</button>
-      <div class="title" id="sessTitle"></div>
-      <div class="progress"><span id="sessBar"></span></div>
-      <div class="count" id="sessCount"></div>
+      <button class="sb-back" id="exitStudy" aria-label="Zurück" title="Zurück"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="sb-mid"><div class="sb-top"><div class="title" id="sessTitle"></div><div class="count" id="sessCount"></div></div>
+      <div class="progress"><span id="sessBar"></span></div></div>
     </div>
     <div id="studyArea">
       <div class="stage">
@@ -1152,7 +1167,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.2.1', APP_BUILD = 139, APP_DATE = '8. Dezember 2026';
+const APP_VERSION = '2.3.0', APP_BUILD = 140, APP_DATE = '8. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 // eigene Wörter: {id, w, pos, art, pl, pres, prat, perf, def, ex1, ex2, t, del}
@@ -1353,6 +1368,7 @@ function lessonNeighbor(id, step, set){
 function startSession(cards, title, opts={}){
   if (!cards.length) return;
   S = {cards, i:0, flipped:false, title, results:{}, dir:opts.dir||'fwd', nav:opts.nav||null, back: opts.back || (currentView()==='lernen' && S ? S.back : currentView())};
+  const ks = new Set(cards.map(srcKey)); $('#v-lernen').style.setProperty('--dk', SRC_C[ks.size===1 ? [...ks][0] : 'mix']);
   location.hash = 'lernen';
   $('#summary').hidden = true; $('#studyArea').hidden = false;
   renderCard();
@@ -1422,6 +1438,10 @@ function noteHTML(c, editing){
   if (n) return `<div class="nh">${pen}<span>Meine Notiz</span><button class="note-edit ac ed ic" aria-label="Notiz bearbeiten" title="Bearbeiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></button></div><div class="note-text" dir="auto">${esc(n).replace(/\n/g,'<br>')}</div>`;
   return `<button class="note-add">${pen}<span>Eigene Notiz hinzufügen</span></button>`;
 }
+/* Quellen-Farben: eine Farbe pro Herkunft – Etikett, Kartenschimmer und Lern-Leiste nutzen dieselbe */
+function srcKey(c){ const id = String(c.lesson||''); if (id.startsWith('mt/')) return 'mt'; if (id.startsWith('buch-')) return 'buch';
+  if (c.level==='G') return 'gram'; if (c.level==='S') return 'rm'; if (c.level==='Mein') return 'mein'; return 'kurs'; }
+const SRC_C = {kurs:'var(--s-kurs)', buch:'var(--s-buch)', mt:'var(--s-mt)', gram:'var(--s-gram)', rm:'var(--s-rm)', mein:'var(--s-mein)', mix:'var(--s-mix)'};
 function isCourse(c){ return /^B[12]-\d/.test(String(c.lesson||'')); }
 function shortLabel(c){
   const L = String(c.lessonLabel||''), id = String(c.lesson||'');
@@ -1474,7 +1494,7 @@ function renderCard(){
   const c = S.cards[S.i];
   const rev = S.dir==='rev' && !!(c.def || c.ex);
   const frontText = rev ? (c.def || c.ex) : c.front;
-  const lvc = c.level==='B2' ? '#2f9c90' : c.level==='Buch' ? 'var(--mark)' : c.level==='G' ? 'var(--gen)' : c.level==='S' ? '#b58a00' : '#5079c0';
+  const lvc = SRC_C[srcKey(c)];
   const stc = {k:'var(--ok)',u:'var(--mid)',x:'var(--bad)'}[st(c)] || 'transparent';
   ['#faceFront','#faceBack'].forEach(x => { $(x).style.setProperty('--lvc', lvc); $(x).style.setProperty('--stc', stc); });
   $('#faceFront').innerHTML = head(c) + `<div class="front-body">
@@ -1487,8 +1507,8 @@ function renderCard(){
   $('#flipBtn').hidden = S.flipped; $('#answer').hidden = !S.flipped;
   const r = S.results[S.i];
   $$('#answer button').forEach(b => b.classList.toggle('chosen', r===b.dataset.s));
-  $('#sessTitle').textContent = S.title;
-  $('#sessCount').textContent = `${S.i+1} / ${S.cards.length}`;
+  { const p = String(S.title).split(' · '); const t = $('#sessTitle'); t.innerHTML = '<b>'+esc(p[0])+'</b>'+(p.length>1 ? '<span> · '+esc(p.slice(1).join(' · '))+'</span>' : ''); }
+  $('#sessCount').innerHTML = `<b>${S.i+1}</b> / ${S.cards.length}`;
   $('#sessBar').style.width = (Object.keys(S.results).length/S.cards.length*100)+'%';
   $('#prevCard').disabled = S.i===0;
   $('#faceBack').scrollTop = 0;
