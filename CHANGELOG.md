@@ -6,6 +6,11 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## v2.0.1 · Build 135 · 2026-12-08
+- Kopfzeile: Profil und Hell/Dunkel als runde Farb-Buttons
+- Suchfeld: Lupe als Linien-Icon
+- Kleine farbige Symbole statt Emojis über den Kästen
+
 ## v2.0.0 · Build 134 · 2026-12-08
 - Einheitliche runde Farb-Buttons (Karte, Transkript, Kurzvortrag)
 - Versionsanzeige im Profil
