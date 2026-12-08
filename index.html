@@ -349,7 +349,7 @@ button.ac.ic{width:32px;height:32px;padding:0!important}
 :root[data-theme="dark"]{--s-kurs:#a48be8;--s-buch:#5b8ff0;--s-mt:#29c0d6;--s-gram:#ec6f9f;--s-rm:#e3b53b;--s-mein:#f28c4a;--s-mix:#34c995}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--s-kurs:#a48be8;--s-buch:#5b8ff0;--s-mt:#29c0d6;--s-gram:#ec6f9f;--s-rm:#e3b53b;--s-mein:#f28c4a;--s-mix:#34c995}}
 #v-lernen{--dk:var(--s-mix)}
-.study-top{position:sticky;top:calc(var(--hdr,57px) + 4px);z-index:15;display:flex!important;align-items:center;gap:9px!important;margin-bottom:8px!important;margin-top:-6px;padding:5px 12px 5px 5px;border-radius:16px;background:var(--surface);box-shadow:0 6px 16px -10px rgba(0,0,0,.35);border:1px solid color-mix(in srgb,var(--dk) 32%,var(--line))}
+.study-top{position:sticky;top:calc(var(--hdr,57px) + 4px);z-index:15;display:flex!important;align-items:center;gap:9px!important;margin-bottom:4px!important;margin-top:-12px;padding:5px 12px 5px 5px;border-radius:16px;background:var(--surface);box-shadow:0 6px 16px -10px rgba(0,0,0,.35);border:1px solid color-mix(in srgb,var(--dk) 32%,var(--line))}
 .sb-back{width:30px;height:30px;flex:none;border-radius:50%;border:0;padding:0;display:grid;place-items:center;color:#fff;cursor:pointer;position:relative;
   background:linear-gradient(145deg,color-mix(in srgb,var(--dk) 65%,#fff),var(--dk));box-shadow:0 3px 9px -3px color-mix(in srgb,var(--dk) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .12s ease}
 .sb-back:active{transform:scale(.9)}.sb-back svg{width:16px;height:16px;display:block}
@@ -1167,7 +1167,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.3.2', APP_BUILD = 142, APP_DATE = '8. Dezember 2026';
+const APP_VERSION = '2.3.3', APP_BUILD = 143, APP_DATE = '8. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 // eigene Wörter: {id, w, pos, art, pl, pres, prat, perf, def, ex1, ex2, t, del}
