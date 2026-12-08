@@ -6,6 +6,13 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.5.5 — 2026-12-09 (Build 155)
+- Profil: unter 1 Minute steht „<1 Min“ statt „0 Min“ (passt jetzt zu Prozent und Balken); farbige Symbole statt Emojis bei „Wofür du deine Zeit nutzt“; Diagramm „Jetzt“ statt „Diese“.
+- Profil-Leiste zeigt, woher man kommt (z. B. „Grammatik › Mein Profil“).
+- Suche: kompakter Knopf „▶ Alle lernen“, Trefferzahl zweizeilig.
+- „Neue Wörter“ ohne neue Wörter: grüner Hinweis „✓ Alle Wörter gesehen“ statt blassem Knopf.
+- Pfad-Leiste ohne Wortdopplung („Sprachbausteine › Teil 1“).
+
 ## 2.5.4 — 2026-12-09 (Build 154)
 - Unterseiten: Titel steht nur noch in der Pfad-Leiste (bei langen Titeln zweizeilig, nicht abgeschnitten) – kein doppelter großer Titel mehr in der Box.
 
