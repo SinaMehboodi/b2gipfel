@@ -6,6 +6,10 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.4.0 — 2026-12-08 (Build 146)
+- Einheitliche Wortschatz-Boxen: Titel in der Box (z. B. „Linie B2“), darunter eine Infozeile (Bereich · Wörter · gekonnt), dann die Buttons – gleich auf Wortschatz, Linie B2, Kapitel und Modelltests.
+- Kapitel-Übersicht: „B2: Kapitel 1–4 · B1+: Kapitel 1–4“ statt langer Liste.
+
 ## 2.3.5 — 2026-12-08 (Build 145)
 - Lernkarte größer (Modell A): Antwort-Buttons ohne Emoji und kompakter, Karte füllt die Bildschirmhöhe (dvh + Safe-Area), Zurück/Überspringen weiter unten.
 

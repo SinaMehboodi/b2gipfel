@@ -668,6 +668,7 @@ table.dk.mini td b{font-weight:800;color:var(--brand-700);background:color-mix(i
 .my-prev{border:1px dashed var(--line);border-radius:12px;padding:12px}
 .my-prev .pw{font:700 22px/1.3 var(--f-word);margin:4px 0}.my-prev .pd{font:400 16px/1.5 var(--f-word)}.my-prev .example{font-size:16px;margin-top:8px}
 [data-for][hidden]{display:none!important}
+.wsh{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:12px}.wsh-t{margin:0;font-size:clamp(21px,5.4vw,25px);font-weight:800;line-height:1.2;color:var(--ink)}.wsh-m{font-size:13.5px;color:var(--muted);font-weight:500}.wsh-m:empty{display:none}.wsh-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.wsh-b .btn{white-space:nowrap}
 .mt-ws{border:1px solid transparent;border-top-width:3px;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(90deg,#2f9c90,#5079c0) border-box;border-radius:16px;padding:14px 16px;margin:0 0 16px}
 .mt-lv{font:800 10.5px var(--f-body);padding:2px 6px;border-radius:6px;vertical-align:middle;margin-left:4px;background:var(--surface-2);color:var(--muted)}.mt-lv.lv-B1{background:color-mix(in srgb,var(--ok) 15%,var(--surface));color:var(--ok)}
 .mt-ws-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.mt-ws-h b{font-size:18px}
@@ -940,7 +941,7 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
   <section class="view" id="v-wortschatz">
     <div class="hero one">
       <div class="panel">
-        <div class="ws-h"><h1>Wortschatz aus dem Unterricht</h1><button class="btn primary" id="wNew">▶ Neue Wörter</button></div>
+        <div class="wsh"><h2 class="wsh-t">Wortschatz aus dem Unterricht</h2><div class="wsh-m" id="wMeta"></div><div class="wsh-b"><button class="btn primary" id="wNew">▶ Neue Wörter</button></div></div>
         <div class="stackbar" id="totalBar" role="img" aria-label="Lernstand"></div>
         <button class="pile smart sbar" id="pSmart" data-pile="smart"><span><span class="l"><span class="emo">🔁</span> Smarte Wiederholung</span><br><small>Heute fällig: 😕 · 🤔 · ✅</small></span><span class="n" id="nSmart">0</span></button>
         <div class="b-secs st" id="totalLegend" style="border:0;padding:0;margin-top:8px"></div>
@@ -1169,7 +1170,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.3.5', APP_BUILD = 145, APP_DATE = '8. Dezember 2026';
+const APP_VERSION = '2.4.0', APP_BUILD = 146, APP_DATE = '8. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 // eigene Wörter: {id, w, pos, art, pl, pres, prat, perf, def, ex1, ex2, t, del}
@@ -1291,6 +1292,7 @@ function fabSource(){
   return s.length ? s : CARDS;
 }
 const newAll = src => uniq(src || CARDS).filter(c => st(c)==='new');
+const wsHead = (title, meta, btns) => `<div class="wsh"><h2 class="wsh-t">${title}</h2><div class="wsh-m">${meta}</div><div class="wsh-b">${btns}</div></div>`;
 const newBtn = (attr, n) => `<button class="btn primary" ${attr} ${n?'':'disabled'}>▶ Neue Wörter${n?' ('+n+')':''}</button>`;
 function fabQueue(src){
   return [...smartQueue(src), ...shuffle(newQueue(src))];
@@ -1302,6 +1304,7 @@ function renderOverview(){
   $('#totalLegend').innerHTML = PILES.map(([p,l]) => `<button class="chip" data-pile="${p}" ${o[p]?'':'disabled'}>${EMO[p]} ${l} <b>${o[p]}</b></button>`).join('');
   $('#tToday').textContent = DAYS[todayKey()]||0;
   $('#tTotal').textContent = o.total;
+  $('#wMeta').textContent = `Alle Unterrichte · ${o.total} Wörter · ${o.k} gekonnt`;
   let streak = 0; const d = new Date();
   if (!DAYS[todayKey()]) d.setDate(d.getDate()-1);
   for(;;){ const k = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); if (DAYS[k]) { streak++; d.setDate(d.getDate()-1);} else break; }
@@ -1889,13 +1892,12 @@ function pilesHTML(cs, attr){
 const smartBar = (attr, n) => `<button class="pile smart sbar" ${attr} ${n?'':'disabled'}><span><span class="l"><span class="emo">🔁</span> Smarte Wiederholung</span><br><small>Heute fällig: 😕 · 🤔 · ✅</small></span><span class="n">${n}</span></button>`;
 const bScope = () => bCat ? BUCH.filter(ch => !!ch.label === (bCat==='anh')).sort((x, y) => !!x.book - !!y.book).flatMap(ch => bookCards(ch)) : bookAll();
 const bScopeName = () => bCat==='kap' ? 'Linie B2 · alle Kapitel' : bCat==='anh' ? 'Linie B2 · Anhang' : 'Linie B2';
-function bWsBox(cs, label){
+function bWsBox(cs, label, title){
   const o = counts(cs), sq = smartAll(cs).length;
   const chips = PILES.map(([p,l]) => [p,EMO[p],l,o[p]])
     .map(([p,e,l,n]) => `<button class="chip" data-bpile="${p}" ${n?'':'disabled'}>${e} ${l} <b>${n}</b></button>`).join('');
   return `<div class="mt-ws">
-    <div class="mt-ws-h"><div><div class="lbl">📚 Wortschatz · ${esc(label)}</div><b>${o.total} Wörter</b><div class="hint">${o.k} gekonnt</div></div>
-      <div class="mt-ws-b">${newBtn('data-blearn', o.new)}</div></div>
+    ${wsHead(title||'Wortschatz', `${esc(label)} · ${o.total} Wörter · ${o.k} gekonnt`, newBtn('data-blearn', o.new))}
     <span class="minibar">${bar(o, o.total)}</span>
     ${smartBar('data-bpile="smart"', sq)}
     <div class="b-secs st" style="border:0;padding:0;margin-top:8px">${chips}</div>
@@ -1921,9 +1923,8 @@ function renderBuch(){
     const kap = BUCH.filter(c => !c.label), anh = BUCH.filter(c => c.label);
     if (!bCat){
       const cat = (id, src, title, list) => { const cs = list.flatMap(bookCards), o = counts(cs);
-        return `<button class="g-tile cat" data-bcat="${id}"><span class="src">${src}</span><h3>${title}</h3><span class="sub">${(id==='kap' ? list.slice().reverse() : list).map(c => c.label? c.title : chName(c)).join(' · ')}</span><span class="minibar">${bar(o,o.total)}</span><span class="meta"><span>${list.length} ${id==='kap'?'Kapitel':'Listen'} · ${o.total} Karten</span><span>${o.k? o.k+' gekonnt':'noch neu'}</span></span></button>`; };
-      $('#buchArea').innerHTML = `<h1 class="page-h1">Linie B2</h1>
-        ${bWsBox(bookAll(), 'ganzes Buch')}
+        return `<button class="g-tile cat" data-bcat="${id}"><span class="src">${src}</span><h3>${title}</h3><span class="sub">${id==='kap' ? [...new Set(list.map(c=>c.book||'B2'))].sort((x,y)=>y.localeCompare(x)).map(bk => { const ns = list.filter(c=>(c.book||'B2')===bk).map(c=>+c.num).sort((a,b)=>a-b); return `${bk}: Kapitel ${ns.length>1 && ns[ns.length-1]-ns[0]===ns.length-1 ? ns[0]+'–'+ns[ns.length-1] : ns.join(', ')}`; }).join(' · ') : list.map(c => c.title).join(' · ')}</span><span class="minibar">${bar(o,o.total)}</span><span class="meta"><span>${list.length} ${id==='kap'?'Kapitel':'Listen'} · ${o.total} Karten</span><span>${o.k? o.k+' gekonnt':'noch neu'}</span></span></button>`; };
+      $('#buchArea').innerHTML = `${bWsBox(bookAll(), 'Ganzes Buch', 'Linie B2')}
         <label class="sx-box sx-gap"><span class="sxi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><input id="sxB" type="search" placeholder="In allen Wörtern der App suchen …" aria-label="Im Buch suchen" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(sxQB)}"></label>
         <div id="sxResB" hidden></div>
         <div id="bBody"><div class="g-grid" id="bCats">${cat('kap','📘 Kapitel','Lernwortschatz der Kapitel',kap)}${anh.length? cat('anh','📎 Anhang','Listen am Ende des Buchs',anh):''}</div></div>`;
@@ -1932,7 +1933,7 @@ function renderBuch(){
     }
     const list = bCat==='kap' ? kap : anh;
     $('#buchArea').innerHTML = `<div class="g-head"><button class="btn" id="bCatBack">← Linie B2</button><h1>${bCat==='kap'?'Lernwortschatz der Kapitel':'Anhang: Listen am Ende des Buchs'}</h1></div>
-      ${bWsBox(bScope(), bCat==='kap' ? 'alle Kapitel' : 'alle Listen')}
+      ${bWsBox(bScope(), bCat==='kap' ? 'Alle Kapitel' : 'Alle Listen')}
       <label class="sx-box sx-gap"><span class="sxi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><input id="sxC" type="search" placeholder="In allen Wörtern der App suchen …" aria-label="Suchen" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(sxQC)}"></label>
       <div id="sxResC" hidden></div>
       <div class="g-grid" id="cBody">${(bCat==='kap' ? list.slice().reverse() : list).map(tile).join('')}</div>`;
@@ -1949,8 +1950,7 @@ function renderBuch(){
   const secBtns = multi ? `<div class="b-secs">${[''].concat(secs).map(sname => { const n = sname ? all.filter(c => c.group===sname).length : all.length; const short = sname.replace(/^(Unregelmäßige Verben|Nomen-Verb-Verbindungen) /,'');
       return `<button class="chip${(bSection||'')===sname?' on':''}" data-bsec="${esc(sname)}">${sname? esc(short) : 'Alle'} <b>${n}</b></button>`; }).join('')}</div>` : '';
   $('#buchArea').innerHTML = `<div class="g-head"><button class="btn" id="bBack">← ${bCat==='anh'?'Anhang':'Kapitel'}</button><h1>${ch.label? esc(ch.title) : chName(ch)+': '+esc(ch.title||'')}</h1></div>
-    <div class="mt-ws"><div class="mt-ws-h"><div><div class="lbl">📚 Wortschatz · ${esc(chName(ch))}</div><b>${uniq(all).length} Wörter</b><div class="hint">${counts(all).k} gekonnt</div></div>
-      <div class="mt-ws-b">${bStatus ? `<button class="btn primary" id="bStudy" ${cs.length?'':'disabled'}>▶ Auswahl lernen (${cs.length})</button>` : newBtn('id="bNew"', newAll(inSec).length)}</div></div>
+    <div class="mt-ws">${wsHead('Wortschatz', `${esc(chName(ch))} · ${uniq(all).length} Wörter · ${counts(all).k} gekonnt`, bStatus ? `<button class="btn primary" id="bStudy" ${cs.length?'':'disabled'}>▶ Auswahl lernen (${cs.length})</button>` : newBtn('id="bNew"', newAll(inSec).length))}
       <span class="minibar">${bar(counts(all), counts(all).total)}</span>${smartBar('id="bSmart"', smartAll(inSec).length)}${secBtns}${stBtns}</div>
     ${cs.length? '' : '<div class="empty">Keine Karten in diesem Stapel.</div>'}
     <div class="wl">${cs.map(c => `<div class="wl-row" style="--c:${STATUS[st(c)].c}"><div class="bar"></div><div><div class="w">${fmtWord(c.front)}</div><div class="d">${fmt(c.def)}</div>${c.forms? `<div class="src">${esc(c.pres? c.pres+' · ':'')}${esc(c.forms[1])} · ${esc(c.forms[2])}</div>`:''}</div></div>`).join('')}</div>`;
@@ -2205,8 +2205,7 @@ function mtWsBox(scope, label){
   const chips = PILES.map(([p,l]) => [p,l]).map(([p,l]) => { const n = o[p];
     return `<button class="chip" data-mtpile="${p}" ${n?'':'disabled'}>${EMO[p]} ${l} <b>${n}</b></button>`; }).join('');
   return `<div class="mt-ws">
-    <div class="mt-ws-h"><div><div class="lbl">📚 Wortschatz · ${esc(label)}</div><b>${cs.length} Wörter</b><div class="hint">${o.k} gekonnt</div></div>
-      <div class="mt-ws-b"><button class="btn" data-mtwsl>${open?'Liste zu':'Wörter'}</button>${newBtn('data-mtlearn', o.new)}</div></div>
+    ${wsHead('Wortschatz', `${esc(label)} · ${cs.length} Wörter · ${o.k} gekonnt`, newBtn('data-mtlearn', o.new)+`<button class="btn" data-mtwsl>${open?'Liste zu':'Wörter'}</button>`)}
     <span class="minibar">${bar(o, o.total)}</span>
     ${smartBar('data-mtpile="smart"', smartAll(cs).length)}
     <div class="b-secs st" style="border:0;padding:0;margin-top:8px">${chips}</div>
