@@ -302,6 +302,18 @@ body.aud-on .top .sync{display:none}
 .ab-b:disabled{background:color-mix(in srgb,var(--muted) 28%,var(--surface));box-shadow:none;color:color-mix(in srgb,var(--muted) 70%,transparent);cursor:default}
 .ab-b:disabled::after{display:none}
 .ab-btns{gap:8px!important}
+.tx-find{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--surface) 92%,transparent);animation:txIn .18s ease}
+.tx-find[hidden]{display:none}
+@keyframes txIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.tx-fi{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:0 12px;height:38px;color:var(--muted);transition:border-color .15s,box-shadow .15s}
+.tx-fi:focus-within{border-color:#e9b949;box-shadow:0 0 0 3px color-mix(in srgb,#f5c542 22%,transparent)}
+.tx-fi input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:400 16px var(--f-body)}
+.tx-fi input::-webkit-search-cancel-button{display:none}
+.tx-fc{font:600 12.5px var(--f-body);color:var(--muted);min-width:44px;text-align:center;white-space:nowrap}
+.tx-fn{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 18px/1 var(--f-body);cursor:pointer;display:grid;place-items:center;padding:0}
+.tx-fn:active{transform:scale(.92)}
+mark.tx-hit{background:rgba(255,226,102,.55);color:inherit;border-radius:3px;padding:0 1px;box-shadow:0 0 0 1px rgba(233,185,73,.35);transition:background .25s ease,box-shadow .25s ease}
+mark.tx-hit.cur{background:#ffb938;color:#1a1a1a;box-shadow:0 0 0 2px #ffb938,0 2px 10px rgba(255,170,40,.45)}
 .tx-acts{display:flex;gap:4px}.tx-acts .btn{padding:6px 10px}
 .aud-box .aud-h{flex:1 1 100%;font:700 15px var(--f-body);color:var(--ink);display:flex;align-items:center;gap:8px}
 .aud-box small{flex:1 1 100%;color:var(--muted);font-size:12.5px;line-height:1.4}
@@ -938,7 +950,7 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 
   <section class="view" id="v-kurzvortrag"><div id="kvArea"></div></section>
   <section class="view" id="v-buch"><div id="buchArea"></div></section>
-  <div id="txv" hidden><div class="tx-bar"><b id="txTitle">Transkript</b><span class="tx-acts"><button class="btn ghost" id="txEdit" aria-label="Text bearbeiten">✍️</button><button class="btn ghost" id="txClose" aria-label="Schließen">✕</button></span></div><div id="txBody"></div></div>
+  <div id="txv" hidden><div class="tx-bar"><b id="txTitle">Transkript</b><span class="tx-acts"><button class="btn ghost" id="txFindBtn" aria-label="Im Text suchen"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button class="btn ghost" id="txEdit" aria-label="Text bearbeiten">✍️</button><button class="btn ghost" id="txClose" aria-label="Schließen">✕</button></span></div><div class="tx-find" id="txFind" hidden><span class="tx-fi"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="txQ" type="search" placeholder="Im Text suchen …" autocomplete="off" autocapitalize="off" spellcheck="false"></span><span class="tx-fc" id="txFc"></span><button class="tx-fn" id="txPrev" aria-label="Vorheriger Treffer">‹</button><button class="tx-fn" id="txNext" aria-label="Nächster Treffer">›</button><button class="tx-fn" id="txFindX" aria-label="Suche schließen">✕</button></div><div id="txBody"></div></div>
   <section class="view" id="v-profil"><div id="profArea"></div></section>
   <section class="view" id="v-pruefung">
     <h1 class="page-h1">Prüfungsvorbereitung</h1>
@@ -2649,7 +2661,7 @@ async function txOpen(id){
   if (AUD_META[id]) audOpen(id, true);
   $('#txTitle').textContent = (t ? t.title : '')+' · Transkript';
   const body = $('#txBody'); body.innerHTML = '<p class="tx-load">Wird geladen …</p>';
-  $('#txv').hidden = false; document.body.classList.add('tx-on'); txPlace(); $('#txEdit').hidden = false; body.scrollTop = +(localStorage.getItem('b2g-txpos-'+id)||0);
+  $('#txv').hidden = false; document.body.classList.add('tx-on'); txPlace(); $('#txEdit').hidden = false; $('#txFindBtn').hidden = false; txHits = []; txCur = -1; if (!$('#txFind').hidden) $('#txFc').textContent = ''; body.scrollTop = +(localStorage.getItem('b2g-txpos-'+id)||0);
   const out = document.createElement('div');
   for (const f of v.files){
     if (/^text\//.test(f.type||'') || /\.(txt|md|markdown)$/i.test(f.name||'')){
@@ -2675,8 +2687,44 @@ async function txOpen(id){
     }
   }
   if (txOpenId!==id) return;
-  body.innerHTML = ''; body.appendChild(out); body.scrollTop = +(localStorage.getItem('b2g-txpos-'+id)||0);
+  body.innerHTML = ''; body.appendChild(out); if (!$('#txFind').hidden && $('#txQ').value.trim()) txSearch(); body.scrollTop = +(localStorage.getItem('b2g-txpos-'+id)||0);
 }
+/* Suche im Transkript */
+let txHits = [], txCur = -1, txQT = 0;
+function txClearHits(){ $$('#txBody mark.tx-hit').forEach(m => { const p = m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); }); txHits = []; txCur = -1; }
+function txSetCur(i){
+  if (!txHits.length){ $('#txFc').textContent = $('#txQ').value.trim() ? '0 Treffer' : ''; return; }
+  if (txCur >= 0) txHits[txCur].classList.remove('cur');
+  txCur = (i + txHits.length) % txHits.length; const m = txHits[txCur]; m.classList.add('cur');
+  $('#txFc').textContent = (txCur+1)+' / '+txHits.length;
+  const body = $('#txBody'), r = m.getBoundingClientRect(), br = body.getBoundingClientRect();
+  body.scrollTo({top: body.scrollTop + (r.top - br.top) - body.clientHeight/2 + r.height/2, behavior:'smooth'});
+}
+function txSearch(){
+  txClearHits(); const q = $('#txQ').value.trim(); const arts = $$('#txBody .tx-text');
+  if (!q){ $('#txFc').textContent = ''; return; }
+  if (!arts.length){ $('#txFc').textContent = 'Nur in Text'; return; }
+  const ql = q.toLocaleLowerCase('de');
+  arts.forEach(art => {
+    const w = document.createTreeWalker(art, NodeFilter.SHOW_TEXT), nodes = []; let n; while ((n = w.nextNode())) nodes.push(n);
+    nodes.forEach(node => {
+      const t = node.nodeValue, tl = t.toLocaleLowerCase('de'); let i = tl.indexOf(ql); if (i < 0) return;
+      const frag = document.createDocumentFragment(); let last = 0;
+      while (i >= 0){ frag.appendChild(document.createTextNode(t.slice(last, i))); const mk = document.createElement('mark'); mk.className = 'tx-hit'; mk.textContent = t.slice(i, i+q.length); frag.appendChild(mk); txHits.push(mk); last = i + q.length; i = tl.indexOf(ql, last); }
+      frag.appendChild(document.createTextNode(t.slice(last))); node.parentNode.replaceChild(frag, node);
+    });
+  });
+  txSetCur(0);
+}
+function txFindOpen(on){ const f = $('#txFind'); f.hidden = !on; if (on){ setTimeout(() => $('#txQ').focus(), 30); if ($('#txQ').value.trim()) txSearch(); } else { txClearHits(); $('#txFc').textContent = ''; } }
+document.addEventListener('input', e => { if (e.target.id==='txQ'){ clearTimeout(txQT); txQT = setTimeout(txSearch, 160); } });
+document.addEventListener('keydown', e => { if (e.target.id==='txQ'){ if (e.key==='Enter'){ e.preventDefault(); txSetCur(txCur + (e.shiftKey?-1:1)); } else if (e.key==='Escape') txFindOpen(false); } });
+document.addEventListener('click', e => {
+  if (e.target.closest('#txFindBtn')){ txFindOpen($('#txFind').hidden); return; }
+  if (e.target.closest('#txFindX')){ txFindOpen(false); return; }
+  if (e.target.closest('#txNext')){ txSetCur(txCur+1); return; }
+  if (e.target.closest('#txPrev')){ txSetCur(txCur-1); return; }
+});
 window.addEventListener('resize', txPlace);
 document.addEventListener('change', async e => {
   const f = e.target.closest && e.target.closest('[data-txfile]'); if (!f || !f.files || !f.files.length) return;
@@ -2697,7 +2745,7 @@ async function txPaste(id){
       <tr><td><code>Name: Text</code></td><td><b>Name:</b> Text</td></tr><tr><td><code>Hören Teil 1</code> · <code>Nummer 22</code></td><td>automatisch Überschrift</td></tr></table></details>
     <div class="tx-tools">${[['**','**','<b>B</b>','fett'],['*','*','<i>I</i>','kursiv'],['==','==','<mark>M</mark>','markieren'],['__','__','<u>U</u>','unterstreichen'],['## ','','H','Überschrift'],['- ','','•','Liste']].map(([a,b,l,t]) => `<button type="button" class="tx-tb" data-wa="${esc(a)}" data-wb="${esc(b)}" title="${t}" aria-label="${t}">${l}</button>`).join('')}</div>
     <textarea id="txArea" placeholder="Text hier einfügen …">${esc(txt)}</textarea><div class="tx-ebar"><button class="btn primary" data-txsave="${id}">💾 Speichern</button><button class="btn ghost" id="txClose">Abbrechen</button></div></div>`;
-  $('#txv').hidden = false; document.body.classList.add('tx-on'); txPlace(); $('#txEdit').hidden = true;
+  $('#txv').hidden = false; document.body.classList.add('tx-on'); txPlace(); $('#txEdit').hidden = true; $('#txFindBtn').hidden = true; $('#txFind').hidden = true;
 }
 document.addEventListener('click', async e => {
   const tb = e.target.closest('.tx-tb'); if (tb){ const ta = $('#txArea'); if (!ta) return; const a = tb.dataset.wa, b = tb.dataset.wb, s0 = ta.selectionStart, s1 = ta.selectionEnd, v = ta.value;
