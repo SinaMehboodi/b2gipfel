@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## v2.3.4 · Build 144 · 2026-12-08
+- Fix: Symbole in Vorlesen-/Stern-Kreis manchmal unsichtbar (Safari 3D-Karte + Schatten-Filter)
+
 ## v2.3.3 · Build 143 · 2026-12-08
 - Lern-Leiste: Abstand oben/unten 4 px
 

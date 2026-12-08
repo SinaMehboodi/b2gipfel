@@ -362,7 +362,7 @@ button.ac.ic{width:32px;height:32px;padding:0!important}
 .study-top .progress span{background:var(--dk)!important}
 .pf-ver{display:flex;align-items:center;gap:10px;margin:8px 0 2px;color:var(--muted);font-size:13px}.pf-vb{font:800 13px var(--f-body);color:#fff;background:linear-gradient(145deg,#a98bf0,#6d49c9);border-radius:999px;padding:3px 10px}
 .iconbtn.cbz{width:32px;height:32px;min-width:0;border-radius:50%;border:0;padding:0;display:grid;place-items:center;color:#fff;position:relative;text-decoration:none;transition:transform .12s ease}
-.iconbtn.cbz svg{width:16px;height:16px;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.iconbtn.cbz svg{width:16px;height:16px;display:block;-webkit-backface-visibility:hidden;backface-visibility:hidden;transform:translateZ(0)}
 .iconbtn.cbz::after{content:"";position:absolute;inset:2px;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%);pointer-events:none}
 .iconbtn.cbz:active{transform:scale(.9)}
 .iconbtn.cbz .cbz-emo{font-size:17px;line-height:1}
@@ -1167,7 +1167,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.3.3', APP_BUILD = 143, APP_DATE = '8. Dezember 2026';
+const APP_VERSION = '2.3.4', APP_BUILD = 144, APP_DATE = '8. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 // eigene Wörter: {id, w, pos, art, pl, pres, prat, perf, def, ex1, ex2, t, del}
@@ -1463,8 +1463,8 @@ function head(c){
     ${c.label ? `<span class="tag lab">${esc(c.label)}</span>`:''}
 </div>
     ${c.level!=='G' && c.level!=='S' ? `<a class="iconbtn cbz o leo" href="https://dict.leo.org/german-english/${encodeURIComponent(leoTerm(c.front))}" target="_blank" rel="noopener" title="In LEO nachschlagen" aria-label="In LEO nachschlagen"><span class="cbz-emo">🦁</span></a>`:''}
-    <button class="iconbtn cbz s" data-act="speak" title="Vorlesen (S)" aria-label="Vorlesen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-    <button class="iconbtn cbz y" data-act="mark" title="Markieren (M)" aria-label="Markieren" aria-pressed="${marked(c)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="${marked(c)?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+    <button class="iconbtn cbz s" data-act="speak" title="Vorlesen (S)" aria-label="Vorlesen"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <button class="iconbtn cbz y" data-act="mark" title="Markieren (M)" aria-label="Markieren" aria-pressed="${marked(c)}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="${marked(c)?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
   </div>`;
 }
 function noBreakPlural(root){
