@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## v2.3.2 · Build 142 · 2026-12-08
+- Lern-Leiste schlanker, mehr Platz für die Karte
+
 ## v2.3.1 · Build 141 · 2026-12-08
 - Lern-Leiste bleibt beim Scrollen sichtbar unter der Kopfzeile
 
