@@ -893,6 +893,21 @@ a.g-tile.hub{text-decoration:none;color:inherit}
   .answer button{font-size:14px}.wl-row{grid-template-columns:6px 1fr}.wl-row .wl-acts{grid-column:2}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ---- Einheitliches Raster (v2.4.1): Boxen 18px Radius, 16px Innenabstand; 16px zwischen Blöcken, 12px zwischen Kacheln, 28px vor Abschnittstiteln ---- */
+.panel,.mt-ws,.g-tile,.g-feature,.lesson,.dn-box{border-radius:18px!important}
+.panel,.mt-ws,.g-tile,.g-feature{padding:16px!important}
+.lesson{padding:16px!important}
+.page-h1{margin:0 0 12px!important}
+.page-h1 + .g-feature,.g-feature{margin-top:16px!important}
+.page-h1 + .mt-ws{margin-top:0}
+.b-sub,.b-sub.g{margin-top:28px!important}
+.lvl-tabs{margin:0 0 12px!important}
+.g-grid{gap:12px!important;margin-top:16px!important}
+.mt-ws{margin:0 0 16px!important}
+.page-box .wsh{margin:0}
+.page-box + .g-feature,.page-box + .g-grid{margin-top:16px!important}
+.wsh-b:empty{display:none}
+.g-feature .src{text-transform:none!important;letter-spacing:0!important;font-size:13px!important;font-weight:500!important;color:var(--muted)!important}
 </style>
 
 <style id="infoTeal">
@@ -1030,11 +1045,10 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
   <div id="txv" hidden><div class="tx-bar"><b id="txTitle">Transkript</b><span class="tx-acts"><button class="cb s" id="txFindBtn" aria-label="Im Text suchen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><button class="cb e" id="txEdit" aria-label="Text bearbeiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></button><button class="cb x" id="txClose" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></span></div><div class="tx-find" id="txFind" hidden><span class="tx-fi"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="txQ" type="search" placeholder="Im Text suchen …" autocomplete="off" autocapitalize="off" spellcheck="false"></span><span class="tx-fc" id="txFc"></span><button class="tx-fn" id="txPrev" aria-label="Vorheriger Treffer">‹</button><button class="tx-fn" id="txNext" aria-label="Nächster Treffer">›</button><button class="tx-fn" id="txFindX" aria-label="Suche schließen">✕</button></div><div id="txBody"></div></div>
   <section class="view" id="v-profil"><div id="profArea"></div></section>
   <section class="view" id="v-pruefung">
-    <h1 class="page-h1">Prüfungsvorbereitung</h1>
-    <p class="hint" style="margin:6px 0 16px">Modelltest-Wortschatz, Schreiben und Sprechen für die B2-Prüfung.</p>
+    <div class="mt-ws page-box"><div class="wsh"><h2 class="wsh-t">Prüfungsvorbereitung</h2><div class="wsh-m">Modelltest-Wortschatz, Schreiben und Sprechen für die B2-Prüfung</div></div></div>
     <div class="g-grid">
-      <a class="g-tile hub" href="#schreiben"><span class="src">E-Mail · Forumsbeitrag</span><h3>Schreiben</h3><span class="sub">Struktur, Redemittel, Modelltexte und Lückentext</span></a>
-      <a class="g-tile hub" href="#kurzvortrag"><span class="src">Mündliche Prüfung · 2 Minuten</span><h3>Kurzvortrag</h3><span class="sub">Struktur mit Zeiten, Redemittel, Beispiel, mein Vortrag und Timer</span></a>
+      <a class="g-tile hub" href="#schreiben"><span class="src">✉️ E-Mail · Forumsbeitrag</span><h3>Schreiben</h3><span class="sub">Struktur, Redemittel, Modelltexte und Lückentext</span></a>
+      <a class="g-tile hub" href="#kurzvortrag"><span class="src">🎤 Mündliche Prüfung · 2 Minuten</span><h3>Kurzvortrag</h3><span class="sub">Struktur mit Zeiten, Redemittel, Beispiel, mein Vortrag und Timer</span></a>
       <a class="g-tile hub" href="#modell"><span class="src">📝 Wortschatz · B1–B2</span><h3>Modelltests</h3><span class="sub">Wichtige Wörter aus jedem Modelltest – pro Test, Prüfungsteil und Teil</span></a>
     </div>
   </section>
@@ -1170,7 +1184,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.4.0', APP_BUILD = 146, APP_DATE = '8. Dezember 2026';
+const APP_VERSION = '2.4.1', APP_BUILD = 147, APP_DATE = '8. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 // eigene Wörter: {id, w, pos, art, pl, pres, prat, perf, def, ex1, ex2, t, del}
@@ -1692,7 +1706,7 @@ function gCards(t){
 }
 function cellHTML(c){ return fmt(c).replace(/&lt;br&gt;/g,'<br>'); }
 function gTile(t){ const cs = gCards(t); const k = cs.filter(c => st(c)==='k').length;
-  return `<button class="g-tile" data-topic="${t.id}"><span class="src">${esc(t.src)}</span><h3>${fmt(t.title)}</h3><span class="sub">${fmt(t.sub)}</span>
+  return `<button class="g-tile" data-topic="${t.id}"><span class="src">📐 ${esc(t.src)}</span><h3>${fmt(t.title)}</h3><span class="sub">${fmt(t.sub)}</span>
     <span class="minibar">${bar(counts(cs), cs.length)}</span><span class="meta"><span>${cs.length} Übungskarten</span><span>${k? k+' gekonnt':'noch neu'}</span></span></button>`; }
 function renderGram(){
   if (!GRAM.length){ $('#gramArea').innerHTML = '<div class="empty">Wird geladen …</div>'; return; }
@@ -1705,8 +1719,8 @@ function renderGram(){
     return;
   }
   if (!gTopic){
-    $('#gramArea').innerHTML = `<h1 class="page-h1">Grammatik</h1>
-      <button class="g-feature" data-topic="allg"><span class="src">Allgemeine Grammatik</span><h3>Deklination: Artikel, Adjektiv, Pronomen</h3><span class="sub">Artikel-Tabelle · Adjektivendungen · Pronomen · Kasus & Präpositionen · Nomen</span></button>
+    $('#gramArea').innerHTML = `<div class="mt-ws page-box"><div class="wsh"><h2 class="wsh-t">Grammatik</h2><div class="wsh-m">Deklination + ${GRAM.length} Themen aus dem Unterricht</div></div></div>
+      <button class="g-feature" data-topic="allg"><span class="src">📐 Allgemeine Grammatik</span><h3>Deklination: Artikel, Adjektiv, Pronomen</h3><span class="sub">Artikel-Tabelle · Adjektivendungen · Pronomen · Kasus & Präpositionen · Nomen</span></button>
       <h2 class="b-sub g">Grammatik aus dem Unterricht</h2>
       <p class="hint" style="margin:6px 0 0">Jedes Thema hat die Übersicht aus dem Protokoll und Übungskarten.</p>
       <div class="g-grid">${GRAM.filter(t => t.grp!=='wb').reverse().map(gTile).join('')}</div>
@@ -2728,6 +2742,8 @@ const LBL_ICO = {
  '📖':['#2f7fd1','<path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1V19c-3-1-6-1-9 1-3-2-6-2-9-1z" fill="currentColor"/>'],
  '🎧':['#6d49c9','<path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="3" y="14" width="5" height="7" rx="2" fill="currentColor"/><rect x="16" y="14" width="5" height="7" rx="2" fill="currentColor"/>'],
  '📞':['#1aa37a','<path d="M6.5 3.5 9.5 3l1.5 5-2 1.5a12 12 0 0 0 5.5 5.5l1.5-2 5 1.5-.5 3a3 3 0 0 1-3 2.5A15 15 0 0 1 4 6.5a3 3 0 0 1 2.5-3z" fill="currentColor"/>'],
+ '🎤':['#d0457c','<rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'],
+ '📐':['#d0457c','<path d="M4 20V4l16 16z" fill="currentColor"/>'],
  '🧩':['#e04848','<path d="M9 3h6v3a2 2 0 1 0 4 0h2v6h-3a2 2 0 1 0 0 4h3v5H3v-5h3a2 2 0 1 0 0-4H3V6h6z" fill="currentColor"/>']};
 const LBL_RE = new RegExp('^\\s*('+Object.keys(LBL_ICO).map(k => k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\s*');
 function decoLabels(root){

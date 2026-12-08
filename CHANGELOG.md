@@ -6,6 +6,12 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.4.1 — 2026-12-08 (Build 147)
+- Einheitliches Raster: alle Boxen 18px Radius und 16px Innenabstand; 16px zwischen Blöcken, 12px zwischen Kacheln, 28px vor Abschnittstiteln.
+- Alle vier Hauptseiten beginnen mit einer Titel-Box (Wortschatz, Linie B2, Grammatik, Prüfung).
+- Jede Kachel hat ein farbiges Symbol im Label (neu: Grammatik 📐, Kurzvortrag 🎤, Schreiben-Kachel).
+- „Allgemeine Grammatik“-Label im gleichen Stil wie die anderen.
+
 ## 2.4.0 — 2026-12-08 (Build 146)
 - Einheitliche Wortschatz-Boxen: Titel in der Box (z. B. „Linie B2“), darunter eine Infozeile (Bereich · Wörter · gekonnt), dann die Buttons – gleich auf Wortschatz, Linie B2, Kapitel und Modelltests.
 - Kapitel-Übersicht: „B2: Kapitel 1–4 · B1+: Kapitel 1–4“ statt langer Liste.
