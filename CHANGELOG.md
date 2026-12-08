@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## v2.2.1 · Build 139 · 2026-12-08
+- Gründe & Lösungen: aufklappbare Liste statt Sprunglinks (Fehler: Sprung zur Startseite)
+
 ## v2.2.0 · Build 138 · 2026-12-08
 - E-Mail: neuer Reiter „Gründe & Lösungen“ (Personalengpass, Lieferengpass, Praktikant, Softwarefehler) – nur Sätze aus den Modelltexten
 
