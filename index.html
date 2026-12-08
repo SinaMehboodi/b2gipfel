@@ -978,6 +978,12 @@ a.g-tile.hub{text-decoration:none;color:inherit}
 .my-b{font-size:14.5px!important;font-weight:700!important;padding:6px 12px!important;min-height:44px;display:flex!important;align-items:center;justify-content:center;gap:8px;border-radius:14px!important;background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:0 1px 2px rgba(0,0,0,.05)!important}
 .my-b .bi{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 17px/1 system-ui;font-style:normal;color:#fff;background:linear-gradient(145deg,#a98bf0,#6d49c9);box-shadow:0 3px 8px -3px rgba(109,73,201,.7),inset 0 1px 0 rgba(255,255,255,.35)}
 .my-l .bi{background:linear-gradient(145deg,#34d399,#0f9b74);box-shadow:0 3px 8px -3px rgba(15,155,116,.7),inset 0 1px 0 rgba(255,255,255,.35);font-size:11px;padding-left:2px}
+/* v2.5.4: Titel nur noch in der Pfad-Leiste (zweizeilig erlaubt) */
+.cr-path{white-space:normal!important;align-items:center!important;line-height:1.25}
+.cr-path b{overflow:visible!important;text-overflow:clip!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.crumb{border-radius:22px!important}
+.mt-ws > .wsh > .wsh-m:first-child{font-size:14px;font-weight:600;color:var(--ink)}
+.page-box .wsh-m{font-size:14px;font-weight:400!important;color:var(--muted)!important}
 </style>
 
 <style id="infoTeal">
@@ -1254,7 +1260,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.5.3', APP_BUILD = 153, APP_DATE = '8. Dezember 2026';
+const APP_VERSION = '2.5.4', APP_BUILD = 154, APP_DATE = '8. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 // eigene Wörter: {id, w, pos, art, pl, pres, prat, perf, def, ex1, ex2, t, del}
@@ -2846,15 +2852,15 @@ function crumbs(){
     const box = nx && nx.matches('.mt-ws') && nx.querySelector(':scope > .wsh');
     const tHTML = h1.innerHTML;
     if (box){
-      box.querySelector('.wsh-t').innerHTML = tHTML;
+      box.querySelector('.wsh-t').remove();
       if (hint){ const d = document.createElement('div'); d.className = 'wsh-d'; d.innerHTML = hint.innerHTML; box.querySelector('.wsh-m').after(d); hint.remove(); }
       if (extra.length){ const b = box.querySelector('.wsh-b'); extra.forEach(x => b.prepend(x)); }
     } else {
       const pb = document.createElement('div'); pb.className = 'mt-ws page-box';
-      pb.innerHTML = `<div class="wsh"><h2 class="wsh-t">${tHTML}</h2><div class="wsh-m">${hint ? hint.innerHTML : ''}</div><div class="wsh-b"></div></div>`;
+      pb.innerHTML = `<div class="wsh"><div class="wsh-m">${hint ? hint.innerHTML : ''}</div><div class="wsh-b"></div></div>`;
       extra.forEach(x => pb.querySelector('.wsh-b').append(x));
       if (hint) hint.remove();
-      gh.after(pb);
+      if (hint || extra.length) gh.after(pb);
     }
     gh.replaceWith(bar);
   });

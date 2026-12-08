@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.5.4 — 2026-12-09 (Build 154)
+- Unterseiten: Titel steht nur noch in der Pfad-Leiste (bei langen Titeln zweizeilig, nicht abgeschnitten) – kein doppelter großer Titel mehr in der Box.
+
 ## 2.5.3 — 2026-12-09 (Build 153)
 - AKK/DAT/GEN-Pills auf allen Karten mit Mindestgröße 14 px (Vorder- und Rückseite), auch bei langen Wörtern mit kleinerer Schrift; Wortfamilie 12 px. Geprüft an allen 2700 Karten.
 
