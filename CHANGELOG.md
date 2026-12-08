@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.4.2 — 2026-12-08 (Build 148)
+- Wortschatz: Auswahl B2-Kurs / B1+ Kurs / Meine Wörter als Segment-Leiste mit Auswahlkreis (Modell E2) – klar erkennbar, was gewählt ist und was man wählen kann.
+
 ## 2.4.1 — 2026-12-08 (Build 147)
 - Einheitliches Raster: alle Boxen 18px Radius und 16px Innenabstand; 16px zwischen Blöcken, 12px zwischen Kacheln, 28px vor Abschnittstiteln.
 - Alle vier Hauptseiten beginnen mit einer Titel-Box (Wortschatz, Linie B2, Grammatik, Prüfung).

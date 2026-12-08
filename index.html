@@ -908,6 +908,18 @@ a.g-tile.hub{text-decoration:none;color:inherit}
 .page-box + .g-feature,.page-box + .g-grid{margin-top:16px!important}
 .wsh-b:empty{display:none}
 .g-feature .src{text-transform:none!important;letter-spacing:0!important;font-size:13px!important;font-weight:500!important;color:var(--muted)!important}
+/* Niveau-Auswahl (v2.4.2, Modell E2): Segmente mit Auswahlkreis */
+.lvl-tabs{display:flex!important;gap:4px!important;padding:4px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
+.lvl-tab{flex:1;min-width:0;display:block!important;text-align:center!important;padding:8px 4px!important;border:0!important;border-radius:12px!important;background:var(--surface)!important;box-shadow:inset 0 0 0 1px var(--line)!important;color:var(--ink)}
+.lvl-tab .lv,.lvl-tab .minibar{display:none!important}
+.lvl-tab .lt b{display:block;font-size:clamp(12.5px,3.7vw,15px)!important;white-space:nowrap;color:var(--muted)}
+.lvl-tab .lt small{display:block;font-size:12px!important;color:var(--muted);margin-top:2px}
+.lvl-tab[aria-pressed="true"] .lt small{color:var(--ink)}
+.lvl-tab .lt small::before{content:'';display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--muted);margin-right:5px;vertical-align:-1px;box-sizing:border-box}
+.lvl-tab[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 14%,var(--surface))!important;box-shadow:inset 0 0 0 1.5px var(--accent)!important}
+.lvl-tab[aria-pressed="true"] .lt b{color:var(--ink)}
+.lvl-tab[aria-pressed="true"] .lt small::before{border:4px solid var(--accent);background:var(--surface)}
+
 </style>
 
 <style id="infoTeal">
@@ -1184,7 +1196,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.4.1', APP_BUILD = 147, APP_DATE = '8. Dezember 2026';
+const APP_VERSION = '2.4.2', APP_BUILD = 148, APP_DATE = '8. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 // eigene Wörter: {id, w, pos, art, pl, pres, prat, perf, def, ex1, ex2, t, del}
@@ -1327,7 +1339,7 @@ function renderOverview(){
   $('#wNew').disabled = !o.new; $('#wNew').textContent = '▶ Neue Wörter'+(o.new?' ('+o.new+')':'');
 
   $('#lvlTabs').innerHTML = ['B2','B1+'].map(lv => { const ls = LESSONS.filter(l => l.level===lv); const o = counts(CARDS.filter(c => c.level===lv));
-    return `<button class="lvl-tab" data-lvl="${lv}" role="tab" aria-pressed="${lv===level}"><span class="lv">${lv}</span><span class="lt"><b>${lv==='B2'?'B2-Kurs':'B1+ Kurs'}</b><small>${ls.length} Unterrichte · ${o.total} Wörter</small></span><span class="minibar">${bar(o,o.total)}</span></button>`; }).join('');
+    return `<button class="lvl-tab" data-lvl="${lv}" role="tab" aria-pressed="${lv===level}"><span class="lv">${lv}</span><span class="lt"><b>${lv==='B2'?'B2-Kurs':'B1+ Kurs'}</b><small>${o.total} Wörter</small></span><span class="minibar">${bar(o,o.total)}</span></button>`; }).join('');
   { const mc = CARDS.filter(c => c.level==='Mein'), mo = counts(mc);
     $('#lvlTabs').insertAdjacentHTML('beforeend', `<button class="lvl-tab my" data-lvl="my" role="tab" aria-pressed="${level==='my'}"><span class="lv">✍️</span><span class="lt"><b>Meine Wörter</b><small>${mc.length} Wörter</small></span><span class="minibar">${bar(mo, mo.total||1)}</span></button>`); }
 
