@@ -1,0 +1,186 @@
+# B2-Gipfel – Versionen
+
+Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jeder Veröffentlichung).
+
+- **PATCH** (2.0.1): Fehlerkorrektur, kleine Design-Änderung
+- **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
+- **MAJOR** (3.0.0): großer Umbau
+
+## v2.0.0 · Build 134 · 2026-12-08
+- Einheitliche runde Farb-Buttons (Karte, Transkript, Kurzvortrag)
+- Versionsanzeige im Profil
+
+## Verlauf vor 2.0 (nach Datum)
+
+### 2026-12-08
+- Karte: LEO/Vorlesen/Stern als farbige runde Buttons (Modell C)
+- Transkript-Leiste: farbige runde Buttons (32px)
+- Transkript-Suche: kein Durchscheinen über der Tastatur, Markierung ohne Lücke
+- Transkript-Suche: Treffer bleibt über der Tastatur sichtbar
+- Transkript: Suche im Text mit weicher gelber Markierung
+
+### 2026-12-07
+- Transkript: sichere HTML-Farben (span color), #### Überschriften
+- Transkript: .md-Dateien
+- Transkript: Markdown-Formatierung + Werkzeugleiste
+- Audio/Transkript: runde Farbverlauf-Buttons
+- Audio/Transkript-Kasten kompakt mit runden Icon-Buttons; Audio im Profil an/aus
+- Transkript: Text einfügen / TXT, schön formatiert
+- Transkript-Leser im Audio-Kasten (lokale PDF/Fotos), Einstellung im Profil
+- Unterricht 32: 8 Karten, Labels
+
+### 2026-12-06
+- Verbformen umbrechen ganze Wörter; MT3-Sätze enthalten das Wort
+
+### 2026-12-05
+- Modelltests: neuester Test zuerst
+- Modelltest 3: 147 Wörter + Sprachbausteine Lösungen & Erklärungen
+
+### 2026-12-04
+- Unterricht 31: Labels aktualisiert
+- Hinweis: wo die Daten gespeichert werden und wann sie verloren gehen
+
+### 2026-12-03
+- Modelltest: Kasus-Markierung am Objekt statt am Verb; Verbformen mit Silbentrennung
+- Kurzvortrag 3: Hinweis ohne Bezug auf Berufsliste
+- Unterricht 30: 7 Wörter, Kurzvortrag 3 Entwurf (Physiklehrer), Labels
+
+### 2026-12-02
+- Unterricht 29: Wortschatz, Forum-Modell Gesundheitskurse, Kurzvortrag Thema 3
+
+### 2026-12-01
+- Konjunktiv II: Zusatzinfo (eigene Formen, wünschte, Passiv)
+- Grammatik-Tabellen: Formel unter Zeit, Beispiel groß
+- Grammatik: Passiv – alle Zeiten und Formen (Übersicht + 15 Karten)
+- Grammatik: neueste Themen zuerst
+- Unterricht 28: Ausbildung zum/als, Konjunktiv II Vergangenheit, Labels
+
+### 2026-11-30
+- Kartenkopf: Status-Tag entfernt (Farbe des Rands zeigt den Status)
+- Kartenkopf: Tags umbrechen statt Buttons aus der Karte zu schieben
+- Fix: AKK/DAT/GEN-Pille nach fettem Text wurde leer
+- Kapitel 4: restliche Wörter gehören zu Abschnitt 6
+- Linie B2 · Kapitel 4 Tourismus (83 Karten)
+- Player über die ganze Kopfzeile (Modell B); Suchfelder bernsteinfarben
+- Hörtexte-Box: lila Rahmen wie die anderen Boxen
+- Kleine Bildschirme: Zurück/Überspringen bleiben sichtbar
+- Hör-Player in der Kopfzeile: verschiebt nichts mehr, mit Rahmen
+- Audiodatei: Auswahl aus der Dateien-App (iOS)
+- Modelltests: eigene Hördatei (nur auf dem Gerät) mit Player, der beim Lernen weiterläuft
+- Wiederholung mit wachsenden Abständen (2/5/12/30/60/120 Tage), Abstand unter den Knöpfen
+- Unterricht 27: unterstützen/helfen bei, liefern, beliefern
+
+### 2026-11-29
+- Modelltests 1+2: 76 weitere Schlüsselwörter und Verben aus Aufgaben und Optionen
+- Suche: Vorschläge bei Tippfehlern (Meintest du …); MT2: e Ermäßigung
+- Modelltest 1 · Sprachbausteine: Lösungen mit Erklärungen + 3 Karten (seitdem, dabei, da)
+- Modelltest 2 · Sprachbausteine: Lösungen mit Erklärungen + 6 neue Karten
+- Modelltest 2: Wortschatz (155 Wörter, Zusatzinfos, Übersetzungen); kurze MT-Etiketten
+
+### 2026-11-27
+- Kurzvortrag Thema 2: Quelle Unterricht 20–26
+- Kurzvortrag Thema 2: Quelle bleibt Unterricht 20–25 (nichts Neues in U26)
+- Unterricht 26: sich beteiligen, Kostenbeteiligung, Wer zuletzt lacht …; Forumsthema Gesundheitskurse
+
+### 2026-11-26
+- Whiteboard: Modalverbersatz & Partizipien als Adjektiv ausgebaut
+- Grammatik: neuer Bereich Whiteboard Notes (6 Themen, 59 Übungskarten)
+- Markierungen passen in ihre Boxen: Abstand, Wortfamilie, Plural nicht trennen
+- Notiz: einheitlich orange (Leiste, Speichern, Bearbeiten)
+- Icons auf der Kartenrückseite gleich groß und bündig
+- Notiz-Knopf: orange Leiste mit Stift-Icon
+- Alles aus dem Protokoll: graue Leiste mit Heft-Icon
+- Karten-Etikett: kurze Namen (U24, K3), Unterricht-Etikett lila
+- Zusatzinfos: Synonyme und Gegenteile für alle Karten
+- Wort zerlegt: neues Layout (Familie / ≈ / ↔ als Chips, „Nicht verwechseln“-Kasten)
+- Karte: lange Wörter (Komposita) bleiben mittig im Kasten
+- Unterricht 25: Wörter (ersetzen, aufwenden, vertagen, ausstellen, umstellen …), Blut schwitzen, Forumstext-Modell „Pausen im Firmengarten“
+
+### 2026-11-25
+- Wortschatz-Kasten auch auf den Seiten „alle Kapitel“ und „Anhang“ (Neue Wörter, Smarte Wiederholung, Stapel nur für diesen Bereich)
+- Unterricht 24: 14 Wörter + idiomatischer Satz (auf sich warten lassen), Übersetzungen, Wort zerlegt
+
+### 2026-11-24
+- „▶ Neue Wörter“ überall nur für ungelernte Wörter; Wiederholung nur über den grünen Balken
+- Smarte Wiederholung überall als grüner Balken (Wortschatz, Linie B2, Kapitel/Listen, Modelltests); Wortschatz-Übersicht in einem Kasten
+- Suche: überall dieselbe Suche über alle Wörter der App, Treffer im Wort zuerst
+- Linie 1 Beruf B1/B2 (B1+): Kapitel 1–4 (296 Wörter) unter den Kapiteln von Linie B2
+- Linie B2: Kapitel 3 „Arbeit im Team“ (97 Wörter) + Übersetzungen + Wort zerlegt
+- E-Mail-Modelle aus Unterricht 3 (Herr Ganter) und 5 (Fitnesscenter) ergänzt
+- Forumsthemen farbig wie im Protokoll (grün = Vorteil, rot = Nachteil)
+- Unterricht 23: Wörter (verweigern, sich weigern, m. E., entgelten …), Forumstext-Modell „Weiterbildung am Wochenende“, neues Thema „Pausen im Firmengarten“
+- Suche auch auf den Seiten Anhang und Kapitel (Linie B2)
+- Karte: „Alles aus dem Protokoll“ vor „Wort zerlegt“ (Zusatzinfos ganz unten)
+- Suche unter die Übersichtskästen (Wortschatz, Linie B2, Modelltests)
+- Wort zerlegt & Wortfamilie: 586 fehlende Einträge ergänzt (Unterricht, Linie B2, Anhang, Modelltests)
+
+### 2026-11-23
+- Einheitliche Titel, Abstände und Rahmen; Lernen-Knopf im Kapitel in der Box
+- Suche oben (Wortschatz, Linie B2), Wortschatz-Box in Linie B2, Panels mit Rahmen
+- Wort zerlegt & Wortfamilie für ~1000 Kurs- und Buchwörter (data/zer.json)
+- Wort zerlegt: Design D + Schalter „Zusatzinfos“ im Profil (Standard aus)
+- Wort zerlegt: schlichter Stil, rotes Kreuz, eine Zeile
+- Suche auf der Modelltests-Seite
+- Modelltest-Karten: „Wort zerlegt & Wortfamilie“ (zuklappbar)
+- Modelltest-Karten: zusätzliches Beispiel aus der Situation des Tests
+- Toast verschwindet vollständig (iPhone-Notch); Stapel-Labels einzeilig
+
+### 2026-11-22
+- Wiederholen-Box überarbeitet; Linie B2: Box oben + Suche; einheitliche Abstände
+- Titel Wortschatz einzeilig
+- Wortschatz-Seite aufgeräumt: Überschriften und Einleitung entfernt, Titel kleiner
+- Wortschatz: Suche statt „Alle auswählen“ und „Unterricht hinzufügen“
+- Info-Elemente Türkis statt Grün (Grün = Fortschritt/Kann ich/Auswahl)
+- Karten-Label: B2 Türkis, B1+ Blau statt Grün
+- Übersetzungen geprüft: Bedeutungen an Protokoll angepasst
+- Übersetzung „ersticken an + DAT“: idiomatische Bedeutung
+- „Lücken füllen“ wieder entfernt
+- Rahmen vereinheitlicht (Modelltest-Box, Beispiel, Notiz); Standardfilter Nur neue; Bereich auswählen
+- Modelltests: Wortliste standardmäßig zu
+- Übersetzung nur hinten auf der Karte, nicht in der Modelltest-Wortliste
+- Flaggen: Twemoji-Grafiken (Iran: Löwe und Sonne wie auf X)
+- Optionale Übersetzung (EN/UK/EL/FR/FA) hinten auf den Karten, Auswahl im Profil, Hinweis Über diese App
+- Prüfung: Modelltests ans Ende
+- Rundenende: vorheriger/nächster Unterricht mit gleicher Einstellung
+- Sync: ▶ mit neuen Wörtern, Filter „Nur neue“ (aus Artifact); Wortfamilie-Hinweis und Modelltest-Zähler korrigiert
+
+### 2026-11-21
+- Allgemeine Grammatik: gleicher Verlaufsrahmen
+- Karten: Rahmen mit Türkis-Blau-Verlauf (Modell 2h) überall
+- Karten: einheitlich Grammatik-Türkis
+- Karten: Akzentfarbe nach Bereich statt überall Grün
+- Modelltest 1: Lesen und Schreiben entfernt
+- Modelltests: nur noch Wortschatz (B1–B2), Baum Test → Prüfungsteil → Teil
+- Modelltest 1: Teil Schreiben entfernt (endet mit Hören und Schreiben)
+- Modelltests: eigener Modelltest 1 mit Lösungen, Begründungen und Wortschatz pro Ebene
+- Unterrichte und Kapitel: neueste zuerst
+- Abgleich (Spracherkennung) entfernt
+- Abgleich: keine Endlosschleife mehr, Stopp funktioniert immer, Live-Text sichtbar, klare Fehlermeldungen
+
+### 2026-11-20
+- Kurzvortrag: Abgleich – frei sprechen und mit eigenem Text vergleichen (Prozent + fehlende Wörter)
+- Unterricht 22: Kurzvortrag Thema 2 Quelle aktualisiert (keine neuen Wörter)
+
+### 2026-11-19
+- Meine Wörter: eigene Karteikarten mit Wortart, Verbformen, Beispielen und AKK/DAT/GEN-Farben
+- Markierungen: weichere Kursfarben (Variante B)
+- Markierungen bis Wortende, Updates kommen sofort (Netzwerk zuerst)
+- Kopieren-Knöpfe bei Redemitteln entfernt
+- Markierungen: zusammenhängende Wörter in einem Block, keine leeren Kästchen
+- Name: B2-Gipfel
+- Karten: mehrere Bedeutungen mit eigenen Beispielen, bis zu 2 Beispiele vom Lehrer, Lehrerbeispiele statt ergänzter wo vorhanden
+- Lesemodus für Kurzvortrag, Zeit pro Bereich im Profil, Abstand unten repariert, Kursfarben in Grammatik-Tabellen, 2 fehlende Wörter ergänzt, Redemittel-Karteikarten entfernt
+- Neuer Name Gipfel mit Logo, Lernzeit zählt nur beim Üben, Wortliste entfernt
+- Kategorien: B2/B1+ Tabs, Linie B2 Kapitel/Anhang, Schreiben & Kurzvortrag mit Auswahl und Tabs, Deklination in Abschnitten mit hellen Farben, weniger Rand am Handy
+- Profil: Lernzeit, Tagesziel (ab 10 Min), Serie, Wochenstatistik
+- Hell/Dunkel-Schalter, 🦁 statt LEO, Emojis für Stapel, Buch-Stapel und Filter, Handy-Layout repariert
+- Grammatik: allgemeine Seite Deklination (Masterchart) mit Tabellen und Regeln
+- Linie B2: Anhang-Listen als Karteikarten (Verben mit DAT+AKK, Präpositionen, NVV, unregelmäßige Verben)
+- Linie B2: Kapitel 1 and 2 vocabulary cards
+- Personal notes on cards; Kurzvortrag: timer only, no recording
+- Add Unterricht 18-21, Kurzvortrag Thema 2, new Forumstext; fix switch bug
+- Kurzvortrag: teacher's Redemittel verbatim, own text, read-aloud scoring
+- Add Kurzvortrag trainer, Linie B2 book tab, exam hub
+- Review all cards, add meanings/examples, bold words, LEO links, SamTaxco design
+- Add course highlight colors, Grammatik and Schreiben sections
+- Karteikasten: Wortschatz flashcard web app
