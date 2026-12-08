@@ -2623,7 +2623,7 @@ function audInit(){
 }
 /* ---------- Transkript-Leser (Datei nur lokal) ---------- */
 let txUrls = [], txOpenId = null, pdfLib = null;
-function txClose(){ const v = $('#txv'); if (!v) return; v.hidden = true; document.body.classList.remove('tx-on'); txUrls.forEach(u => URL.revokeObjectURL(u)); txUrls = []; $('#txBody').innerHTML = ''; txOpenId = null; }
+function txClose(){ const v = $('#txv'); if (!v) return; v.hidden = true; v.style.bottom = '0px'; document.body.classList.remove('tx-on'); txUrls.forEach(u => URL.revokeObjectURL(u)); txUrls = []; $('#txBody').innerHTML = ''; txOpenId = null; }
 function txPlace(){ const v = $('#txv'); if (!v || v.hidden) return; const h = document.querySelector('header.top'); v.style.top = (h ? Math.round(h.getBoundingClientRect().bottom) : 0)+'px'; }
 /* Mini-Markdown für Transkripte: # Überschrift, **fett**, *kursiv*, ==markiert==, __unterstrichen__, ~~durchgestrichen~~, - Liste, 1. Liste, > Zitat, --- Linie */
 function txInline(t){
@@ -2661,7 +2661,7 @@ async function txOpen(id){
   if (AUD_META[id]) audOpen(id, true);
   $('#txTitle').textContent = (t ? t.title : '')+' · Transkript';
   const body = $('#txBody'); body.innerHTML = '<p class="tx-load">Wird geladen …</p>';
-  $('#txv').hidden = false; document.body.classList.add('tx-on'); txPlace(); $('#txEdit').hidden = false; $('#txFindBtn').hidden = false; txHits = []; txCur = -1; if (!$('#txFind').hidden) $('#txFc').textContent = ''; body.scrollTop = +(localStorage.getItem('b2g-txpos-'+id)||0);
+  $('#txv').hidden = false; document.body.classList.add('tx-on'); txPlace(); $('#txEdit').hidden = false; $('#txFindBtn').hidden = false; txVV(); txHits = []; txCur = -1; if (!$('#txFind').hidden) $('#txFc').textContent = ''; body.scrollTop = +(localStorage.getItem('b2g-txpos-'+id)||0);
   const out = document.createElement('div');
   for (const f of v.files){
     if (/^text\//.test(f.type||'') || /\.(txt|md|markdown)$/i.test(f.name||'')){
@@ -2716,7 +2716,7 @@ function txSearch(){
   });
   txSetCur(0);
 }
-function txFindOpen(on){ const f = $('#txFind'); f.hidden = !on; if (on){ setTimeout(() => $('#txQ').focus(), 30); if ($('#txQ').value.trim()) txSearch(); } else { txClearHits(); $('#txFc').textContent = ''; } }
+function txFindOpen(on){ const f = $('#txFind'); f.hidden = !on; if (on){ setTimeout(() => { $('#txQ').focus(); txVV(); }, 30); if ($('#txQ').value.trim()) txSearch(); } else { txClearHits(); $('#txFc').textContent = ''; } }
 document.addEventListener('input', e => { if (e.target.id==='txQ'){ clearTimeout(txQT); txQT = setTimeout(txSearch, 160); } });
 document.addEventListener('keydown', e => { if (e.target.id==='txQ'){ if (e.key==='Enter'){ e.preventDefault(); txSetCur(txCur + (e.shiftKey?-1:1)); } else if (e.key==='Escape') txFindOpen(false); } });
 document.addEventListener('click', e => {
@@ -2725,6 +2725,10 @@ document.addEventListener('click', e => {
   if (e.target.closest('#txNext')){ txSetCur(txCur+1); return; }
   if (e.target.closest('#txPrev')){ txSetCur(txCur-1); return; }
 });
+function txVV(){ const v = $('#txv'); if (!v || v.hidden || !window.visualViewport) return; const vv = window.visualViewport;
+  const kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)); v.style.bottom = kb+'px';
+  if (txCur >= 0 && txHits[txCur]) { clearTimeout(txVV.t); txVV.t = setTimeout(() => txSetCur(txCur), 120); } }
+if (window.visualViewport){ visualViewport.addEventListener('resize', txVV); visualViewport.addEventListener('scroll', txVV); }
 window.addEventListener('resize', txPlace);
 document.addEventListener('change', async e => {
   const f = e.target.closest && e.target.closest('[data-txfile]'); if (!f || !f.files || !f.files.length) return;
