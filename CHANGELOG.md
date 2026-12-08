@@ -6,6 +6,10 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## v2.1.0 · Build 137 · 2026-12-08
+- Unterricht 33: 11 neue Karten (teilen/aufteilen/einteilen, personell ≠ persönlich, bitten ≠ bieten ≠ beten, Kost, sich aufhalten …)
+- E-Mail-Modell „Zu viele Mahnungen“
+
 ## v2.0.2 · Build 136 · 2026-12-08
 - Einheitliche Buttons für Speichern (grün ✓), Abbrechen (grau), Löschen (roter Kreis), Bearbeiten (lila ✎): Notizen, Kurzvortrag, Transkript, Meine Wörter, Import
 
