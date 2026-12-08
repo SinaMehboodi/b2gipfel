@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.5.2 — 2026-12-09 (Build 152)
+- Meine Wörter: „Neues Wort“ und „Lernen“ als zwei gleich breite, neutrale Knöpfe über die ganze Breite, mit farbigem rundem Symbol (lila ＋, grün ▶).
+
 ## 2.5.1 — 2026-12-09 (Build 151)
 - Lernkarte: „Umdrehen“ und die drei Bewertungs-Knöpfe haben genau dieselbe Höhe und Position – beim Umdrehen springt nichts mehr, „Zurück / Überspringen“ bleiben fest an ihrem Platz.
 - Vorderseite: AKK/DAT/GEN-Pill im Wort größer und besser lesbar.
