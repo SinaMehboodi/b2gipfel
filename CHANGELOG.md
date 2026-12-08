@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## v2.2.0 · Build 138 · 2026-12-08
+- E-Mail: neuer Reiter „Gründe & Lösungen“ (Personalengpass, Lieferengpass, Praktikant, Softwarefehler) – nur Sätze aus den Modelltexten
+
 ## v2.1.0 · Build 137 · 2026-12-08
 - Unterricht 33: 11 neue Karten (teilen/aufteilen/einteilen, personell ≠ persönlich, bitten ≠ bieten ≠ beten, Kost, sich aufhalten …)
 - E-Mail-Modell „Zu viele Mahnungen“

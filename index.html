@@ -337,6 +337,17 @@ button.ac.ed{background:linear-gradient(145deg,#a98bf0,#6d49c9)!important;box-sh
 button.ac.ic{width:32px;height:32px;padding:0!important}
 .nh button.note-edit.ac{margin-left:auto}
 .note-acts button.note-del.ac{margin-left:auto}
+.pn-map{display:grid;gap:8px;margin:4px 0 16px}
+.pn-chip{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--c) 10%,var(--surface));border:1.5px solid color-mix(in srgb,var(--c) 40%,var(--line));font:700 15px var(--f-body);flex-wrap:wrap}
+.pn-chip b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--c);font-size:13px;flex:none}
+.pn-chip span{font-weight:500;color:var(--muted);font-size:13.5px}
+.pn{border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--line));border-radius:18px;padding:14px 16px;margin:0 0 14px;background:var(--surface);scroll-margin-top:80px}
+.pn-h{display:flex;gap:12px;align-items:center;margin-bottom:6px}.pn-h h3{margin:0;font:800 18px var(--f-body)}
+.pn-n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--c);font:800 16px var(--f-body);flex:none}
+.pn-sol{color:var(--c);font:700 14px var(--f-body);margin-top:2px}
+.pn-lbl{font:800 11.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.pn-line{padding:9px 12px;border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) 6%,transparent);border-radius:0 10px 10px 0;margin-bottom:8px;font:400 16.5px/1.55 var(--f-word)}
+.pn-line small{display:block;margin-top:4px;font:600 11.5px var(--f-body);color:var(--muted)}
 .pf-ver{display:flex;align-items:center;gap:10px;margin:8px 0 2px;color:var(--muted);font-size:13px}.pf-vb{font:800 13px var(--f-body);color:#fff;background:linear-gradient(145deg,#a98bf0,#6d49c9);border-radius:999px;padding:3px 10px}
 .iconbtn.cbz{width:32px;height:32px;min-width:0;border-radius:50%;border:0;padding:0;display:grid;place-items:center;color:#fff;position:relative;text-decoration:none;transition:transform .12s ease}
 .iconbtn.cbz svg{width:16px;height:16px;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
@@ -1145,7 +1156,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.1.0', APP_BUILD = 137, APP_DATE = '8. Dezember 2026';
+const APP_VERSION = '2.2.0', APP_BUILD = 138, APP_DATE = '8. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 // eigene Wörter: {id, w, pos, art, pl, pres, prat, perf, def, ex1, ex2, t, del}
@@ -1612,7 +1623,7 @@ function renderWrite(){
     return;
   }
   const d = WRITE[wkind];
-  const SUBS = [['aufgabe','Aufgabe'],['redemittel','Struktur & Redemittel'],['modell','Modelltext'+(d.models.length>1?'e':'')]];
+  const SUBS = [['aufgabe','Aufgabe'],['redemittel','Struktur & Redemittel']].concat(d.pannen?[['pannen','Gründe & Lösungen']]:[]).concat([['modell','Modelltext'+(d.models.length>1?'e':'')]]);
   let body = '';
   if (wsub==='aufgabe'){
     const intro = wkind==='email'
@@ -1630,6 +1641,15 @@ function renderWrite(){
         <h3>${fmt(st.title)}</h3><div class="hint">${fmt(st.hint)}</div>
         <div class="rm">${st.rm.map(r => `<div class="rm-line"><span>${fmt(r)}</span></div>`).join('')}</div>
       </div></div>`).join('')}</div>`;
+  } else if (wsub==='pannen' && d.pannen){
+    const line = ([t,src]) => `<div class="pn-line"><span>${fmt(t)}</span><small>${esc(src)}</small></div>`;
+    body = `<div class="section-head" style="margin-top:0"><span class="hint">Nur Sätze aus unseren Modelltexten · Gelb = Redemittel</span></div>
+    <div class="pn-map">${d.pannen.map((p,i) => `<a class="pn-chip" href="#pn-${p.id}" style="--c:${p.c}"><b>${i+1}</b>${esc(p.t)}<span>→ ${esc(p.l)}</span></a>`).join('')}</div>
+    ${d.pannen.map((p,i) => `<div class="pn" id="pn-${p.id}" style="--c:${p.c}">
+      <div class="pn-h"><span class="pn-n">${i+1}</span><div><h3>${esc(p.t)}</h3><div class="pn-sol">→ ${esc(p.l)}</div></div></div>
+      ${p.g.length||p.l2.length ? `<div class="pn-lbl">Grund</div>${p.g.map(line).join('')}<div class="pn-lbl">Lösung</div>${p.l2.map(line).join('')}`
+        : `<p class="hint" style="margin:6px 0 0">Noch kein Modelltext aus dem Unterricht zu diesem Grund. Kommt dazu, sobald wir eine E-Mail dazu schreiben.</p>`}
+    </div>`).join('')}`;
   } else {
     const m = d.models[Math.min(wmodel, d.models.length-1)];
     body = `<div class="models">
