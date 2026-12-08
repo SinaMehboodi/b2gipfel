@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## v2.0.2 · Build 136 · 2026-12-08
+- Einheitliche Buttons für Speichern (grün ✓), Abbrechen (grau), Löschen (roter Kreis), Bearbeiten (lila ✎): Notizen, Kurzvortrag, Transkript, Meine Wörter, Import
+
 ## v2.0.1 · Build 135 · 2026-12-08
 - Kopfzeile: Profil und Hell/Dunkel als runde Farb-Buttons
 - Suchfeld: Lupe als Linien-Icon
