@@ -6,6 +6,14 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.4.3 — 2026-12-08 (Build 149)
+- Typo-Raster: Titel 21 px (Seiten-Box) / 19 px (Kacheln) / 17 px (Abschnitte im Inhalt), Beschreibungstext 14 px.
+- Labels überall schlicht (Unterricht-Datum nicht mehr GROSS/fett).
+- Kurzvortrag: „Struktur · vier Teile“ als 2×2-Raster mit vollen Namen; Timer-Leiste mit Nummern 1–4 und Legende, „Jetzt: 1 · Einleitung“.
+- Hören-Box: Hinweistext nicht mehr abgeschnitten.
+- AKK/DAT/GEN-Pills in Kacheln, Tabellen und Lösungen wieder lesbar (waren teils 5 px).
+- Geprüft: 119 Seiten/Unterseiten bei 390 und 320 px – nichts ragt heraus, nichts abgeschnitten, keine JS-Fehler.
+
 ## 2.4.2 — 2026-12-08 (Build 148)
 - Wortschatz: Auswahl B2-Kurs / B1+ Kurs / Meine Wörter als Segment-Leiste mit Auswahlkreis (Modell E2) – klar erkennbar, was gewählt ist und was man wählen kann.
 
