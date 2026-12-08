@@ -952,6 +952,30 @@ a.g-tile.hub{text-decoration:none;color:inherit}
 .wsh-t .tl-i{width:24px;height:24px;border-radius:7px;vertical-align:-3px}.wsh-t .tl-i svg{width:15px;height:15px}
 /* Titel ohne Aktion: keine Box (v2.5.0) */
 .mt-ws.page-box{background:none!important;border:0!important;box-shadow:none!important;padding:2px 2px 0!important;border-radius:0!important}
+/* v2.5.1: Bewertungs-Leiste und Umdrehen-Knopf gleich hoch und an gleicher Stelle – nichts springt beim Umdrehen */
+.flipbtn,.answer{height:56px!important;margin:8px auto 0!important;box-sizing:border-box}
+.flipbtn{padding:0 12px!important;display:flex!important;align-items:center;justify-content:center;gap:6px;font-size:16px!important}
+.flipbtn[hidden],.answer[hidden]{display:none!important}
+.answer button{height:100%!important;padding:4px!important;justify-content:center}
+.navrow{margin-top:6px!important;min-height:40px}
+.word .case,.front .case{font-size:.5em!important;vertical-align:.18em!important;padding:.1em .4em!important}
+/* v2.5.1: Profil-Statistik (Modell P1) */
+.pf-today{flex-direction:column;align-items:stretch!important;gap:14px!important}.pf-today>.pf-ring{align-self:center}.pf-msg{text-align:center;font-size:15px}
+.pf-ring{width:120px!important;height:120px!important}.pf-ring div{width:96px!important;height:96px!important}.pf-ring b{font-size:26px!important}
+.pf-week{gap:0!important;justify-content:space-between;width:100%;margin-top:12px!important}
+.pf-week i{flex:none!important;width:30px!important;height:30px!important;font-size:11px!important;border:0!important;outline:0!important;background:var(--surface-2)!important;position:relative;isolation:isolate}
+.pf-week i.ok{background:linear-gradient(145deg,#34d399,#0f9b74)!important;color:#fff!important}
+.pf-week i.part{background:conic-gradient(#1aa37a 0 60%,var(--surface-2) 0)!important;color:var(--ink)!important}
+.pf-week i.part::before{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--surface);z-index:-1}
+.pf-week i.now{box-shadow:0 0 0 2px var(--surface),0 0 0 4px #2f6fd6!important}
+.pf-stat{display:grid!important;grid-template-columns:32px minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-items:center;align-content:center;padding:12px!important}.pf-stat b{align-self:end}.pf-stat span{align-self:start}
+.pf-stat .xi{grid-row:1/3;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}.pf-stat .xi svg{width:17px;height:17px}
+.pf-stat b{font-size:19px!important;line-height:1.15!important}.pf-stat span{font-size:12.5px!important;line-height:1.25}
+/* Meine Wörter: kompakte Knöpfe mit Symbol */
+.my-head{display:flex;gap:8px;flex-wrap:wrap}
+.my-b{font-size:14.5px!important;padding:6px 14px 6px 6px!important;min-height:38px;display:inline-flex!important;align-items:center;gap:8px;border-radius:999px!important}
+.my-b .bi{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 15px/1 system-ui;font-style:normal;background:rgba(255,255,255,.25);color:#fff}
+.my-l .bi{background:linear-gradient(145deg,#34d399,#0f9b74);font-size:11px;padding-left:2px}
 </style>
 
 <style id="infoTeal">
@@ -1228,7 +1252,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.5.0', APP_BUILD = 150, APP_DATE = '8. Dezember 2026';
+const APP_VERSION = '2.5.1', APP_BUILD = 151, APP_DATE = '8. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 // eigene Wörter: {id, w, pos, art, pl, pres, prat, perf, def, ex1, ex2, t, del}
@@ -2131,14 +2155,14 @@ function renderProfil(){
       <div class="pf-ring" style="--p:${pct.toFixed(1)}"><div><span><b>${Math.floor(today/60)}</b><small>von ${PROF.goal} Min</small></span></div></div>
       <div class="pf-msg">${msg}<div class="pf-week">${wk.map((x,i) => `<i class="${x.s>=g?'ok':x.s>=60?'part':''}${x.k===todayKey()?' now':''}" title="${fmtMin(x.s)}">${WD[i]}</i>`).join('')}</div></div></div></div>
     <div class="pf-grid">
-      <div class="pf-stat"><b>🔥 ${sk.cur}</b><span>Tage in Folge (Ziel erreicht)</span></div>
-      <div class="pf-stat"><b>🏆 ${sk.best}</b><span>Längste Serie</span></div>
-      <div class="pf-stat"><b>${fmtBig(thisWeek)}</b><span>Diese Woche</span></div>
-      <div class="pf-stat"><b>${fmtBig(avgWeek)}</b><span>Ø pro Woche</span></div>
-      <div class="pf-stat"><b>${fmtBig(avgDay)}</b><span>Ø pro Lerntag</span></div>
-      <div class="pf-stat"><b>${fmtBig(total)}</b><span>Gesamt</span></div>
-      <div class="pf-stat"><b>📅 ${days.length}</b><span>Lerntage</span></div>
-      <div class="pf-stat"><b>${cardsTotal}</b><span>Karten beantwortet</span></div>
+      <div class="pf-stat" title="Tage in Folge mit erreichtem Tagesziel"><i class="xi" style="background:#f28c4a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3 4 4.5 4 8.5a4 4 0 0 1-8 0c0-1.5.6-2.6 1.5-3.5.2 1.5 1 2.2 1.8 2.5C10.5 8 11 5.5 12 3z" fill="#fff"/></svg></i><b>${sk.cur}</b><span>Tage in Folge</span></div>
+      <div class="pf-stat"><i class="xi" style="background:#e3b53b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v3a5 5 0 0 1-10 0zM11 12h2v3h3v3H8v-3h3z" fill="#fff"/></svg></i><b>${sk.best}</b><span>Längste Serie</span></div>
+      <div class="pf-stat"><i class="xi" style="background:#2f6fd6"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M12 8v4.5l3 1.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></i><b>${fmtBig(thisWeek)}</b><span>Diese Woche</span></div>
+      <div class="pf-stat"><i class="xi" style="background:#7c5cc4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V13M10 19V7M15 19v-8M20 19V9" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></i><b>${fmtBig(avgWeek)}</b><span>Ø pro Woche</span></div>
+      <div class="pf-stat"><i class="xi" style="background:#0e8fa3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M12 8v4.5l3 1.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></i><b>${fmtBig(avgDay)}</b><span>Ø pro Lerntag</span></div>
+      <div class="pf-stat"><i class="xi" style="background:#1aa37a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8L3.6 9.1l5.8-.8z" fill="#fff"/></svg></i><b>${fmtBig(total)}</b><span>Gesamt</span></div>
+      <div class="pf-stat"><i class="xi" style="background:#d0457c"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="6" width="15" height="13" rx="2" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M4.5 10h15M9 3.5v4M15 3.5v4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></i><b>${days.length}</b><span>Lerntage</span></div>
+      <div class="pf-stat"><i class="xi" style="background:#2f9c90"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="11" height="15" rx="2" fill="#fff"/><rect x="8" y="7" width="11" height="14" rx="2" fill="none" stroke="#fff" stroke-width="2"/></svg></i><b>${cardsTotal}</b><span>Karten beantwortet</span></div>
     </div>
     <div class="panel pf-sec"><div class="lbl">Wofür du deine Zeit nutzt</div>
       <div class="pf-seg"><button data-pfrange="week" aria-pressed="${pfRange==='week'}">Diese Woche</button><button data-pfrange="all" aria-pressed="${pfRange==='all'}">Gesamt</button></div>
@@ -2593,7 +2617,7 @@ function renderMy(){
   const rows = MY.filter(x => !x.del).sort((a,b) => (b.c||0)-(a.c||0)).map(x => { const c = BYKEY.get('my:'+x.id);
     return `<button class="wl-row my-row" data-myedit="${x.id}" style="--c:${STATUS[st(c)].c}"><div class="bar"></div><div><div class="w">${fmtWord(c.front)}</div>${c.def?`<div class="d">${fmt(c.def)}</div>`:''}</div></button>`; }).join('');
   $('#lessons').innerHTML = `<div class="my-panel">
-      <div class="my-head"><button class="btn primary" id="myNew">+ Neues Wort</button>${mc.length?`<button class="btn" id="myStudy">Lernen (${mc.length})</button>`:''}</div>
+      <div class="my-head"><button class="btn primary my-b" id="myNew"><i class="bi">+</i>Neues Wort</button>${mc.length?`<button class="btn my-b my-l" id="myStudy"><i class="bi">▶</i>Lernen (${mc.length})</button>`:''}</div>
       ${mc.length ? `<p class="hint" style="margin:0">Tippe auf ein Wort, um es zu bearbeiten oder zu löschen.</p><div class="wl">${rows}</div>` : `<div class="panel my-empty"><b>Noch keine eigenen Wörter.</b><p>Hast du ein neues Wort im Buch, in der Zeitung oder im Gespräch gefunden? Tippe auf „+ Neues Wort“. Es wird eine Karteikarte wie alle anderen – mit Bedeutung, Beispielen, Verbformen und Farben für AKK, DAT, GEN. Deine Wörter sind nur auf deinem Gerät.</p></div>`}
     </div>`;
 }

@@ -6,6 +6,12 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.5.1 — 2026-12-09 (Build 151)
+- Lernkarte: „Umdrehen“ und die drei Bewertungs-Knöpfe haben genau dieselbe Höhe und Position – beim Umdrehen springt nichts mehr, „Zurück / Überspringen“ bleiben fest an ihrem Platz.
+- Vorderseite: AKK/DAT/GEN-Pill im Wort größer und besser lesbar.
+- Profil (Modell P1): runde Wochentage (voll = Ziel erreicht, Ring = teilweise, blauer Ring = heute), kleinere Zahlen, farbige Symbole statt Emojis, „Tage in Folge“ ohne Abschneiden.
+- Meine Wörter: kompakte Knöpfe „＋ Neues Wort“ und „▶ Lernen (n)“ mit rundem Symbol.
+
 ## 2.5.0 — 2026-12-08 (Build 150)
 - Neue Kopfzeile auf allen Unterseiten (Modell H2): schmale, mitlaufende Pfad-Leiste mit rundem Zurück-Knopf, z. B. „‹  Linie B2 › Kapitel 4: Tourismus“. Gilt für Linie B2, Grammatik, Schreiben, Kurzvortrag, Modelltests, Wortliste und Profil.
 - Der Seitentitel steht jetzt in der Wortschatz-Box (statt darüber); der Hinweistext wandert mit in die Box.
