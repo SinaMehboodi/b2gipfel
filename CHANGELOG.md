@@ -6,6 +6,10 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.6.0 — 2026-12-09 (Build 157)
+- Neu: Unterricht 34 (9. Dezember) – 12 Karten: scheitern, das Scheitern, der Putsch, das Kochfeld, etwas erfassen, etwas fassen (fassungslos), nachträglich, Ärger haben mit, klettern auf/in, fraglich, stolpern über, „Etwas will gelernt sein“ – mit Übersetzungen (EN/UK/EL/FR/FA) und Wortzerlegung.
+- Quellen aktualisiert: Konjunktiv II Vergangenheit „Unterricht 28–34“, Kurzvortrag Thema 3 „Unterricht 29–34“.
+
 ## 2.5.6 — 2026-12-09 (Build 156)
 - Wortschatz-Startbox kompakter (Modell W1): Farben-Legende entfernt, Zahlen „heute geübt / Tage in Folge / Wörter insgesamt“ kleiner.
 
