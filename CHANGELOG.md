@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.6.2 — 2026-12-10 (Build 159)
+- Weitere 11 „Im Modelltest“-Sätze konkret gemacht (MT1: 4, MT2: 4, MT3: 3) – jetzt haben alle drei Modelltests durchgehend Kontext-Sätze.
+
 ## 2.6.1 — 2026-12-10 (Build 158)
 - Modelltest-Karten: 63 allgemeine Sätze unter „Im Modelltest“ (z. B. „Im Text steht, womit …“) durch konkrete Kontext-Sätze ersetzt – gleiche Situation und gleiche Objekte wie im Test, eigene Formulierung mit anderen Personen (MT3: 58, MT2: 3, MT3-Hören/SB: 2).
 
