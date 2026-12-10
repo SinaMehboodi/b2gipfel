@@ -6,6 +6,11 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.7.0 — 2026-12-10 (Build 160)
+- Neu: Unterricht 35 (10. Dezember) – 15 Karten: herausfordern, die Herausforderung, die Partie, breit ↔ eng, verbreitern, weit, erweitern, Verbalisierung von Adjektiven, verengen, erniedrigen, vertiefen, (sich) verschlechtern, engstirnig, die Werft, der Hafen – mit Übersetzungen und Wortzerlegung.
+- Schreiben: neues E-Mail-Modell „Konferenzhotel: Zimmerservice und Technik“; Gründe & Lösungen (Personalengpass) um zwei Sätze ergänzt; neues Forumsthema „Interview für die Mitarbeiterzeitung“.
+- Quellen: Konjunktiv II Vergangenheit „Unterricht 28–35“, E-Mail „Unterricht 3–35“, Forum „Unterricht 16–35“.
+
 ## 2.6.2 — 2026-12-10 (Build 159)
 - Weitere 11 „Im Modelltest“-Sätze konkret gemacht (MT1: 4, MT2: 4, MT3: 3) – jetzt haben alle drei Modelltests durchgehend Kontext-Sätze.
 
