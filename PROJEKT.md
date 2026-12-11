@@ -86,7 +86,7 @@ Lesson: `{"id":"B2-35","level":"B2","num":35,"date":"10. Dezember 2026","cards":
 5. Commit (author Sina Mehboodi) and push to `main`. Only push `main` (no tags).
 6. Tell Sina in Persian what changed, short, with a screenshot if it is visual. Tell them to fully close and reopen the app to get the new version.
 
-Current version: **2.9.0 / Build 167** (11 Dec 2026).
+Current version: **2.8.4 / Build 166** (11 Dec 2026).
 
 ---
 
@@ -112,7 +112,7 @@ Structure: Lesen 1–4, Hören 1–4, Hören und Schreiben, Sprachbausteine 1–
 
 1. Release a test **only after the class has done it** (no spoilers).
 2. Collect **all important words** of every part, B1 to B2, including key words/verbs from the **questions and answer options** (not only the texts). ~150–230 words per test.
-3. For each word: simple German definition, one simple own example (`ex`), verb forms, level, **context sentence `ext`** (shown first under "Im Modelltest"): same people, firms, numbers and situation as in the test, but **own wording – never copy sentences verbatim** from the exam/book pages. Each sentence must contain the word itself.
+3. For each word: simple German definition, one simple own example (`ex`), verb forms, level, **context sentence `ext`** (shown first under "Im Modelltest"): use the actual original sentence in which the word appears, rather than a paraphrase, wherever its use and publication are permitted. Each sentence must contain the word itself. If publication is not permitted, keep the original sentence in the local transcript only.
 4. Sprachbausteine: add `solve` with an explanation for every gap ("why this word" + "why not the others") and the list of unused words. Check the letters against the teacher's answer key (it usually appears in a later protocol).
 5. Translations + zer as above.
 6. Build with `tools/mt4.py` + `tools/mt4data.txt` (pipe-separated: `front|def|ex|forms(~)|lv|ext|zer.p|zer.s|zer.ex|fam(;)|syn(;)|ant(;)|en|uk|el|fr|fa`) and `tools/mt4ext.py` (context-sentence overrides). Copy and rename to mt5… for the next test; change `id`, `title`, prefix `mt5-`.
@@ -126,8 +126,8 @@ Existing tests: m1 (234 words), m2 (190), m3 (147), m4 = Prüfungsexpress Modell
 ## 6. Hard rules (do not break)
 
 **Content / copyright**
-- No exam texts, questions, answer keys (Lesen/Hören), transcripts or audio from telc or from books (Prüfungsexpress, Linie B2 …) in the app or repo. **Only exception:** Sprachbausteine "Lösungen & Erklärungen".
-- Example sentences in Modelltest cards must not copy the exam; they paraphrase the same situation. Each must contain its own word.
+- No exam texts, questions, answer keys (Lesen/Hören), transcripts or audio from telc or from books (Prüfungsexpress, Linie B2 …) in the app or repo. **Exceptions:** Sprachbausteine "Lösungen & Erklärungen" and individual original example sentences for Modelltest cards where publication is permitted.
+- The first example ("Im Modelltest") should be the actual sentence from the test, not a paraphrase, where publication is permitted. The separate simple example must use original wording. Each example must contain its own word.
 - Textbook (Linie B2) cards: own definitions and examples.
 - The repo/site is public → anything committed is published.
 
