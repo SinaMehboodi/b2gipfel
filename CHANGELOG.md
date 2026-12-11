@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.10.2 — 2026-12-11 (Build 171)
+- Aussprache-Fix: Ton startet immer sofort beim Tippen (iOS blockierte Ton nach Netzwerkwartezeit). Ist noch keine Aufnahme geladen, spricht zuerst die Sprachausgabe; die Aufnahme wird für das nächste Mal geholt. Defekte Aufnahmen fallen automatisch auf die Sprachausgabe zurück.
+
 ## 2.10.1 — 2026-12-11 (Build 170)
 - Markierungen (Modell B): Fett innerhalb einer gelben Redemittel-Stelle unterbricht das Gelb nicht mehr – die Markierung bleibt durchgehend, fette Wörter sind nur dicker.
 
