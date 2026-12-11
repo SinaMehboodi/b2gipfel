@@ -6,6 +6,10 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.9.1 — 2026-12-11 (Build 168)
+- E-Mail-Modelltexte (U3, U5, U13, U15, U33, U35): Gelb- und Fettmarkierungen jetzt genau wie im Protokoll der Lehrkraft (U35 neu markiert, zusätzliche Markierungen in U13/U15 entfernt).
+- Gründe & Lösungen: Sätze übernehmen dieselben Markierungen wie im jeweiligen Modelltext.
+
 ## 2.9.0 — 2026-12-11 (Build 167)
 - Modelltests 1–4: 45 zusätzliche Wortschatzkarten mit Beispielen, Wortzerlegung und fünf Übersetzungen.
 - Bestehende Karteninhalte unverändert. Modelltest-Karten: separates, fest positioniertes Niveau-Badge; kompakte Kürzel SB und H+S.
