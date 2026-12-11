@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.8.1 — 2026-12-11 (Build 163)
+- Modelltest 4: alle 172 Sätze „Im Modelltest“ näher am Test – mit denselben Personen, Firmen, Zahlen und Situationen wie in den Aufgaben (z. B. Tonio, Frau Korth, die Backstraße, Herr Tschirrner).
+
 ## 2.8.0 — 2026-12-11 (Build 162)
 - Neu: Modelltest 4 – 172 Wörter (Lesen 1–4, Hören 1–4, Hören und Schreiben, Sprachbausteine 1–2), jedes Wort mit einem Kontext-Satz „Im Modelltest“ (gleiche Situation wie im Test, eigene Formulierung) und einem einfachen Beispiel, mit Übersetzungen und Wortzerlegung.
 - Sprachbausteine Teil 1 und 2: „Lösungen & Erklärungen“ für alle 12 Lücken (passend zum Lösungsschlüssel aus Unterricht 36).
