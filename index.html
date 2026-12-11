@@ -1238,25 +1238,30 @@ function hl(h){
   // Lazy spans: markers only change the wanted style; a span is (re)opened when the next visible character
   // needs a different style. Whitespace between two parts with the same style stays inside one span,
   // so "eine Strafe" becomes one continuous highlight and no empty boxes appear.
-  const C = {'':'akk','':'dat','':'gen','':'rede'};
-  let color = null, bold = false, cur = '', out = '', ws = '';
-  const want = () => [color ? 'hl '+color : '', bold ? 'b' : ''].join(' ').trim();
+  // Bold inside a colour stays nested in ONE colour span (no broken-up yellow), only the weight changes.
+  const C = {'\ue001':'akk','\ue002':'dat','\ue003':'gen','\ue004':'rede'};
+  let color = null, bold = false, cc = null, cb = false, out = '', ws = '';
+  const closeB = () => { if (cb){ out += '</span>'; cb = false; } };
+  const closeC = () => { closeB(); if (cc !== null){ out += '</span>'; cc = null; } };
   // case pills (HTML from fmt) are atomic: close any open style span before them, copy them unchanged
   for (const part of h.split(/(<span class="case [A-Z]+">[A-Z]+<\/span>)/)){
-   if (part.startsWith('<span class="case ')){ if (cur) out += '</span>'; cur = ''; out += ws + part; ws = ''; continue; }
+   if (part.startsWith('<span class="case ')){ closeC(); out += ws + part; ws = ''; continue; }
    for (const ch of part){
     if (ch==='\ue000'){ color = null; continue; }
     if (C[ch]){ color = C[ch]; continue; }
     if (ch==='\ue005'){ bold = true; continue; }
     if (ch==='\ue006'){ bold = false; continue; }
     if (/\s/.test(ch)){ ws += ch; continue; }
-    const w = want();
-    if (w !== cur){ if (cur) out += '</span>'; out += ws; ws = ''; if (w) out += '<span class="'+w+'">'; cur = w; }
+    if (color !== cc){
+      closeC(); out += ws; ws = '';
+      if (color){ out += '<span class="hl '+color+'">'; cc = color; }
+    }
+    if (bold !== cb){ closeB(); out += ws; ws = ''; if (bold){ out += '<span class="b">'; cb = true; } }
     else { out += ws; ws = ''; }
     out += ch;
    }
   }
-  if (cur) out += '</span>';
+  closeC();
   return out + ws;
 }
 function fmt(text){
@@ -1283,7 +1288,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.10.0', APP_BUILD = 169, APP_DATE = '11. Dezember 2026';
+const APP_VERSION = '2.10.1', APP_BUILD = 170, APP_DATE = '11. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 // eigene Wörter: {id, w, pos, art, pl, pres, prat, perf, def, ex1, ex2, t, del}
