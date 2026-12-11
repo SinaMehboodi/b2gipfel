@@ -6,6 +6,11 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.7.1 — 2026-12-11 (Build 161)
+- Neu: Unterricht 36 (11. Dezember) – Karte „ein Fest / eine Party schmeißen“.
+- Grammatik Konjunktiv II Vergangenheit: neuer Abschnitt „Rat im Nachhinein: drei Formen“ (An deiner Stelle hätte ich … / Du hättest … + Infinitiv + sollen / Du wärst besser …); Quelle „Unterricht 28–36“.
+- Forumsthema „Interview für die Mitarbeiterzeitung“: Quelle „Unterricht 35–36“.
+
 ## 2.7.0 — 2026-12-10 (Build 160)
 - Neu: Unterricht 35 (10. Dezember) – 15 Karten: herausfordern, die Herausforderung, die Partie, breit ↔ eng, verbreitern, weit, erweitern, Verbalisierung von Adjektiven, verengen, erniedrigen, vertiefen, (sich) verschlechtern, engstirnig, die Werft, der Hafen – mit Übersetzungen und Wortzerlegung.
 - Schreiben: neues E-Mail-Modell „Konferenzhotel: Zimmerservice und Technik“; Gründe & Lösungen (Personalengpass) um zwei Sätze ergänzt; neues Forumsthema „Interview für die Mitarbeiterzeitung“.
