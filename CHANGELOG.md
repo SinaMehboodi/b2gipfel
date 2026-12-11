@@ -6,6 +6,10 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.8.0 — 2026-12-11 (Build 162)
+- Neu: Modelltest 4 – 172 Wörter (Lesen 1–4, Hören 1–4, Hören und Schreiben, Sprachbausteine 1–2), jedes Wort mit einem Kontext-Satz „Im Modelltest“ (gleiche Situation wie im Test, eigene Formulierung) und einem einfachen Beispiel, mit Übersetzungen und Wortzerlegung.
+- Sprachbausteine Teil 1 und 2: „Lösungen & Erklärungen“ für alle 12 Lücken (passend zum Lösungsschlüssel aus Unterricht 36).
+
 ## 2.7.1 — 2026-12-11 (Build 161)
 - Neu: Unterricht 36 (11. Dezember) – Karte „ein Fest / eine Party schmeißen“.
 - Grammatik Konjunktiv II Vergangenheit: neuer Abschnitt „Rat im Nachhinein: drei Formen“ (An deiner Stelle hätte ich … / Du hättest … + Infinitiv + sollen / Du wärst besser …); Quelle „Unterricht 28–36“.
