@@ -163,6 +163,10 @@ main.wrap{padding-top:28px;padding-bottom:120px}
 .tag.st-k{background:var(--ok-bg);color:var(--ok)} .tag.st-u{background:var(--mid-bg);color:var(--mid)} .tag.st-x{background:var(--bad-bg);color:var(--bad)}
 .tag.lab{background:transparent;border:1px solid var(--line)}
 .face-head .sp{flex:1}.fh-tags{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.fh-tags .tag{flex-shrink:0}
+.mt-head .fh-tags{flex-wrap:nowrap;align-self:center}
+.mt-head .tag.lv{flex:0 0 112px;text-align:center;padding-inline:4px}
+.mt-head .mt-niveau{flex:0 0 34px;text-align:center;padding-inline:0}
+@media(max-width:360px){.face-head.mt-head{padding-inline:12px;gap:5px}.mt-head .fh-tags{gap:4px}.mt-head .tag.lv{flex-basis:104px}}
 .iconbtn{border:1px solid var(--line);background:var(--surface);border-radius:12px;width:40px;height:40px;display:grid;place-items:center;font-size:17px;color:var(--muted)}
 .iconbtn:hover{color:var(--ink)}
 .iconbtn.leo{font-size:19px;line-height:1;text-decoration:none}
@@ -1279,7 +1283,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.8.3', APP_BUILD = 165, APP_DATE = '11. Dezember 2026';
+const APP_VERSION = '2.9.0', APP_BUILD = 167, APP_DATE = '11. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 // eigene Wörter: {id, w, pos, art, pl, pres, prat, perf, def, ex1, ex2, t, del}
@@ -1562,7 +1566,7 @@ function isCourse(c){ return /^B[12]-\d/.test(String(c.lesson||'')); }
 function shortLabel(c){
   const L = String(c.lessonLabel||''), id = String(c.lesson||'');
   if (isCourse(c)) return L.replace(' · Unterricht ', ' · U');
-  if (id.startsWith('mt/')) return L.replace('Modelltest ', 'MT').replace('Hören und Schreiben', 'Hören+Schreiben').replace('Sprachbausteine', 'Sprachb.').replace(' Teil ', ' ');
+  if (id.startsWith('mt/')) return L.replace('Modelltest ', 'MT').replace('Hören und Schreiben', 'H+S').replace('Sprachbausteine', 'SB').replace(' Teil ', ' ');
   if (id.startsWith('buch-')){
     const ch = (typeof BUCH!=='undefined' ? BUCH : []).find(x => 'buch-'+x.id===id);
     if (ch && ch.label) return (ch.book||'B2')+' · '+ch.label;
@@ -1572,8 +1576,10 @@ function shortLabel(c){
 }
 function head(c){
   const s = st(c);
-  return `<div class="face-head"><div class="fh-tags">
+  const mt = String(c.lesson||'').startsWith('mt/');
+  return `<div class="face-head${mt?' mt-head':''}"><div class="fh-tags">
     <span class="tag lv${isCourse(c)?' kurs':''}" title="${esc(c.lessonLabel)}">${esc(shortLabel(c))}</span>
+    ${mt ? `<span class="tag mt-niveau" title="Sprachniveau (geschätzt)">${esc(c.level)}</span>`:''}
     ${c.label ? `<span class="tag lab">${esc(c.label)}</span>`:''}
 </div>
     ${c.level!=='G' && c.level!=='S' ? `<a class="iconbtn cbz o leo" href="https://dict.leo.org/german-english/${encodeURIComponent(leoTerm(c.front))}" target="_blank" rel="noopener" title="In LEO nachschlagen" aria-label="In LEO nachschlagen"><span class="cbz-emo">🦁</span></a>`:''}

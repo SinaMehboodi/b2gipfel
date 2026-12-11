@@ -6,6 +6,11 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.9.0 — 2026-12-11 (Build 167)
+- Modelltests 1–4: 45 zusätzliche Wortschatzkarten mit Beispielen, Wortzerlegung und fünf Übersetzungen.
+- „Im Modelltest“-Sätze der neuen Karten in eigener Formulierung (gleiche Situation, Personen und Zahlen wie im Test).
+- Bestehende Karteninhalte unverändert. Modelltest-Karten: separates, fest positioniertes Niveau-Badge; kompakte Kürzel SB und H+S.
+
 ## 2.8.3 — 2026-12-11 (Build 165)
 - Neu im Repo: `PROJEKT.md` (Übergabe-Beschreibung für andere KI-Assistenten: Aufbau, Datenformate, Abläufe, Regeln) und Ordner `tools/` mit den Builder-Skripten.
 

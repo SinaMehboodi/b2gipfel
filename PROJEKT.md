@@ -86,7 +86,7 @@ Lesson: `{"id":"B2-35","level":"B2","num":35,"date":"10. Dezember 2026","cards":
 5. Commit (author Sina Mehboodi) and push to `main`. Only push `main` (no tags).
 6. Tell Sina in Persian what changed, short, with a screenshot if it is visual. Tell them to fully close and reopen the app to get the new version.
 
-Current version at handover: **2.8.3 / Build 165** (11 Dec 2026).
+Current version: **2.9.0 / Build 167** (11 Dec 2026).
 
 ---
 
