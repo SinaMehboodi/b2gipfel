@@ -1283,7 +1283,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.9.1', APP_BUILD = 168, APP_DATE = '11. Dezember 2026';
+const APP_VERSION = '2.10.0', APP_BUILD = 169, APP_DATE = '11. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 // eigene Wörter: {id, w, pos, art, pl, pres, prat, perf, def, ex1, ex2, t, del}
@@ -1341,8 +1341,54 @@ async function initCloud(){
 /* ---------- tts ---------- */
 let tts = null;
 async function initTTS(){ try{ if (window.claude && window.claude.use) tts = await window.claude.use('tts'); }catch(e){ tts = null; } }
+function speakClean(text){ return plainT(text).replace(/\+?\s*\b(AKK|DAT|GEN)\b/g,'').replace(/^(r|e|s)\s+(?=[A-ZÄÖÜ])/, m => ({'r ':'der ','e ':'die ','s ':'das '}[m.trim()+' '])).replace(/\(.*?\)/g,'').replace(/[+→=]/g,' ').trim(); }
+/* Aussprache: echte Aufnahmen aus Wiktionary / Wikimedia Commons, sonst Sprachausgabe */
+const REC_KEY = 'karteikasten-rec', REC = (() => { try{ return JSON.parse(localStorage.getItem(REC_KEY)||'{}'); }catch(e){ return {}; } })();
+const recPending = {};
+let recSave = null;
+function recStore(){ clearTimeout(recSave); recSave = setTimeout(() => { try{ localStorage.setItem(REC_KEY, JSON.stringify(REC)); }catch(e){} }, 400); }
+function recWord(text){
+  // nur einzelne Wörter haben Aufnahmen: Artikel, Platzhalter und Pluralangaben weglassen
+  let t = speakClean(text).split(/[,;\/]/)[0].replace(/[.!?…„“"']/g,' ').trim();
+  const skip = /^(der|die|das|den|dem|des|ein|eine|einen|einem|einer|etwas|etw\.?|jdm\.?|jdn\.?|jds\.?|jemandem|jemanden|jemand|sich|AKK|DAT|GEN)$/i;
+  const w = t.split(/\s+/).filter(x => x && !skip.test(x));
+  return (w.length === 1 && /^[A-Za-zÄÖÜäöüß-]{2,}$/.test(w[0])) ? w[0] : '';
+}
+const API = (host, q) => fetch('https://'+host+'/w/api.php?format=json&formatversion=2&origin=*&'+q).then(r => r.ok ? r.json() : Promise.reject());
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(no, ms))]);
+function recLookup(word){
+  if (word in REC) return Promise.resolve(REC[word]);
+  if (recPending[word]) return recPending[word];
+  return recPending[word] = withTimeout((async () => {
+    const d = await API('de.wiktionary.org', 'action=query&prop=images&imlimit=100&titles='+encodeURIComponent(word));
+    const imgs = ((d.query && d.query.pages && d.query.pages[0].images) || []).map(i => i.title.replace(/^[^:]+:/, ''))
+      .filter(n => /^De-.*\.(ogg|oga|mp3|wav|flac|opus)$/i.test(n));
+    const lw = word.toLowerCase(), core = n => n.replace(/^De-(at-|ch-|AT-|CH-)?/, '').replace(/\d*\.\w+$/, '').replace(/_/g,' ').trim().toLowerCase();
+    imgs.sort((a, b) => (core(b)===lw) - (core(a)===lw) || /^De-(at|ch)-/i.test(a) - /^De-(at|ch)-/i.test(b));
+    let url = '';
+    if (imgs.length){
+      const v = await API('commons.wikimedia.org', 'action=query&prop=videoinfo&viprop=url|derivatives&titles='+encodeURIComponent('File:'+imgs[0]));
+      const info = (v.query && v.query.pages && v.query.pages[0].videoinfo || [])[0] || {};
+      const mp3 = (info.derivatives || []).find(x => /mpeg|mp3/i.test(x.type||'') || /\.mp3$/i.test(x.src||''));
+      url = mp3 ? mp3.src : (info.url || '');
+    }
+    REC[word] = url; recStore(); return url;
+  })(), 6000).catch(() => '').finally(() => { delete recPending[word]; });
+}
+window.__rec = {word: t => recWord(t), lookup: w => recLookup(w)};
+function sayPrefetch(text){ const w = recWord(text); if (w && !(w in REC)) recLookup(w); }
+const recAudio = new Audio(); recAudio.preload = 'auto';
+let recUnlocked = false;
+document.addEventListener('pointerdown', () => { if (recUnlocked) return; recUnlocked = true;
+  try{ recAudio.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='; recAudio.play().catch(()=>{}); }catch(e){} }, {capture:true});
 function speak(text){
-  const clean = plainT(text).replace(/\+?\s*\b(AKK|DAT|GEN)\b/g,'').replace(/^(r|e|s)\s+(?=[A-ZÄÖÜ])/, m => ({'r ':'der ','e ':'die ','s ':'das '}[m.trim()+' '])).replace(/\(.*?\)/g,'').replace(/[+→=]/g,' ').trim();
+  const clean = speakClean(text), w = recWord(text);
+  const url = w ? REC[w] : '';
+  if (url){ try{ speechSynthesis.cancel(); }catch(e){} recAudio.src = url; recAudio.play().catch(() => sayTTS(clean)); return; }
+  if (w && !(w in REC)){ recLookup(w).then(u => { if (u){ recAudio.src = u; recAudio.play().catch(() => sayTTS(clean)); } else sayTTS(clean); }); return; }
+  sayTTS(clean);
+}
+function sayTTS(clean){
   if (tts){ tts.speak(clean, {language:'de'}).catch(()=>webSpeak(clean)); return; }
   webSpeak(clean);
 }
@@ -1577,6 +1623,7 @@ function shortLabel(c){
 function head(c){
   const s = st(c);
   const mt = String(c.lesson||'').startsWith('mt/');
+  sayPrefetch(c.front);
   return `<div class="face-head${mt?' mt-head':''}"><div class="fh-tags">
     <span class="tag lv${isCourse(c)?' kurs':''}" title="${esc(c.lessonLabel)}">${esc(shortLabel(c))}</span>
     ${mt ? `<span class="tag mt-niveau" title="Sprachniveau (geschätzt)">${esc(c.level)}</span>`:''}
@@ -2233,7 +2280,8 @@ function renderProfil(){
       <p style="margin:6px 0 0;line-height:1.55">B2-Gipfel ist eine Lernhilfe für unseren Deutsch-Intensivkurs (B1+ und B2). Die Wörter kommen aus den Unterrichts-Protokollen des Kurses, aus dem Kursbuch <i>Linie B2</i> und aus den Modelltests, die wir im Kurs gemacht haben.</p>
       <p style="margin:8px 0 0;line-height:1.55">Erklärungen, Beispiele mit <span class="gen-tag">ergänzt</span>, Übersetzungen und Teile der Grammatik wurden mit KI (Claude) erstellt. Die App ersetzt nicht den Unterricht und deckt nicht alle Wörter ab. Fehler sind möglich – bitte alles selbst prüfen. Im Zweifel gilt immer das Protokoll bzw. die Lehrkraft.</p>
       <p class="hint" style="margin:8px 0 0">Die App ist ein privates Hilfsmittel von Kursteilnehmenden und keine offizielle Unterlage der Schule.</p>
-      <p class="hint" style="margin:6px 0 0">Flaggen-Grafiken: <a href="https://github.com/twitter/twemoji" target="_blank" rel="noopener">Twemoji</a> (X Corp.), Lizenz CC-BY 4.0.</p></div>`;
+      <p class="hint" style="margin:6px 0 0">Flaggen-Grafiken: <a href="https://github.com/twitter/twemoji" target="_blank" rel="noopener">Twemoji</a> (X Corp.), Lizenz CC-BY 4.0.</p>
+      <p class="hint" style="margin:6px 0 0">Aussprache: Aufnahmen aus <a href="https://de.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a> / <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> (freie Lizenzen, meist CC BY-SA; Sprecher*innen auf der jeweiligen Dateiseite). Ohne Aufnahme: Sprachausgabe des Geräts.</p></div>`;
 }
 document.addEventListener('input', e => { if (e.target.id==='pfName'){ PROF.name = e.target.value.slice(0,30); PROF.t = Date.now(); updateProfBtn(); const av = document.querySelector('.pf-av'); if (av) av.textContent = PROF.name.trim()? PROF.name.trim()[0].toUpperCase() : '👤'; persist(); } });
 document.addEventListener('click', e => {

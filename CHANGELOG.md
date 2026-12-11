@@ -6,6 +6,10 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.10.0 — 2026-12-11 (Build 169)
+- Aussprache: Der Lautsprecher-Knopf spielt jetzt echte Aufnahmen von Muttersprachler*innen aus Wiktionary / Wikimedia Commons (für einzelne Wörter; bei Ausdrücken wie „etwas erweitern“ das Hauptwort). Ohne Aufnahme oder offline: wie bisher die Sprachausgabe des Geräts.
+- Quellenangabe im Profil unter „Über diese App“.
+
 ## 2.9.1 — 2026-12-11 (Build 168)
 - E-Mail-Modelltexte (U3, U5, U13, U15, U33, U35): Gelb- und Fettmarkierungen jetzt genau wie im Protokoll der Lehrkraft (U35 neu markiert, zusätzliche Markierungen in U13/U15 entfernt).
 - Gründe & Lösungen: Sätze übernehmen dieselben Markierungen wie im jeweiligen Modelltext.
