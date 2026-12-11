@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.8.3 — 2026-12-11 (Build 165)
+- Neu im Repo: `PROJEKT.md` (Übergabe-Beschreibung für andere KI-Assistenten: Aufbau, Datenformate, Abläufe, Regeln) und Ordner `tools/` mit den Builder-Skripten.
+
 ## 2.8.2 — 2026-12-11 (Build 164)
 - Transkript-Ansicht: Text konnte seitlich verrutschen (links abgeschnitten). Jetzt kein seitliches Scrollen mehr; lange Wörter, Tabellen und vorformatierter Text werden umgebrochen.
 
