@@ -995,6 +995,14 @@ a.g-tile.hub{text-decoration:none;color:inherit}
 #v-wortschatz .hero .legend-colors{display:none!important}
 #v-wortschatz .today{margin-top:12px!important;padding-top:12px!important;gap:0!important;justify-content:space-between}
 #v-wortschatz .today>div{font-size:12.5px;line-height:1.2}#v-wortschatz .today strong{font-size:22px!important;display:block}
+/* v2.8.2: Transkript nie seitlich verschoben */
+#txBody{overflow-x:hidden!important}
+#txBody>div{align-items:stretch!important}
+.tx-text,.tx-edit{box-sizing:border-box;min-width:0;max-width:min(720px,100%)!important;margin:0 auto;overflow-wrap:anywhere;word-break:normal}
+.tx-text *{max-width:100%;box-sizing:border-box}
+.tx-text pre{white-space:pre-wrap}
+.tx-text table{display:block;overflow-x:auto}
+.tx-text img{height:auto}
 </style>
 
 <style id="infoTeal">
@@ -1271,7 +1279,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.8.1', APP_BUILD = 163, APP_DATE = '8. Dezember 2026';
+const APP_VERSION = '2.8.2', APP_BUILD = 164, APP_DATE = '8. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 // eigene Wörter: {id, w, pos, art, pl, pres, prat, perf, def, ex1, ex2, t, del}
