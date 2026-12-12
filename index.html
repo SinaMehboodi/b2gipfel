@@ -336,6 +336,7 @@ button.ac[disabled]{opacity:.45;cursor:default;transform:none}
 button.ac[hidden]{display:none}
 button.ac.sv{background:linear-gradient(145deg,#4fd1a5,#1aa37a)!important;box-shadow:0 3px 9px -3px rgba(26,163,122,.6),inset 0 1px 0 rgba(255,255,255,.35)}
 button.ac.cn{background:color-mix(in srgb,var(--muted) 28%,var(--surface))!important;color:var(--ink)!important;box-shadow:none}
+.model-card .mnum{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;margin-right:8px;border-radius:999px;background:color-mix(in srgb,var(--accent,#1aa37a) 16%,transparent);color:var(--accent,#1aa37a);font:700 12.5px var(--f-body);vertical-align:2px}
 button.ac.dl.sure{width:auto;padding:0 15px!important;white-space:nowrap}
 button.ac.dl{width:34px;padding:0!important;background:linear-gradient(145deg,#ff8a8a,#e04848)!important;box-shadow:0 3px 9px -3px rgba(224,72,72,.6),inset 0 1px 0 rgba(255,255,255,.35)}
 button.ac.ed{background:linear-gradient(145deg,#a98bf0,#6d49c9)!important;box-shadow:0 3px 9px -3px rgba(109,73,201,.7),inset 0 1px 0 rgba(255,255,255,.35)}
@@ -1290,7 +1291,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.10.5', APP_BUILD = 174, APP_DATE = '12. Dezember 2026';
+const APP_VERSION = '2.10.6', APP_BUILD = 175, APP_DATE = '12. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 // eigene Wörter: {id, w, pos, art, pl, pres, prat, perf, def, ex1, ex2, t, del}
@@ -1851,7 +1852,7 @@ function renderWrite(){
   } else {
     const m = d.models[Math.min(wmodel, d.models.length-1)];
     body = `<div class="models">
-      ${d.models.length>1 ? `<div class="model-list">${d.models.map((x,i) => `<button class="model-card" data-model="${i}" aria-pressed="${i===wmodel}"><b>${esc(x.title)}</b><small>${esc(x.src)}</small></button>`).join('')}</div>`:''}
+      ${d.models.length>1 ? `<div class="model-list">${d.models.map((x,i) => `<button class="model-card" data-model="${i}" aria-pressed="${i===wmodel}"><b>${wkind==='forum' ? `<span class="mnum">${d.models.length-i}</span>` : ''}${esc(x.title)}</b><small>${esc(x.src)}</small></button>`).join('')}</div>`:''}
       <div class="model-tabs"><span class="sp"></span><button class="chip" id="gapToggle" aria-pressed="${wgaps}">Lückentext: Redemittel verstecken</button></div>
       <div class="letter ${wgaps?'gaps':''}" id="letter">${m.lines.map(l => l ? `<p>${fmt(l)}</p>` : '<div class="gap-p"></div>').join('')}</div>
       <div class="letter-note">${esc(m.src)}${wgaps?' · Tippe auf eine gelbe Lücke, um das Redemittel zu sehen.':' · Gelb = Redemittel'}</div>

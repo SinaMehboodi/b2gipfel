@@ -6,6 +6,10 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.10.6 — 2026-12-12 (Build 175)
+- Forumsbeitrag-Modelltexte (U17, U23, U25, U29): Gelb- und Fettmarkierungen genau wie im Protokoll.
+- Modelltexte Forum: neueste zuerst und nummeriert (4 = neuester).
+
 ## 2.10.5 — 2026-12-12 (Build 174)
 - Aufzählungen: kein doppelter Abstand mehr, wenn nach einem Zeilenumbruch ein „•“ folgt; leere Zeilen werden zusammengefasst.
 
