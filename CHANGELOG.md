@@ -6,6 +6,10 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.10.7 — 2026-12-12 (Build 176)
+- Forum-Aufgabe „Interview für die Mitarbeiterzeitung“: grün/rot markiert wie im Protokoll.
+- Forum-Themen und E-Mail-Modelltexte: neueste zuerst und nummeriert.
+
 ## 2.10.6 — 2026-12-12 (Build 175)
 - Forumsbeitrag-Modelltexte (U17, U23, U25, U29): Gelb- und Fettmarkierungen genau wie im Protokoll.
 - Modelltexte Forum: neueste zuerst und nummeriert (4 = neuester).
