@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.12.1 — 2026-12-12 (Build 179)
+- Smarte Wiederholung kompakter (Modell 1): Logo links, Titel und Reihenfolge ✕ › ? › ✓ untereinander bündig daneben, Gesamtzahl rechts – überall gleich.
+
 ## 2.12.0 — 2026-12-12 (Build 178)
 - Kompakte Kacheln (Modell A) für alle Kacheln mit Lernstand – Unterrichte, Kapitel, Buch-Bereiche, Modelltests, Grammatik: Titel 17 px mit kleiner Info in derselben Zeile (z. B. „Unterricht 35 · 10. Dez.“, „Kapitel 3 · Arbeit im Team“), keine Wortvorschau mehr, kleinere Zeile „Karten … gekonnt“.
 - „1 Karte“ statt „1 Karten“.

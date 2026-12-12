@@ -1067,6 +1067,17 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 .t1 small svg{width:14px;height:14px}
 .lesson .meta,.g-tile.pt .meta{font-size:13px!important;margin-top:2px}
 .g-tile.pt .sub{font-size:13.5px!important;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+
+/* v2.12.1 – Smarte Wiederholung kompakt (Modell 1): Logo links, Titel + Reihenfolge untereinander, Zahl rechts */
+.pile.smart.sbar{padding:12px 14px!important;display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:'logo title num' 'logo ord num';column-gap:12px;row-gap:5px;align-items:center}
+.pile.smart>.sm-h{display:contents!important}
+.sm-logo{grid-area:logo;width:40px;height:40px;margin:0!important}.sm-logo svg{width:22px;height:22px}
+.pile.smart .sm-h .l{grid-area:title;align-self:end;font-size:15px!important}
+.pile.smart .sm-n{grid-area:num;font-size:24px!important}
+.sm-ord{grid-area:ord;align-self:start;margin:0!important;padding:0!important;border:0!important;font-size:12.5px!important;gap:2px 4px!important;flex-wrap:wrap}
+.sm-ord span{gap:4px!important}
+.sm-ic{width:16px!important;height:16px!important;box-shadow:0 0 0 1.5px rgba(255,255,255,.95)!important}.sm-ic svg{width:10px!important;height:10px!important}
+.pile.smart .sm-n small{font-size:11px!important}
 </style>
 </head>
 <body>
@@ -1333,7 +1344,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.12.0', APP_BUILD = 178, APP_DATE = '12. Dezember 2026';
+const APP_VERSION = '2.12.1', APP_BUILD = 179, APP_DATE = '12. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 // eigene Wörter: {id, w, pos, art, pl, pres, prat, perf, def, ex1, ex2, t, del}
