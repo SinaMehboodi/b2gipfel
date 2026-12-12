@@ -1057,6 +1057,16 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 .sm-ic{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.95)}
 .sm-ic svg{width:13px;height:13px;overflow:visible}
 @media (max-width:360px){.pk-b{gap:8px;padding:9px 10px}.pk-ic{width:24px;height:24px}.pk-ic svg{width:14px;height:14px}.pctrow{font-size:11px}}
+
+/* v2.12 – kompakte Kacheln mit Lernstand (Modell A): Titel + kleine Info in einer Zeile */
+.lesson,.g-tile.pt{padding:14px 16px!important;gap:4px!important;min-height:0!important}
+.t1{display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap;padding-right:34px;min-width:0}
+.g-tile.pt .t1{padding-right:0}
+.t1 b{font:800 17px/1.25 var(--f-body);color:var(--ink)}
+.t1 small{font:500 13px var(--f-body);color:var(--muted);display:inline-flex;align-items:center;gap:5px}
+.t1 small svg{width:14px;height:14px}
+.lesson .meta,.g-tile.pt .meta{font-size:13px!important;margin-top:2px}
+.g-tile.pt .sub{font-size:13.5px!important;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 </head>
 <body>
@@ -1323,7 +1333,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.11.0', APP_BUILD = 177, APP_DATE = '12. Dezember 2026';
+const APP_VERSION = '2.12.0', APP_BUILD = 178, APP_DATE = '12. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 // eigene Wörter: {id, w, pos, art, pl, pres, prat, perf, def, ex1, ex2, t, del}
@@ -1458,6 +1468,9 @@ function pctInner(o, total){
   return ['k','u','x'].map(s => `<span style="width:${w(s)}%;color:${STATUS[s].c}">${w(s)>=9 ? pc(w(s))+'%' : ''}</span>`).join('')
     + (neu > 0.5 ? `<span style="width:${neu}%;color:var(--muted)">${neu>=18 ? pc(neu)+'% neu' : neu>=9 ? pc(neu)+'%' : ''}</span>` : '');
 }
+const nKarten = n => n===1 ? '1 Karte' : n+' Karten';
+const MON = {Januar:'Jan.',Februar:'Feb.','März':'März',April:'Apr.',Mai:'Mai',Juni:'Juni',Juli:'Juli',August:'Aug.',September:'Sept.',Oktober:'Okt.',November:'Nov.',Dezember:'Dez.'};
+const shortDate = d => String(d||'').replace(/^(\d+)\. (\S+) \d{4}$/, (m, t, mo) => t+'. '+(MON[mo]||mo));
 const heroBar = (o, total) => `<span class="minibar hb">${bar(o, total)}</span><span class="pctrow">${pctInner(o, total)}</span>`;
 const tileBar = (o, total) => `<span class="minibar">${bar(o, total)}</span><span class="pctrow">${pctInner(o, total)}</span>`;
 /* Stapel-Kacheln (Modell B): farbiger Kreis mit Symbol, Name klein, Zahl groß */
@@ -1560,11 +1573,9 @@ function renderOverview(){
     const prev = uniq(l.cards).slice(0,4).map(c => plainT(c.front).replace(/^(r|e|s)\s+/,'')).join(' · ');
     return `<button class="lesson" data-lv="${esc(l.level)}" data-id="${l.id}" aria-pressed="${selected.has(l.id)}">
       <span class="check" aria-hidden="true">✓</span>
-      <span class="lvl">${esc(l.level)} · ${esc(l.date)}</span>
-      <span class="ttl">Unterricht ${l.num}</span>
-      <span class="preview">${esc(prev)}</span>
+      <span class="t1"><b>Unterricht ${l.num}</b><small>${esc(shortDate(l.date))}</small></span>
       ${tileBar(lo, lo.total)}
-      ${l.own?'<span class="own">eigener Import</span>':''}<span class="meta"><span>${lo.total} Karten</span><span>${done ? Math.round(lo.k/lo.total*100)+' % gekonnt' : 'noch neu'}</span></span>
+      ${l.own?'<span class="own">eigener Import</span>':''}<span class="meta"><span>${nKarten(lo.total)}</span><span>${done ? Math.round(lo.k/lo.total*100)+' % gekonnt' : 'noch neu'}</span></span>
     </button>`;
   }).join('') || '<div class="empty">Keine Unterrichte auf diesem Niveau.</div>';
   renderDock();
@@ -1930,7 +1941,7 @@ function gCards(t){
 }
 function cellHTML(c){ return fmt(c).replace(/&lt;br&gt;/g,'<br>'); }
 function gTile(t){ const cs = gCards(t); const k = cs.filter(c => st(c)==='k').length;
-  return `<button class="g-tile" data-topic="${t.id}"><span class="src">📐 ${esc(t.src)}</span><h3>${fmt(t.title)}</h3><span class="sub">${fmt(t.sub)}</span>
+  return `<button class="g-tile pt" data-topic="${t.id}"><span class="t1"><b>${fmt(t.title)}</b><small>${esc(t.src)}</small></span><span class="sub">${fmt(t.sub)}</span>
     ${tileBar(counts(cs), cs.length)}<span class="meta"><span>${cs.length} Übungskarten</span><span>${k? k+' gekonnt':'noch neu'}</span></span></button>`; }
 function renderGram(){
   if (!GRAM.length){ $('#gramArea').innerHTML = '<div class="empty">Wird geladen …</div>'; return; }
@@ -2156,11 +2167,11 @@ function renderBuch(){
   }
   if (!bChapter){
     const tile = ch => { const cs = bookCards(ch); const o = counts(cs);
-      return `<button class="g-tile" data-chapter="${ch.id}"><span class="src">${ch.label? esc(ch.label) : chName(ch)}</span><h3>${esc(ch.label? ch.title : (ch.title||'Kapitel '+ch.num))}</h3>${tileBar(o,o.total)}<span class="meta"><span>${o.total} Karten</span><span>${o.k? o.k+' gekonnt':'noch neu'}</span></span></button>`; };
+      return `<button class="g-tile pt" data-chapter="${ch.id}"><span class="t1"><b>${ch.label? esc(ch.label)+' · '+esc(ch.title) : chName(ch)+' · '+esc(ch.title||'Kapitel '+ch.num)}</b></span>${tileBar(o,o.total)}<span class="meta"><span>${nKarten(o.total)}</span><span>${o.k? o.k+' gekonnt':'noch neu'}</span></span></button>`; };
     const kap = BUCH.filter(c => !c.label), anh = BUCH.filter(c => c.label);
     if (!bCat){
       const cat = (id, src, title, list) => { const cs = list.flatMap(bookCards), o = counts(cs);
-        return `<button class="g-tile cat" data-bcat="${id}"><span class="src">${src}</span><h3>${title}</h3><span class="sub">${id==='kap' ? [...new Set(list.map(c=>c.book||'B2'))].sort((x,y)=>y.localeCompare(x)).map(bk => { const ns = list.filter(c=>(c.book||'B2')===bk).map(c=>+c.num).sort((a,b)=>a-b); return `${bk}: Kapitel ${ns.length>1 && ns[ns.length-1]-ns[0]===ns.length-1 ? ns[0]+'–'+ns[ns.length-1] : ns.join(', ')}`; }).join(' · ') : list.map(c => c.title).join(' · ')}</span>${tileBar(o,o.total)}<span class="meta"><span>${list.length} ${id==='kap'?'Kapitel':'Listen'} · ${o.total} Karten</span><span>${o.k? o.k+' gekonnt':'noch neu'}</span></span></button>`; };
+        return `<button class="g-tile cat pt" data-bcat="${id}"><span class="t1"><b>${title}</b><small>${src}</small></span><span class="sub">${id==='kap' ? [...new Set(list.map(c=>c.book||'B2'))].sort((x,y)=>y.localeCompare(x)).map(bk => { const ns = list.filter(c=>(c.book||'B2')===bk).map(c=>+c.num).sort((a,b)=>a-b); return `${bk}: Kapitel ${ns.length>1 && ns[ns.length-1]-ns[0]===ns.length-1 ? ns[0]+'–'+ns[ns.length-1] : ns.join(', ')}`; }).join(' · ') : list.map(c => c.title).join(' · ')}</span>${tileBar(o,o.total)}<span class="meta"><span>${list.length} ${id==='kap'?'Kapitel':'Listen'} · ${o.total} Karten</span><span>${o.k? o.k+' gekonnt':'noch neu'}</span></span></button>`; };
       $('#buchArea').innerHTML = `${bWsBox(bookAll(), 'Ganzes Buch', 'Linie B2')}
         <label class="sx-box sx-gap"><span class="sxi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><input id="sxB" type="search" placeholder="In allen Wörtern der App suchen …" aria-label="Im Buch suchen" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(sxQB)}"></label>
         <div id="sxResB" hidden></div>
@@ -2466,7 +2477,7 @@ function renderMT(){
   if (!MTCARDS.length) mtBuildCards();
   const {t, s, p} = mtFind();
   const tile = (attr, src, title, scope) => { const cs = mtScopeCards(scope), o = counts(cs);
-    return `<button class="g-tile" ${attr}><span class="src">${src}</span><h3>${esc(title)}</h3>${tileBar(o, o.total)}<span class="meta"><span>${cs.length} Wörter</span><span>${o.k} gekonnt</span></span></button>`; };
+    return `<button class="g-tile pt" ${attr}><span class="t1"><b>${esc(title)}</b><small>${src}</small></span>${tileBar(o, o.total)}<span class="meta"><span>${cs.length} Wörter</span><span>${o.k} gekonnt</span></span></button>`; };
   if (!t){
     el.innerHTML = `<div class="g-head"><a class="btn" href="#pruefung" style="text-decoration:none">← Prüfung</a><h1>Modelltests</h1></div>
       <p class="hint" style="margin:-6px 0 12px">Wichtige Wörter aus den Modelltests (B1 bis B2) – je tiefer du gehst, desto genauer der Wortschatz.</p>
