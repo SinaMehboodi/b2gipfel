@@ -336,6 +336,7 @@ button.ac[disabled]{opacity:.45;cursor:default;transform:none}
 button.ac[hidden]{display:none}
 button.ac.sv{background:linear-gradient(145deg,#4fd1a5,#1aa37a)!important;box-shadow:0 3px 9px -3px rgba(26,163,122,.6),inset 0 1px 0 rgba(255,255,255,.35)}
 button.ac.cn{background:color-mix(in srgb,var(--muted) 28%,var(--surface))!important;color:var(--ink)!important;box-shadow:none}
+button.ac.dl.sure{width:auto;padding:0 15px!important;white-space:nowrap}
 button.ac.dl{width:34px;padding:0!important;background:linear-gradient(145deg,#ff8a8a,#e04848)!important;box-shadow:0 3px 9px -3px rgba(224,72,72,.6),inset 0 1px 0 rgba(255,255,255,.35)}
 button.ac.ed{background:linear-gradient(145deg,#a98bf0,#6d49c9)!important;box-shadow:0 3px 9px -3px rgba(109,73,201,.7),inset 0 1px 0 rgba(255,255,255,.35)}
 button.ac.ic{width:32px;height:32px;padding:0!important}
@@ -1269,7 +1270,8 @@ function fmt(text){
   // a colour marker around the bare word AKK/DAT/GEN would draw a second box around the case pill: drop it
   h = h.replace(/[\ue001-\ue003]([\ue005\ue006\s]*)(AKK|DAT|GEN)([\ue005\ue006\s]*)\ue000/g, '$1$2$3');
   h = h.replace(/(^|[\s(+\/\ue000-\ue006])(AKK|DAT|GEN)(?=$|[\s),.;:\/=\ue000-\ue006])/g, '$1<span class="case $2">$2</span>');
-  return hl(h);
+  // eigene Zeilen: Zeilenumbrüche behalten, jeder Aufzählungspunkt „•“ beginnt eine neue Zeile
+  return hl(h).replace(/\s*\n\s*/g, '<br>').replace(/(\S)\s*•\s*/g, '$1<br>• ');
 }
 function fmtWord(text){
   const m = plainT(text).match(/^(r|e|s)\s+(?=[A-ZÄÖÜ])/);
@@ -1288,7 +1290,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.10.3', APP_BUILD = 172, APP_DATE = '12. Dezember 2026';
+const APP_VERSION = '2.10.4', APP_BUILD = 173, APP_DATE = '12. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 // eigene Wörter: {id, w, pos, art, pl, pres, prat, perf, def, ex1, ex2, t, del}
@@ -2311,13 +2313,15 @@ document.addEventListener('click', e => {
 
 /* ---------- Meine Wörter: Formular ---------- */
 let myEditing = null, myPos = 'nomen', myField = null;
+const TRASH_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7m-7 0 1 12.5h8L17 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function myDelReset(){ const d = $('#myDel'); delete d.dataset.sure; d.classList.remove('sure','danger'); d.innerHTML = TRASH_SVG; $('#mySave').hidden = false; $('#myCancel').textContent = 'Abbrechen'; }
 function myOpen(id){
   const x = id ? MY.find(m => m.id===id) : null; myEditing = x ? x.id : null;
   $('#myTitle').textContent = x ? 'Wort bearbeiten' : 'Neues Wort';
   myPos = x ? x.pos : 'nomen';
   [['myW','w'],['myPl','pl'],['myPres','pres'],['myPrat','prat'],['myPerf','perf'],['myDef','def'],['myEx1','ex1'],['myEx2','ex2']].forEach(([el,k]) => $('#'+el).value = x ? (x[k]||'') : '');
   $('#myArt').value = x && x.art ? x.art : 'der';
-  $('#myDel').hidden = !x; delete $('#myDel').dataset.sure; $('#myDel').textContent = 'Löschen'; $('#myDel').classList.remove('danger'); myField = $('#myW'); mySyncPos(); myPreview();
+  $('#myDel').hidden = !x; myDelReset(); myField = $('#myW'); mySyncPos(); myPreview();
   $('#myDlg').showModal(); setTimeout(() => $('#myW').focus(), 50);
 }
 function mySyncPos(){
@@ -2361,7 +2365,8 @@ document.addEventListener('click', e => {
   if (t.dataset.pos){ myPos = t.dataset.pos; mySyncPos(); myPreview(); return; }
   if (t.dataset.mark){ myMark(t.dataset.mark); return; }
   if (t.id==='mySave'){ mySave(); return; }
-  if (t.id==='myDel' && myEditing){ if (!t.dataset.sure){ t.dataset.sure = '1'; t.textContent = 'Wirklich löschen?'; t.classList.add('danger'); return; } const x = MY.find(m => m.id===myEditing); x.del = true; x.t = Date.now(); persist(); $('#myDlg').close(); assemble(); renderOverview(); return; }
+  if (t.id==='myCancel' && $('#myDel').dataset.sure){ e.preventDefault(); myDelReset(); return; }
+  if (t.id==='myDel' && myEditing){ if (!t.dataset.sure){ t.dataset.sure = '1'; t.classList.add('sure'); t.innerHTML = TRASH_SVG + 'Ja, löschen'; $('#mySave').hidden = true; $('#myCancel').textContent = 'Nein'; return; } const x = MY.find(m => m.id===myEditing); x.del = true; x.t = Date.now(); persist(); $('#myDlg').close(); assemble(); renderOverview(); return; }
 });
 /* ---------- Modelltests ---------- */
 let MT = [], mtPath = {t:null, s:null, p:null}, mtWsOpen = {};

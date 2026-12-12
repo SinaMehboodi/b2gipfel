@@ -6,6 +6,10 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.10.4 — 2026-12-12 (Build 173)
+- Meine Wörter: Löschen-Knopf zeigt wieder den Mülleimer (vorher abgeschnittener Text). Nach dem Tippen: „Ja, löschen“ oder „Nein“.
+- Aufzählungen: Jeder Punkt „•“ beginnt eine neue Zeile; Zeilenumbrüche in eigenen Texten bleiben erhalten.
+
 ## 2.10.3 — 2026-12-12 (Build 172)
 - Aussprache-Fix: stiller Audio-Trick beim ersten Tippen entfernt (konnte auf dem iPhone die Sprachausgabe stumm schalten).
 
