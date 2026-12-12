@@ -144,6 +144,7 @@ Existing tests: m1 (234 words), m2 (190), m3 (147), m4 = Prüfungsexpress Modell
 - Source colours: kurs #7c5cc4, buch #2f6fd6, mt #0e8fa3, gram #d0457c, rm #b58a00, mein #e2702a, mix #1aa37a.
 - Study screen: the answer row and the "Umdrehen" button have the same height/position; nothing may jump when the card flips.
 - Case pills on cards min. 14 px. Nothing may overflow horizontally or be cut off ("…") except the breadcrumb.
+- Lernstand (seit 2.11.0): Übersichtsbox oben = Balken 12 px (`heroBar`), Kacheln = 8 px (`tileBar`); darunter immer die Prozentzeile (`pctInner`, grau „% neu“). Stapel immer als `pkBtn`-Kacheln (farbiger Kreis + Symbol aus `PICO`, keine Emojis). Smarte Wiederholung immer über `smartInner(list)` (Logo, Gesamtzahl, Reihenfolge ✕ › ? › ✓). Neue Seiten mit Lernstand müssen diese Helfer benutzen.
 - Lists newest first (lessons, grammar, Modelltests).
 
 **Communication with Sina**

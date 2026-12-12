@@ -6,6 +6,12 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.11.0 — 2026-12-12 (Build 177)
+- Lernstand-Balken überall einheitlich: oben in jeder Übersicht 12 px, auf Kacheln (Unterrichte, Kapitel, Modelltests, Grammatik) 8 px – darunter die Prozente je Farbe (Modell B), grau „% neu“ für noch nicht gesehene Karten.
+- Übersichtsboxen (Unterricht, Linie B2, Kapitel, Modelltests) gleich aufgebaut; Statistikzeile (heute geübt …) aus der Unterricht-Box entfernt (steht im Profil).
+- Stapel ohne Emojis: Kacheln mit farbigem Symbol (✕ Weiß nicht, ? Unsicher, ★ Markiert, ✓ Kann ich, im Kapitel auch „Alle Stapel“ und „Neu“), Name klein, Zahl groß – passt auch für vierstellige Zahlen.
+- Smarte Wiederholung: neues Logo (Kreispfeile im weißen Kreis), Gesamtzahl „heute fällig“ und die Reihenfolge ✕ › ? › ✓ mit Anzahl je Stapel.
+
 ## 2.10.7 — 2026-12-12 (Build 176)
 - Forum-Aufgabe „Interview für die Mitarbeiterzeitung“: grün/rot markiert wie im Protokoll.
 - Forum-Themen und E-Mail-Modelltexte: neueste zuerst und nummeriert.

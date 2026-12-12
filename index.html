@@ -1025,6 +1025,38 @@ details.more summary{color:var(--info)}
 .pp.wech{--c:var(--info)}
 table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16%,transparent)}
 .kv-tag{color:var(--info)}
+
+/* v2.11 – Lernstand: Prozent unter dem Balken (Modell B), Stapel-Kacheln, Smarte Wiederholung */
+.minibar{height:8px;margin-top:4px}
+.stackbar,.minibar.hb{height:12px}
+.mt-ws>.minibar.hb{margin-top:14px}
+.pctrow{display:flex;margin-top:5px;min-height:16px;font:700 12px/16px var(--f-body);font-variant-numeric:tabular-nums}
+.pctrow span{display:flex;justify-content:center;white-space:nowrap;overflow:visible}
+.pctrow:empty{display:none}
+.lvl-tab+.pctrow,.lvl-tab .pctrow{display:none}
+#v-wortschatz .hero .today{display:none!important}
+.pk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
+.pk-b{display:flex;align-items:center;gap:10px;min-width:0;border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:9px 12px;text-align:left;color:var(--ink);cursor:pointer;font-family:var(--f-body)}
+.pk-b:disabled{opacity:.45;cursor:default}
+.pk-b.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pk-ic{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.pk-ic svg{width:16px;height:16px;overflow:visible}
+.pk-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}
+.pk-t small{font:600 12.5px var(--f-body);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-t b{font:800 17px var(--f-body);font-variant-numeric:tabular-nums;margin-top:2px;color:var(--ink)}
+.pile.smart.sbar{flex-wrap:wrap;align-items:center;row-gap:0}
+.pile.smart>.sm-h{display:flex!important;flex-direction:row!important;align-items:center;gap:10px!important;flex:1 1 0;min-width:0;text-align:left}
+.pile.smart .sm-h .l{white-space:normal;font-size:15.5px;line-height:1.2}
+.sm-logo{flex:none;margin-right:2px;width:34px;height:34px;border-radius:50%;background:#fff;color:#059669;display:grid;place-items:center}
+.sm-logo svg{width:20px;height:20px}
+.pile.smart .sm-n{flex:none;text-align:right;line-height:1}
+.pile.smart .sm-n small{display:block;font:600 11.5px var(--f-body);opacity:.92;margin-top:4px;white-space:nowrap}
+.sm-ord{flex-basis:100%;display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.28);font:700 14px var(--f-body);font-variant-numeric:tabular-nums;color:#fff}
+.sm-ord span{display:inline-flex;align-items:center;gap:5px}
+.sm-ord em{font-style:normal;opacity:.8}
+.sm-ic{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.95)}
+.sm-ic svg{width:13px;height:13px;overflow:visible}
+@media (max-width:360px){.pk-b{gap:8px;padding:9px 10px}.pk-ic{width:24px;height:24px}.pk-ic svg{width:14px;height:14px}.pctrow{font-size:11px}}
 </style>
 </head>
 <body>
@@ -1058,9 +1090,9 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
     <div class="hero one">
       <div class="panel">
         <div class="wsh"><h2 class="wsh-t">Wortschatz aus dem Unterricht</h2><div class="wsh-m" id="wMeta"></div><div class="wsh-b"><button class="btn primary" id="wNew">▶ Neue Wörter</button></div></div>
-        <div class="stackbar" id="totalBar" role="img" aria-label="Lernstand"></div>
-        <button class="pile smart sbar" id="pSmart" data-pile="smart"><span><span class="l"><span class="emo">🔁</span> Smarte Wiederholung</span><br><small>Heute fällig: 😕 · 🤔 · ✅</small></span><span class="n" id="nSmart">0</span></button>
-        <div class="b-secs st" id="totalLegend" style="border:0;padding:0;margin-top:8px"></div>
+        <div class="stackbar" id="totalBar" role="img" aria-label="Lernstand"></div><div class="pctrow" id="totalPct"></div>
+        <button class="pile smart sbar" id="pSmart" data-pile="smart"></button>
+        <div class="pk" id="totalLegend"></div>
         <div class="legend-colors" style="margin-top:14px">Farben wie im Unterricht: <span class="hl akk">AKK</span><span class="hl dat">DAT</span><span class="hl gen">GEN</span><span class="hl rede">Redemittel</span></div>
         <div class="today">
           <div><strong id="tToday">0</strong>heute geübt</div>
@@ -1291,7 +1323,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.10.7', APP_BUILD = 176, APP_DATE = '12. Dezember 2026';
+const APP_VERSION = '2.11.0', APP_BUILD = 177, APP_DATE = '12. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 // eigene Wörter: {id, w, pos, art, pl, pres, prat, perf, def, ex1, ex2, t, del}
@@ -1418,6 +1450,36 @@ function counts(cards){
 function bar(o, total){
   return ['k','u','x'].map(s => `<span style="width:${total? o[s]/total*100:0}%;background:${STATUS[s].c}"></span>`).join('');
 }
+/* Prozent unter jedem Farbstück (Modell B) – gleiche Breiten wie der Balken; kleine Stücke (< 8 %) ohne Zahl */
+function pctInner(o, total){
+  if (!total) return '';
+  const w = s => o[s]/total*100, pc = v => Math.round(v);
+  const neu = Math.max(0, 100 - w('k') - w('u') - w('x'));
+  return ['k','u','x'].map(s => `<span style="width:${w(s)}%;color:${STATUS[s].c}">${w(s)>=9 ? pc(w(s))+'%' : ''}</span>`).join('')
+    + (neu > 0.5 ? `<span style="width:${neu}%;color:var(--muted)">${neu>=18 ? pc(neu)+'% neu' : neu>=9 ? pc(neu)+'%' : ''}</span>` : '');
+}
+const heroBar = (o, total) => `<span class="minibar hb">${bar(o, total)}</span><span class="pctrow">${pctInner(o, total)}</span>`;
+const tileBar = (o, total) => `<span class="minibar">${bar(o, total)}</span><span class="pctrow">${pctInner(o, total)}</span>`;
+/* Stapel-Kacheln (Modell B): farbiger Kreis mit Symbol, Name klein, Zahl groß */
+const PICO = {
+  x:'<path d="M7.5 7.5l9 9M16.5 7.5l-9 9" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" fill="none"/>',
+  u:'<path d="M9.2 9a2.9 2.9 0 1 1 4.2 2.6c-.9.5-1.4 1.1-1.4 2.1v.4M12 17.6v.1" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/>',
+  k:'<path d="m5.5 12.5 4 4 9-9" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+  b:'<path d="m12 4.5 2.3 4.7 5.2.7-3.8 3.6.9 5.1-4.6-2.4-4.6 2.4.9-5.1-3.8-3.6 5.2-.7z" fill="currentColor"/>',
+  new:'<path d="M12 4.5v15M4.5 12h15" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" fill="none"/>',
+  all:'<rect x="5" y="5" width="5.5" height="5.5" rx="1.3" fill="currentColor"/><rect x="13.5" y="5" width="5.5" height="5.5" rx="1.3" fill="currentColor"/><rect x="5" y="13.5" width="5.5" height="5.5" rx="1.3" fill="currentColor"/><rect x="13.5" y="13.5" width="5.5" height="5.5" rx="1.3" fill="currentColor"/>'};
+const PCOL = {x:'var(--bad)', u:'var(--mid)', k:'var(--ok)', b:'#e0a400', new:'var(--new)', all:'var(--muted)'};
+const PSHORT = {x:'Weiß nicht', u:'Unsicher', b:'Markiert', k:'Kann ich', new:'Neu', all:'Alle Stapel'};
+const pIco = (p, cls='pk-ic') => `<i class="${cls}" style="background:${PCOL[p]}"><svg viewBox="0 0 24 24" aria-hidden="true">${PICO[p]}</svg></i>`;
+const pkBtn = (p, n, attr, on) => `<button class="pk-b${on?' on':''}" ${attr} ${n?'':'disabled'}>${pIco(p)}<span class="pk-t"><small>${PSHORT[p]}</small><b>${n}</b></span></button>`;
+const pkGrid = (o, attrName) => `<div class="pk">${PILES.map(([p]) => pkBtn(p, o[p], `${attrName}="${p}"`)).join('')}</div>`;
+/* Smarte Wiederholung: Logo, Gesamtzahl, Reihenfolge ✕ › ? › ✓ mit Anzahl */
+const SM_LOGO = '<i class="sm-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8.5A7.5 7.5 0 0 0 5.6 7.4M5 15.5a7.5 7.5 0 0 0 13.4 1.1" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" fill="none"/><path d="M19.5 4v4.8h-4.8M4.5 20v-4.8h4.8" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></i>';
+function smartInner(list){
+  const c = {x:0, u:0, k:0}; for (const card of list){ const s = st(card); if (s in c) c[s]++; }
+  const ord = ['x','u','k'].map((p, i) => `${i? '<em>›</em>' : ''}<span>${pIco(p,'sm-ic')}${c[p]}</span>`).join('');
+  return `<span class="sm-h">${SM_LOGO}<span class="l">Smarte Wiederholung</span></span><span class="n sm-n">${list.length}<small>heute fällig</small></span><span class="sm-ord">${ord}</span>`;
+}
 function uniq(cards){ const s = new Set(); return cards.filter(c => s.has(c.key) ? false : (s.add(c.key), true)); }
 function visibleLessons(){ return LESSONS.filter(l => level==='all' || l.level===level); }
 
@@ -1473,8 +1535,8 @@ function fabQueue(src){
 
 function renderOverview(){
   const o = counts(CARDS);
-  $('#totalBar').innerHTML = bar(o, o.total);
-  $('#totalLegend').innerHTML = PILES.map(([p,l]) => `<button class="chip" data-pile="${p}" ${o[p]?'':'disabled'}>${EMO[p]} ${l} <b>${o[p]}</b></button>`).join('');
+  $('#totalBar').innerHTML = bar(o, o.total); $('#totalPct').innerHTML = pctInner(o, o.total);
+  $('#totalLegend').innerHTML = PILES.map(([p]) => pkBtn(p, o[p], `data-pile="${p}"`)).join('');
   $('#tToday').textContent = DAYS[todayKey()]||0;
   $('#tTotal').textContent = o.total;
   $('#wMeta').textContent = `Alle Unterrichte · ${o.total} Wörter · ${o.k} gekonnt`;
@@ -1482,7 +1544,7 @@ function renderOverview(){
   if (!DAYS[todayKey()]) d.setDate(d.getDate()-1);
   for(;;){ const k = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); if (DAYS[k]) { streak++; d.setDate(d.getDate()-1);} else break; }
   $('#tStreak').textContent = streak;
-  const sq = smartAll().length; $('#nSmart').textContent = sq; $('#pSmart').disabled = !sq;
+  const sl = smartAll(); $('#pSmart').innerHTML = smartInner(sl); $('#pSmart').disabled = !sl.length;
   $('#wNew').disabled = !o.new; $('#wNew').textContent = o.new ? '▶ Neue Wörter ('+o.new+')' : '✓ Alle Wörter gesehen'; $('#wNew').classList.toggle('done', !o.new);
 
   $('#lvlTabs').innerHTML = ['B2','B1+'].map(lv => { const ls = LESSONS.filter(l => l.level===lv); const o = counts(CARDS.filter(c => c.level===lv));
@@ -1501,7 +1563,7 @@ function renderOverview(){
       <span class="lvl">${esc(l.level)} · ${esc(l.date)}</span>
       <span class="ttl">Unterricht ${l.num}</span>
       <span class="preview">${esc(prev)}</span>
-      <span class="minibar">${bar(lo, lo.total)}</span>
+      ${tileBar(lo, lo.total)}
       ${l.own?'<span class="own">eigener Import</span>':''}<span class="meta"><span>${lo.total} Karten</span><span>${done ? Math.round(lo.k/lo.total*100)+' % gekonnt' : 'noch neu'}</span></span>
     </button>`;
   }).join('') || '<div class="empty">Keine Unterrichte auf diesem Niveau.</div>';
@@ -1869,7 +1931,7 @@ function gCards(t){
 function cellHTML(c){ return fmt(c).replace(/&lt;br&gt;/g,'<br>'); }
 function gTile(t){ const cs = gCards(t); const k = cs.filter(c => st(c)==='k').length;
   return `<button class="g-tile" data-topic="${t.id}"><span class="src">📐 ${esc(t.src)}</span><h3>${fmt(t.title)}</h3><span class="sub">${fmt(t.sub)}</span>
-    <span class="minibar">${bar(counts(cs), cs.length)}</span><span class="meta"><span>${cs.length} Übungskarten</span><span>${k? k+' gekonnt':'noch neu'}</span></span></button>`; }
+    ${tileBar(counts(cs), cs.length)}<span class="meta"><span>${cs.length} Übungskarten</span><span>${k? k+' gekonnt':'noch neu'}</span></span></button>`; }
 function renderGram(){
   if (!GRAM.length){ $('#gramArea').innerHTML = '<div class="empty">Wird geladen …</div>'; return; }
   if (gTopic==='allg'){
@@ -2063,21 +2125,19 @@ const PILES = [['x','Weiß ich nicht','--bad'],['u','Unsicher','--mid'],['b','Ma
 const pileFilter = (cs, p) => !p ? cs : cs.filter(c => p==='b' ? marked(c) : p==='new' ? st(c)==='new' : st(c)===p);
 function pilesHTML(cs, attr){
   const o = counts(cs), sq = smartAll(cs).length;
-  return `<div class="pile-grid"><button class="pile smart" ${attr}="smart" ${sq?'':'disabled'}><span><span class="l"><span class="emo">🔁</span> Smarte Wiederholung</span><br><small>Heute fällig: 😕 · 🤔 · ✅</small></span><span class="n">${sq}</span></button>
+  return `<div class="pile-grid"><button class="pile smart sbar" ${attr}="smart" ${sq?'':'disabled'}>${smartInner(smartAll(cs))}</button>
     ${PILES.map(([p,l,c]) => `<button class="pile" ${attr}="${p}" style="--c:var(${c})" ${o[p]?'':'disabled'}><span class="n">${o[p]}</span><span class="l"><span class="emo">${EMO[p]}</span> ${l}</span></button>`).join('')}</div>`;
 }
-const smartBar = (attr, n) => `<button class="pile smart sbar" ${attr} ${n?'':'disabled'}><span><span class="l"><span class="emo">🔁</span> Smarte Wiederholung</span><br><small>Heute fällig: 😕 · 🤔 · ✅</small></span><span class="n">${n}</span></button>`;
+const smartBar = (attr, list) => `<button class="pile smart sbar" ${attr} ${list.length?'':'disabled'}>${smartInner(list)}</button>`;
 const bScope = () => bCat ? BUCH.filter(ch => !!ch.label === (bCat==='anh')).sort((x, y) => !!x.book - !!y.book).flatMap(ch => bookCards(ch)) : bookAll();
 const bScopeName = () => bCat==='kap' ? 'Linie B2 · alle Kapitel' : bCat==='anh' ? 'Linie B2 · Anhang' : 'Linie B2';
 function bWsBox(cs, label, title){
-  const o = counts(cs), sq = smartAll(cs).length;
-  const chips = PILES.map(([p,l]) => [p,EMO[p],l,o[p]])
-    .map(([p,e,l,n]) => `<button class="chip" data-bpile="${p}" ${n?'':'disabled'}>${e} ${l} <b>${n}</b></button>`).join('');
+  const o = counts(cs);
   return `<div class="mt-ws">
     ${wsHead(title||'Wortschatz', `${esc(label)} · ${o.total} Wörter · ${o.k} gekonnt`, newBtn('data-blearn', o.new))}
-    <span class="minibar">${bar(o, o.total)}</span>
-    ${smartBar('data-bpile="smart"', sq)}
-    <div class="b-secs st" style="border:0;padding:0;margin-top:8px">${chips}</div>
+    ${heroBar(o, o.total)}
+    ${smartBar('data-bpile="smart"', smartAll(cs))}
+    ${pkGrid(o, 'data-bpile')}
   </div>`;
 }
 function bookCards(ch){
@@ -2096,11 +2156,11 @@ function renderBuch(){
   }
   if (!bChapter){
     const tile = ch => { const cs = bookCards(ch); const o = counts(cs);
-      return `<button class="g-tile" data-chapter="${ch.id}"><span class="src">${ch.label? esc(ch.label) : chName(ch)}</span><h3>${esc(ch.label? ch.title : (ch.title||'Kapitel '+ch.num))}</h3><span class="minibar">${bar(o,o.total)}</span><span class="meta"><span>${o.total} Karten</span><span>${o.k? o.k+' gekonnt':'noch neu'}</span></span></button>`; };
+      return `<button class="g-tile" data-chapter="${ch.id}"><span class="src">${ch.label? esc(ch.label) : chName(ch)}</span><h3>${esc(ch.label? ch.title : (ch.title||'Kapitel '+ch.num))}</h3>${tileBar(o,o.total)}<span class="meta"><span>${o.total} Karten</span><span>${o.k? o.k+' gekonnt':'noch neu'}</span></span></button>`; };
     const kap = BUCH.filter(c => !c.label), anh = BUCH.filter(c => c.label);
     if (!bCat){
       const cat = (id, src, title, list) => { const cs = list.flatMap(bookCards), o = counts(cs);
-        return `<button class="g-tile cat" data-bcat="${id}"><span class="src">${src}</span><h3>${title}</h3><span class="sub">${id==='kap' ? [...new Set(list.map(c=>c.book||'B2'))].sort((x,y)=>y.localeCompare(x)).map(bk => { const ns = list.filter(c=>(c.book||'B2')===bk).map(c=>+c.num).sort((a,b)=>a-b); return `${bk}: Kapitel ${ns.length>1 && ns[ns.length-1]-ns[0]===ns.length-1 ? ns[0]+'–'+ns[ns.length-1] : ns.join(', ')}`; }).join(' · ') : list.map(c => c.title).join(' · ')}</span><span class="minibar">${bar(o,o.total)}</span><span class="meta"><span>${list.length} ${id==='kap'?'Kapitel':'Listen'} · ${o.total} Karten</span><span>${o.k? o.k+' gekonnt':'noch neu'}</span></span></button>`; };
+        return `<button class="g-tile cat" data-bcat="${id}"><span class="src">${src}</span><h3>${title}</h3><span class="sub">${id==='kap' ? [...new Set(list.map(c=>c.book||'B2'))].sort((x,y)=>y.localeCompare(x)).map(bk => { const ns = list.filter(c=>(c.book||'B2')===bk).map(c=>+c.num).sort((a,b)=>a-b); return `${bk}: Kapitel ${ns.length>1 && ns[ns.length-1]-ns[0]===ns.length-1 ? ns[0]+'–'+ns[ns.length-1] : ns.join(', ')}`; }).join(' · ') : list.map(c => c.title).join(' · ')}</span>${tileBar(o,o.total)}<span class="meta"><span>${list.length} ${id==='kap'?'Kapitel':'Listen'} · ${o.total} Karten</span><span>${o.k? o.k+' gekonnt':'noch neu'}</span></span></button>`; };
       $('#buchArea').innerHTML = `${bWsBox(bookAll(), 'Ganzes Buch', 'Linie B2')}
         <label class="sx-box sx-gap"><span class="sxi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><input id="sxB" type="search" placeholder="In allen Wörtern der App suchen …" aria-label="Im Buch suchen" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(sxQB)}"></label>
         <div id="sxResB" hidden></div>
@@ -2123,12 +2183,12 @@ function renderBuch(){
   const inSec = multi && bSection ? all.filter(c => c.group===bSection) : all;
   const cs = pileFilter(inSec, bStatus);
   const oc = counts(inSec);
-  const stBtns = `<div class="b-secs st">${[['','Alle Stapel',inSec.length],['new','Neu',oc.new]].concat(PILES.map(([p,l]) => [p,l,oc[p]])).map(([p,l,n]) => `<button class="chip${bStatus===p?' on':''}" data-bstat="${p}" ${n||!p?'':'disabled'}>${p? EMO[p]+' ':''}${l} <b>${n}</b></button>`).join('')}</div>`;
+  const stBtns = `<div class="pk">${[['',inSec.length],['new',oc.new]].concat(PILES.map(([p]) => [p,oc[p]])).map(([p,n]) => pkBtn(p||'all', n, `data-bstat="${p}"`, bStatus===p).replace(' disabled>', !p ? '>' : ' disabled>')).join('')}</div>`;
   const secBtns = multi ? `<div class="b-secs">${[''].concat(secs).map(sname => { const n = sname ? all.filter(c => c.group===sname).length : all.length; const short = sname.replace(/^(Unregelmäßige Verben|Nomen-Verb-Verbindungen) /,'');
       return `<button class="chip${(bSection||'')===sname?' on':''}" data-bsec="${esc(sname)}">${sname? esc(short) : 'Alle'} <b>${n}</b></button>`; }).join('')}</div>` : '';
   $('#buchArea').innerHTML = `<div class="g-head"><button class="btn" id="bBack">← ${bCat==='anh'?'Anhang':'Kapitel'}</button><h1>${ch.label? esc(ch.title) : chName(ch)+': '+esc(ch.title||'')}</h1></div>
     <div class="mt-ws">${wsHead('Wortschatz', `${esc(chName(ch))} · ${uniq(all).length} Wörter · ${counts(all).k} gekonnt`, bStatus ? `<button class="btn primary" id="bStudy" ${cs.length?'':'disabled'}>▶ Auswahl lernen (${cs.length})</button>` : newBtn('id="bNew"', newAll(inSec).length))}
-      <span class="minibar">${bar(counts(all), counts(all).total)}</span>${smartBar('id="bSmart"', smartAll(inSec).length)}${secBtns}${stBtns}</div>
+      ${heroBar(counts(all), counts(all).total)}${smartBar('id="bSmart"', smartAll(inSec))}${secBtns}${stBtns}</div>
     ${cs.length? '' : '<div class="empty">Keine Karten in diesem Stapel.</div>'}
     <div class="wl">${cs.map(c => `<div class="wl-row" style="--c:${STATUS[st(c)].c}"><div class="bar"></div><div><div class="w">${fmtWord(c.front)}</div><div class="d">${fmt(c.def)}</div>${c.forms? `<div class="src">${esc(c.pres? c.pres+' · ':'')}${esc(c.forms[1])} · ${esc(c.forms[2])}</div>`:''}</div></div>`).join('')}</div>`;
 }
@@ -2384,13 +2444,11 @@ const mtScopeCards = sc => MTCARDS.filter(c => !sc || c.lesson.startsWith('mt/'+
 function mtWsBox(scope, label){
   const cs = mtScopeCards(scope), o = counts(cs), open = !!mtWsOpen[scope];
   if (!cs.length) return '';
-  const chips = PILES.map(([p,l]) => [p,l]).map(([p,l]) => { const n = o[p];
-    return `<button class="chip" data-mtpile="${p}" ${n?'':'disabled'}>${EMO[p]} ${l} <b>${n}</b></button>`; }).join('');
   return `<div class="mt-ws">
     ${wsHead('Wortschatz', `${esc(label)} · ${cs.length} Wörter · ${o.k} gekonnt`, newBtn('data-mtlearn', o.new)+`<button class="btn" data-mtwsl>${open?'Liste zu':'Wörter'}</button>`)}
-    <span class="minibar">${bar(o, o.total)}</span>
-    ${smartBar('data-mtpile="smart"', smartAll(cs).length)}
-    <div class="b-secs st" style="border:0;padding:0;margin-top:8px">${chips}</div>
+    ${heroBar(o, o.total)}
+    ${smartBar('data-mtpile="smart"', smartAll(cs))}
+    ${pkGrid(o, 'data-mtpile')}
     ${open ? `<div class="wl" style="margin-top:10px">${uniq(cs).map(c => `<div class="wl-row" style="--c:${STATUS[st(c)].c}"><div class="bar"></div><div><div class="w">${fmtWord(c.front)} <span class="mt-lv lv-${c.level.replace('+','p')}">${c.level}</span></div><div class="d">${fmt(c.def)}</div></div></div>`).join('')}</div>` : ''}
   </div>`;
 }
@@ -2408,7 +2466,7 @@ function renderMT(){
   if (!MTCARDS.length) mtBuildCards();
   const {t, s, p} = mtFind();
   const tile = (attr, src, title, scope) => { const cs = mtScopeCards(scope), o = counts(cs);
-    return `<button class="g-tile" ${attr}><span class="src">${src}</span><h3>${esc(title)}</h3><span class="minibar">${bar(o, o.total)}</span><span class="meta"><span>${cs.length} Wörter</span><span>${o.k} gekonnt</span></span></button>`; };
+    return `<button class="g-tile" ${attr}><span class="src">${src}</span><h3>${esc(title)}</h3>${tileBar(o, o.total)}<span class="meta"><span>${cs.length} Wörter</span><span>${o.k} gekonnt</span></span></button>`; };
   if (!t){
     el.innerHTML = `<div class="g-head"><a class="btn" href="#pruefung" style="text-decoration:none">← Prüfung</a><h1>Modelltests</h1></div>
       <p class="hint" style="margin:-6px 0 12px">Wichtige Wörter aus den Modelltests (B1 bis B2) – je tiefer du gehst, desto genauer der Wortschatz.</p>
