@@ -1288,7 +1288,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.10.2', APP_BUILD = 171, APP_DATE = '11. Dezember 2026';
+const APP_VERSION = '2.10.3', APP_BUILD = 172, APP_DATE = '12. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 // eigene Wörter: {id, w, pos, art, pl, pres, prat, perf, def, ex1, ex2, t, del}
@@ -1384,9 +1384,6 @@ function recLookup(word){
 window.__rec = {word: t => recWord(t), lookup: w => recLookup(w)};
 function sayPrefetch(text){ const w = recWord(text); if (w && !(w in REC) && !recFailed) recLookup(w); }
 const recAudio = new Audio(); recAudio.preload = 'auto';
-let recUnlocked = false;
-document.addEventListener('pointerdown', () => { if (recUnlocked) return; recUnlocked = true;
-  try{ recAudio.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='; recAudio.play().catch(()=>{}); }catch(e){} }, {capture:true});
 function speak(text){
   // immer sofort (innerhalb des Tippens) abspielen – iOS blockiert Ton, der erst nach einer Netzwerkantwort startet
   const clean = speakClean(text), w = recWord(text);
@@ -1402,6 +1399,7 @@ function speak(text){
   sayTTS(clean);
 }
 function sayTTS(clean){
+  try{ recAudio.pause(); }catch(e){}
   if (tts){ tts.speak(clean, {language:'de'}).catch(()=>webSpeak(clean)); return; }
   webSpeak(clean);
 }
