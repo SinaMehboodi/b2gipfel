@@ -1271,7 +1271,7 @@ function fmt(text){
   h = h.replace(/[\ue001-\ue003]([\ue005\ue006\s]*)(AKK|DAT|GEN)([\ue005\ue006\s]*)\ue000/g, '$1$2$3');
   h = h.replace(/(^|[\s(+\/\ue000-\ue006])(AKK|DAT|GEN)(?=$|[\s),.;:\/=\ue000-\ue006])/g, '$1<span class="case $2">$2</span>');
   // eigene Zeilen: Zeilenumbrüche behalten, jeder Aufzählungspunkt „•“ beginnt eine neue Zeile
-  return hl(h).replace(/\s*\n\s*/g, '<br>').replace(/(\S)\s*•\s*/g, '$1<br>• ');
+  return hl(h).replace(/(\S)\s*•[ \t]*/g, '$1\n• ').replace(/\s*\n\s*/g, '<br>');
 }
 function fmtWord(text){
   const m = plainT(text).match(/^(r|e|s)\s+(?=[A-ZÄÖÜ])/);
@@ -1290,7 +1290,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.10.4', APP_BUILD = 173, APP_DATE = '12. Dezember 2026';
+const APP_VERSION = '2.10.5', APP_BUILD = 174, APP_DATE = '12. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 // eigene Wörter: {id, w, pos, art, pl, pres, prat, perf, def, ex1, ex2, t, del}
