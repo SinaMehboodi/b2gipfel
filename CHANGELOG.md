@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.12.2 — 2026-12-13 (Build 180)
+- Smarte Wiederholung: Die 40 Karten einer Runde sind die „Weiß ich nicht“-Karten, die am längsten nicht mehr gesehen wurden – jede kommt einmal dran, bevor sich eine wiederholt. Innerhalb der Runde bleibt die Reihenfolge zufällig. „Nochmal“ am Ende der Runde wie bisher.
+
 ## 2.12.1 — 2026-12-12 (Build 179)
 - Smarte Wiederholung kompakter (Modell 1): Logo links, Titel und Reihenfolge ✕ › ? › ✓ untereinander bündig daneben, Gesamtzahl rechts – überall gleich.
 

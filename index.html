@@ -1344,7 +1344,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.12.1', APP_BUILD = 179, APP_DATE = '12. Dezember 2026';
+const APP_VERSION = '2.12.2', APP_BUILD = 180, APP_DATE = '13. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 // eigene Wörter: {id, w, pos, art, pl, pres, prat, perf, def, ex1, ex2, t, del}
@@ -1533,12 +1533,17 @@ function schedule(s, before){
 function isDue(c, now){ return st(c) !== 'new' && dueOf(c.key) <= now; }
 function smartAll(src){
   const now = Date.now(), all = uniq(src || CARDS);
-  const x = all.filter(c => st(c)==='x');
+  // „Weiß ich nicht“: am längsten nicht gesehene zuerst (gleich alte zufällig) – so kommt jede Karte einmal dran, bevor sich etwas wiederholt
+  const x = shuffle(all.filter(c => st(c)==='x')).sort((a, b) => ((P[a.key]||{}).t||0) - ((P[b.key]||{}).t||0));
   const u = all.filter(c => st(c)==='u' && isDue(c, now));
   const k = all.filter(c => st(c)==='k' && isDue(c, now)).sort((a, b) => dueOf(a.key) - dueOf(b.key));
-  return [...shuffle(x), ...shuffle(u), ...k];
+  return [...x, ...shuffle(u), ...k];
 }
-function smartQueue(src){ return smartAll(src).slice(0, 40); }
+// Runde mit 40 Karten: Auswahl nach Reihenfolge oben, innerhalb der Runde die „Weiß ich nicht“-Karten gemischt
+function smartQueue(src){
+  const q = smartAll(src).slice(0, 40), xs = q.filter(c => st(c)==='x');
+  return [...shuffle(xs), ...q.filter(c => st(c)!=='x')];
+}
 const NEW_PER_RUN = 10;
 // Neue (noch nie bewertete) Karten, ab dem ersten Unterricht mit neuen Wörtern
 function newQueue(src, n=NEW_PER_RUN){
