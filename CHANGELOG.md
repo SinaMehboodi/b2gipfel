@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.16.8 — 2026-12-14 (Build 195)
+- Navigationsleiste (Zurück + Pfad) und Lernleiste hängen jetzt an der Kopfzeile: Wenn die Kopfzeile beim Scrollen verschwindet, geht die Leiste mit – und kommt mit ihr zurück. Sie schwebt nicht mehr allein über dem Inhalt.
+
 ## 2.16.7 — 2026-12-14 (Build 194)
 - Navigationsleiste oben (Zurück-Knopf + Pfad) überall gleich: mindestens 44 px hoch, immer 12 px Abstand zum ersten Kasten darunter – auch in Grammatik-Themen (vorher ca. 22 px), Schreiben (16 px) und beim Lernen (Leiste „Neue Wörter 1/12“, vorher ca. 4 px).
 
