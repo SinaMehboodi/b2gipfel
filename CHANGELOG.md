@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.18.0 — 2026-12-14 (Build 197)
+- Grammatik-Übersicht neu: statt 16 großer Kacheln eine kompakte Liste in fünf Bereichen – Verben & Zeiten · Passiv · Konjunktiv II · Artikel, Nomen & Adjektive · Satzbau & Verbindungen. Jede Zeile zeigt Quelle (z. B. U21, Tafel), Anzahl Karten und Lernstand. Deklination steht jetzt bei „Artikel, Nomen & Adjektive“.
+
 ## 2.17.0 — 2026-12-14 (Build 196)
 - Grammatik → Deklination: statt fünf Reitern jetzt eine Liste wie im Profil (Symbol, Titel, kurze Beschreibung, ›). Jede Zeile öffnet eine eigene Seite „Deklination › …“ mit Zurück-Knopf.
 - Kurzvortrag Thema 1: Vorspann „MÜNDLICHE PRÜFUNG: THEMA 1 – 2 Minuten“ jetzt wirklich aus der Aufgabe entfernt.

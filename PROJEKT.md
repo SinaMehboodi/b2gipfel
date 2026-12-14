@@ -161,3 +161,5 @@ Existing tests: m1 (234 words), m2 (190), m3 (147), m4 = Prüfungsexpress Modell
 - Next Modelltests (Prüfungsexpress 2 …) and new protocols as the course continues.
 
 See `CHANGELOG.md` for the full history (v2.0.0 → today).
+
+- Grammatik (seit 2.18.0): Übersicht nach Bereichen (`CATS` in `renderGram`). Neue Themen-IDs dort einem Bereich zuordnen – sonst landen sie unter „Weitere Themen“.
