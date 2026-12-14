@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.12.3 — 2026-12-14 (Build 181)
+- Profil → „Über diese App“: neuer Abschnitt „Wichtige Hinweise“ – Beispielsätze sind reine Sprachbeispiele ohne politische/religiöse Haltung und ohne Werbung; keine offizielle Prüfungsunterlage, unabhängig von telc und Verlagen; Daten bleiben auf dem Gerät; ohne Gewähr.
+
 ## 2.12.2 — 2026-12-13 (Build 180)
 - Smarte Wiederholung: Die 40 Karten einer Runde sind die „Weiß ich nicht“-Karten, die am längsten nicht mehr gesehen wurden – jede kommt einmal dran, bevor sich eine wiederholt. Innerhalb der Runde bleibt die Reihenfolge zufällig. „Nochmal“ am Ende der Runde wie bisher.
 

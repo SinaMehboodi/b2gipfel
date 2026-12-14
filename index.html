@@ -1344,7 +1344,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.12.2', APP_BUILD = 180, APP_DATE = '13. Dezember 2026';
+const APP_VERSION = '2.12.3', APP_BUILD = 181, APP_DATE = '14. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 // eigene Wörter: {id, w, pos, art, pl, pres, prat, perf, def, ex1, ex2, t, del}
@@ -2381,6 +2381,11 @@ function renderProfil(){
       <p style="margin:6px 0 0;line-height:1.55">B2-Gipfel ist eine Lernhilfe für unseren Deutsch-Intensivkurs (B1+ und B2). Die Wörter kommen aus den Unterrichts-Protokollen des Kurses, aus dem Kursbuch <i>Linie B2</i> und aus den Modelltests, die wir im Kurs gemacht haben.</p>
       <p style="margin:8px 0 0;line-height:1.55">Erklärungen, Beispiele mit <span class="gen-tag">ergänzt</span>, Übersetzungen und Teile der Grammatik wurden mit KI (Claude) erstellt. Die App ersetzt nicht den Unterricht und deckt nicht alle Wörter ab. Fehler sind möglich – bitte alles selbst prüfen. Im Zweifel gilt immer das Protokoll bzw. die Lehrkraft.</p>
       <p class="hint" style="margin:8px 0 0">Die App ist ein privates Hilfsmittel von Kursteilnehmenden und keine offizielle Unterlage der Schule.</p>
+      <div class="lbl" style="margin-top:16px">Wichtige Hinweise</div>
+      <p style="margin:6px 0 0;line-height:1.55"><b>Beispielsätze sind nur Sprachbeispiele.</b> Sie stammen aus dem Kursmaterial, aus dem Lehrbuch oder wurden ergänzt, um ein Wort im Zusammenhang zu zeigen. Sie drücken keine politische, religiöse oder weltanschauliche Meinung aus und sind keine Werbung für Personen, Parteien, Firmen, Produkte oder Orte. Namen und Situationen in eigenen Beispielen sind erfunden; Ähnlichkeiten mit echten Personen oder Firmen sind zufällig.</p>
+      <p style="margin:8px 0 0;line-height:1.55"><b>Keine offizielle Prüfungsunterlage.</b> Die App ist unabhängig und nicht mit telc, den Verlagen der Lehrbücher oder der Sprachschule verbunden. Genannte Namen und Marken gehören ihren Inhabern. Vollständige Prüfungsaufgaben, Hörtexte oder Buchtexte sind nicht enthalten – im Mittelpunkt steht der Wortschatz mit eigenen Erklärungen.</p>
+      <p style="margin:8px 0 0;line-height:1.55"><b>Deine Daten bleiben auf dem Gerät.</b> Lernstand, Notizen, eigene Wörter und Audiodateien werden nur lokal in diesem Browser gespeichert – ohne Konto und ohne Tracking. Mit „Backup speichern“ kannst du sie als Datei sichern (Hör-Audiodateien sind nicht im Backup). Für die Aussprache wird das jeweilige Wort bei Wiktionary/Wikimedia abgefragt.</p>
+      <p class="hint" style="margin:8px 0 0">Alle Angaben ohne Gewähr. Für die Prüfung gelten die offiziellen Unterlagen und die Hinweise der Lehrkraft.</p>
       <p class="hint" style="margin:6px 0 0">Flaggen-Grafiken: <a href="https://github.com/twitter/twemoji" target="_blank" rel="noopener">Twemoji</a> (X Corp.), Lizenz CC-BY 4.0.</p>
       <p class="hint" style="margin:6px 0 0">Aussprache: Aufnahmen aus <a href="https://de.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a> / <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> (freie Lizenzen, meist CC BY-SA; Sprecher*innen auf der jeweiligen Dateiseite). Ohne Aufnahme: Sprachausgabe des Geräts.</p></div>`;
 }
