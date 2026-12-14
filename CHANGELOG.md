@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.19.0 — 2026-12-14 (Build 198)
+- Linie B2: Lernwortschatz **Kapitel 5 · Aktiv im Handwerk** (89 Karten in 6 Abschnitten: Handwerkliche Berufe, Im Baumarkt, Das ist schon erledigt!, Können Sie mir helfen?, Das kann man besser machen., Die Zukunft des Handwerks) – mit Erklärung, eigenem Beispielsatz, Verbformen, Übersetzungen (5 Sprachen) und Wortzerlegung.
+
 ## 2.18.0 — 2026-12-14 (Build 197)
 - Grammatik-Übersicht neu: statt 16 großer Kacheln eine kompakte Liste in fünf Bereichen – Verben & Zeiten · Passiv · Konjunktiv II · Artikel, Nomen & Adjektive · Satzbau & Verbindungen. Jede Zeile zeigt Quelle (z. B. U21, Tafel), Anzahl Karten und Lernstand. Deklination steht jetzt bei „Artikel, Nomen & Adjektive“.
 
