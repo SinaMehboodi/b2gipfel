@@ -6,6 +6,13 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.15.0 — 2026-12-14 (Build 184)
+- Profil neu aufgebaut: oben Name mit kleinem Tagesring (Minuten heute / Ziel), darunter vier Bereiche als Zeilen, die eine eigene Seite öffnen – Meine Modelltests, Statistik, Einstellungen, Über diese App (Navigation „Profil › …“ mit Zurück-Knopf, auch Wischen zurück).
+- Statistik: Heute, Serien, Lernzeit, Wofür du deine Zeit nutzt, letzte 7 Tage und 8 Wochen. Einstellungen: Tagesziel, Übersetzung, Zusatzinfos, Hören, Transkript.
+- Titel in den Profilseiten nicht mehr in Großbuchstaben, Fließtext 14 px.
+- Meine Modelltests: Formular neu ausgerichtet – je Fertigkeit ein Block mit zwei gleich breiten Spalten „Kurs (A)“ und „zu Hause (B)“; in „Punkte“ jeweils [richtig] von [gesamt]; Datum und Modelltest gleich breit (Datumsfeld lief auf dem iPhone über).
+- Startwerte: Die Ergebnisse der Modelltests 1–4 (Sina) sind beim ersten Start eingetragen – frei bearbeit- und löschbar.
+
 ## 2.14.0 — 2026-12-14 (Build 183)
 - Neu im Profil: „Meine Modelltests“ (aufklappbar) – eigene Ergebnisse der Freitags-Modelltests eintragen, je Fertigkeit (Lesen, Sprachbausteine, Hören) für den Kurs (A) und zu Hause (B).
 - Ansicht „Diagramm“ (Standard): eine Karte pro Fertigkeit, 0–100 %, Bereich ab 60 % (bestanden) hellgrün, Kurs = Linie, zu Hause = gestrichelt, Werte als farbige Etiketten (weichen der anderen Linie aus); bei vielen Tests werden Beschriftungen ausgedünnt.
