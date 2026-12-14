@@ -6,6 +6,12 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.16.0 — 2026-12-14 (Build 187)
+- Grammatik: „Passiv“ (Unterricht 22) und „Passiv – alle Zeiten und Formen“ sind jetzt ein Thema: **Passiv – komplett**.
+- Neu von der Tafel (14.12.): Vorgangspassiv = Prozess (werden + Partizip II) · Zustandspassiv = Resultat (sein + Partizip II), mit der Tabelle Präsens/Präteritum.
+- Zustandspassiv ausgebaut: alle Formen (auch Perfekt, Futur I, Modalverb), Beispielpaare Vorgang → Zustand, „ist gebaut ≠ ist gebaut worden“, typische Verben, wann es nicht geht, Partizip als Adjektiv.
+- 30 Übungskarten (8 neue zum Zustandspassiv); der Lernstand der alten Passiv-Karten wird übernommen.
+
 ## 2.15.2 — 2026-12-14 (Build 186)
 - Meine Modelltests: die drei Diagramme stehen in einem Kasten mit gemeinsamer x-Achse – Datum nur einmal unten, feine senkrechte Linien je Test durch alle drei Fertigkeiten.
 

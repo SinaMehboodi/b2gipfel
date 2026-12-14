@@ -1410,7 +1410,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.15.2', APP_BUILD = 186, APP_DATE = '14. Dezember 2026';
+const APP_VERSION = '2.16.0', APP_BUILD = 187, APP_DATE = '14. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -1424,7 +1424,7 @@ const RES_SEED = [
 // Modelltest-Ergebnisse: {id, date, name, a:{l,s,h}, b:{l,s,h}, pts, mode, t, t0, del}
 // eigene Wörter: {id, w, pos, art, pl, pres, prat, perf, def, ex1, ex2, t, del}
 let db = null, docRef = null, saveTimer = null, saving = false, dirty = false;
-function loadLocal(){ try{ const o = JSON.parse(localStorage.getItem(LS)||'{}'); P = o.p||{}; DAYS = o.d||{}; level = ['B1+','B2','my'].includes(o.l) ? o.l : level; KV = o.kv||{}; if (o.pr) PROF = {...PROF, ...o.pr, tm:o.pr.tm||{}}; MY = Array.isArray(o.my) ? o.my : []; RES = Array.isArray(o.res) ? o.res : []; RES_SEEDED = !!o.rsd; }catch(e){} if (!RES_SEEDED){ if (!RES.length) RES = RES_SEED.map(x => ({...x, a:{...x.a}, b:{...x.b}})); RES_SEEDED = true; saveLocal(); } }
+function loadLocal(){ try{ const o = JSON.parse(localStorage.getItem(LS)||'{}'); P = o.p||{}; DAYS = o.d||{}; level = ['B1+','B2','my'].includes(o.l) ? o.l : level; KV = o.kv||{}; if (o.pr) PROF = {...PROF, ...o.pr, tm:o.pr.tm||{}}; MY = Array.isArray(o.my) ? o.my : []; RES = Array.isArray(o.res) ? o.res : []; RES_SEEDED = !!o.rsd; }catch(e){} for (let i = 0; i < 7; i++){ const a = 'g:passiv:'+i, b = 'g:passiv-alle:'+(15+i); if (P[a]){ if (!P[b]) P[b] = P[a]; delete P[a]; } } if (!RES_SEEDED){ if (!RES.length) RES = RES_SEED.map(x => ({...x, a:{...x.a}, b:{...x.b}})); RES_SEEDED = true; saveLocal(); } }
 function saveLocal(){ try{ localStorage.setItem(LS, JSON.stringify({p:P,d:DAYS,l:level,kv:KV,pr:PROF,my:MY,res:RES,rsd:RES_SEEDED})); }catch(e){} }
 function setSync(cloud, text){ $('#sync').classList.toggle('cloud', cloud); $('#syncText').textContent = text; }
 function persist(){
