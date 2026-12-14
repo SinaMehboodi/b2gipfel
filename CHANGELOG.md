@@ -6,6 +6,10 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.17.0 — 2026-12-14 (Build 196)
+- Grammatik → Deklination: statt fünf Reitern jetzt eine Liste wie im Profil (Symbol, Titel, kurze Beschreibung, ›). Jede Zeile öffnet eine eigene Seite „Deklination › …“ mit Zurück-Knopf.
+- Kurzvortrag Thema 1: Vorspann „MÜNDLICHE PRÜFUNG: THEMA 1 – 2 Minuten“ jetzt wirklich aus der Aufgabe entfernt.
+
 ## 2.16.8 — 2026-12-14 (Build 195)
 - Navigationsleiste (Zurück + Pfad) und Lernleiste hängen jetzt an der Kopfzeile: Wenn die Kopfzeile beim Scrollen verschwindet, geht die Leiste mit – und kommt mit ihr zurück. Sie schwebt nicht mehr allein über dem Inhalt.
 
