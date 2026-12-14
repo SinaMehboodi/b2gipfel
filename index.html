@@ -1081,7 +1081,7 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 
 /* v2.14 – Meine Modelltests (Ergebnisse) im Profil */
 .pf-sec.rs{padding-top:12px}
-#profArea .panel.rs{padding-left:10px!important;padding-right:10px!important}#profArea .panel.rs .rs-sum,#profArea .panel.rs .rs-leg,#profArea .panel.rs>.rs-tbl{padding-left:6px;padding-right:6px}
+#profArea .panel.rs{padding-left:10px!important;padding-right:10px!important}#profArea .panel.rs .rs-sum,#profArea .panel.rs .rs-how,#profArea .panel.rs .rs-leg,#profArea .panel.rs>.rs-tbl{padding-left:6px;padding-right:6px}
 .rs-head{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:4px 0;text-align:left;color:var(--ink);cursor:pointer;font-family:var(--f-body)}
 .rs-head>span{flex:1;min-width:0;display:flex;flex-direction:column}.rs-head b{font:800 17px var(--f-body)}.rs-head small{font:500 13px var(--f-body);color:var(--muted);margin-top:2px}
 .rs-chev{font-style:normal;flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);font-size:14px}
@@ -1099,6 +1099,7 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 .rs-tbl td{text-align:center;border-radius:8px;padding:6px 2px}.rs-tbl td small{display:block;font:600 10.5px var(--f-body);opacity:.92}.rs-tbl td.dt{text-align:left;color:var(--ink)}.rs-tbl td.dt small{font-weight:500;color:var(--muted);opacity:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:80px}
 .rs-tbl tr[data-res]{cursor:pointer}
 .rs-tbl td.ed{width:34px;padding:0}.rs-pen{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);color:var(--muted);background:var(--surface)}
+.rs-how{margin:0 0 4px;font:500 13px/1.45 var(--f-body);color:var(--muted)}.rs-how b{color:var(--ink);font-weight:700}
 .rs-intro{margin:6px 0 4px;font:500 14px/1.45 var(--f-body);color:var(--muted)}
 .rs-l{display:flex;flex-direction:column;gap:4px;font:600 12.5px var(--f-body);color:var(--muted);min-width:0}
 .rs-dt{margin-top:10px}.rs-dt .rs-l{margin-bottom:4px}
@@ -1417,7 +1418,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.16.1', APP_BUILD = 188, APP_DATE = '14. Dezember 2026';
+const APP_VERSION = '2.16.2', APP_BUILD = 189, APP_DATE = '14. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2466,7 +2467,7 @@ function resForm(){
 }
 function resPanel(){
   const list = resList(), n = list.length, last = list[n-1];
-  const sub = `<p class="hint rs-sum">${n ? `${n} ${n===1?'Test':'Tests'} · zuletzt ${resD(last.date)} · ab 60 % bestanden` : 'Trage deine Ergebnisse ein, um deinen Verlauf zu sehen.'}</p>`;
+  const sub = `${n ? '<p class="rs-how">Hier trägst du deine Modelltest-Ergebnisse ein: <b>+</b> für einen neuen Test, <b>✎ Bearbeiten</b> zum Ändern.</p>' : ''}<p class="hint rs-sum">${n ? `${n} ${n===1?'Test':'Tests'} · zuletzt ${resD(last.date)} · ab 60 % bestanden` : 'Trage deine Ergebnisse ein, um deinen Verlauf zu sehen.'}</p>`;
   let body;
   if (resEdit) body = resForm();
   else if (!n) body = `<div class="rs-empty">Trage nach jedem Modelltest deine Ergebnisse ein – dann siehst du hier deinen Verlauf.<button class="rs-save" data-res="new">+ Ersten Test eintragen</button></div>`;

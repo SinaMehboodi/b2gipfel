@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.16.2 — 2026-12-14 (Build 189)
+- Meine Modelltests: kurzer Hinweis ganz oben – „Hier trägst du deine Modelltest-Ergebnisse ein: + für einen neuen Test, ✎ Bearbeiten zum Ändern.“
+
 ## 2.16.1 — 2026-12-14 (Build 188)
 - Meine Modelltests: Datum jetzt mit Tag · Monat · Jahr (iOS-Auswahlrad mit „Fertig“) statt Kalender – der Kalender ließ sich in der Home-Bildschirm-App nicht schließen und „Zurücksetzen“ ging nicht.
 - Formular mit Hinweis oben („Bitte trage hier die Ergebnisse … ein“). Knöpfe jetzt Diagramm · Bearbeiten (✎) · +; in der Tabelle hat jede Zeile einen ✎-Knopf.
