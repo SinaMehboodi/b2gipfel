@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.15.2 — 2026-12-14 (Build 186)
+- Meine Modelltests: die drei Diagramme stehen in einem Kasten mit gemeinsamer x-Achse – Datum nur einmal unten, feine senkrechte Linien je Test durch alle drei Fertigkeiten.
+
 ## 2.15.1 — 2026-12-14 (Build 185)
 - Profil-Kopf: Name nur noch über den kleinen Stift bearbeitbar (✓ oder Enter speichert); statt Ring eine schmale Leiste „Heute … Min“, die sich bis zum Tagesziel füllt – keine „/Ziel“-Zahl mehr, nichts läuft über.
 - Meine Modelltests: drei getrennte Knöpfe Diagramm · Tabelle · Neu (mit Symbolen) über die ganze Breite; Neu schmaler.
