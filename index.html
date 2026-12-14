@@ -1081,11 +1081,17 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 
 /* v2.14 – Meine Modelltests (Ergebnisse) im Profil */
 .pf-sec.rs{padding-top:12px}
+#profArea .panel.rs{padding-left:10px!important;padding-right:10px!important}#profArea .panel.rs .rs-sum,#profArea .panel.rs .rs-leg,#profArea .panel.rs>.rs-tbl{padding-left:6px;padding-right:6px}
 .rs-head{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:4px 0;text-align:left;color:var(--ink);cursor:pointer;font-family:var(--f-body)}
 .rs-head>span{flex:1;min-width:0;display:flex;flex-direction:column}.rs-head b{font:800 17px var(--f-body)}.rs-head small{font:500 13px var(--f-body);color:var(--muted);margin-top:2px}
 .rs-chev{font-style:normal;flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);font-size:14px}
 .rs-bar{display:flex;gap:10px;align-items:center;margin:12px 0}.rs-bar .rs-seg{flex:1;margin:0}
 .rs-seg{display:flex;padding:3px;gap:3px;border:1.5px solid var(--line);border-radius:12px;margin:12px 0 6px}.rs-seg button{flex:1;border:0;background:none;border-radius:9px;padding:7px 0;font:700 13.5px var(--f-body);color:var(--muted);cursor:pointer}.rs-seg button.on{background:var(--ink);color:var(--surface)}
+.rs-b3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;margin:12px 0}
+.rs-b3 button{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font:700 14px var(--f-body);cursor:pointer;padding:0;min-width:0;white-space:nowrap}
+.rs-b3 button svg{flex:none}
+.rs-b3 button.on{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.rs-b3 .rs-new{padding:0 16px;background:#7c5cc4;border-color:#7c5cc4;color:#fff}
 .rs-add{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:#7c5cc4;color:#fff;font:700 22px/1 var(--f-body);cursor:pointer}
 .rs-mini{display:grid;gap:10px}.rs-mc{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px 6px}.rs-mc b{font:700 14px var(--f-body)}.rs-mc svg{display:block;margin-top:2px}
 .rs-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin-top:10px}.rs-leg span{display:inline-flex;align-items:center;gap:6px}.rs-leg i{width:16px;height:0;border-top:2.6px solid var(--ink)}.rs-leg i.d{border-top-style:dashed}.rs-leg i.z{height:8px;border:0;background:color-mix(in srgb,var(--ok) 14%,transparent)}
@@ -1108,7 +1114,14 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 .rs-del{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:#e5484d;color:#fff;display:grid;place-items:center;cursor:pointer}.rs-del svg{width:20px;height:20px}.rs-del.sure{width:auto;border-radius:14px;padding:0 14px;font:800 14px var(--f-body)}
 
 /* v2.15 – Profil-Übersicht mit Unterseiten */
-.pf-top{display:flex;align-items:center;gap:14px}
+.pf-top{display:block}
+.pf-hd{display:flex;align-items:center;gap:12px}
+.pf-hd .pf-av{width:48px;height:48px;font-size:21px}
+.pf-nm{font:800 24px var(--f-display);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pf-hd .pf-name{flex:1;min-width:0;width:auto;font-size:24px}
+.pf-pen{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);display:grid;place-items:center;cursor:pointer;font:800 15px var(--f-body);padding:0}
+.pf-bar{margin-top:14px}.pf-bl{display:flex;justify-content:space-between;align-items:baseline;font:600 13.5px var(--f-body);color:var(--muted);margin-bottom:6px}.pf-bl b{font:800 15px var(--f-body);color:var(--ink)}
+.pf-bt{height:8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}.pf-bt i{display:block;height:100%;border-radius:4px;background:var(--ok)}
 .pf-top .pf-name{flex:1;min-width:0;width:auto}
 .pf-mring{flex:none;width:58px;height:58px;border-radius:50%;border:0;padding:0;cursor:pointer;background:conic-gradient(var(--ok) calc(var(--p)*1%),color-mix(in srgb,var(--ink) 10%,transparent) 0);display:grid;place-items:center}
 .pf-mring>span{width:46px;height:46px;border-radius:50%;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;color:var(--ink)}
@@ -1397,10 +1410,11 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.15.0', APP_BUILD = 184, APP_DATE = '14. Dezember 2026';
+const APP_VERSION = '2.15.1', APP_BUILD = 185, APP_DATE = '14. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
-let RES = [], RES_SEEDED = false;
+let RES = [], RES_SEEDED = false, pfNameEd = false;
+const PEN_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
 // Startwerte (Ergebnisse von Sina, Modelltests 1–4) – nur beim allerersten Start, danach frei bearbeit- und löschbar
 const RES_SEED = [
   {id:'seed1', date:'2026-11-20', name:'Modelltest 1', a:{l:50, s:33.3, h:45}, b:{}, mode:'pct', t:1, t0:1},
@@ -2346,7 +2360,7 @@ setInterval(() => {
   if (before < PROF.goal*60 && PROF.tm[k] >= PROF.goal*60) toast('🎉 Tagesziel geschafft: '+PROF.goal+' Minuten!');
   updateProfBtn();
   if (++tickN % 6 === 0) persist();
-  if (currentView()==='profil' && tickN % 2 === 0 && !resEdit && !document.activeElement.matches('.pf-name')) renderProfil();
+  if (currentView()==='profil' && tickN % 2 === 0 && !resEdit && !pfNameEd) renderProfil();
 }, 5000);
 addEventListener('visibilitychange', () => { if (document.visibilityState==='hidden') persist(); });
 let pfRange = 'week';
@@ -2407,6 +2421,7 @@ function resTable(list){
     ${list.map(r => `<tr data-res="edit" data-id="${r.id}"><td class="dt">${resD(r.date)}${r.name?`<small>${esc(r.name)}</small>`:''}</td>${RK.map(k => cell(r, k)).join('')}</tr>`).join('')}</table>
     <p class="hint" style="margin:8px 0 0">Tippe auf eine Zeile, um sie zu bearbeiten.</p>`;
 }
+function resNorm(v){ v = (v||'').trim().replace(/\s+/g,' ').slice(0,40); const m = /^(?:modell\s*-?\s*test|mt)?\s*(\d+)$/i.exec(v); return m ? 'Modelltest ' + (+m[1]) : v; }
 function resForm(){
   const r = resEdit==='new' ? null : RES.find(x => x.id===resEdit);
   const last = resList().slice(-1)[0];
@@ -2418,7 +2433,7 @@ function resForm(){
     ? `<input class="rs-in" inputmode="decimal" data-f="${ab}${k}" value="${val(ab,k)}" placeholder="– %" aria-label="${RN[k]} ${ab==='a'?'Kurs':'zu Hause'} in Prozent">`
     : `<span class="rs-pts"><input class="rs-in" inputmode="numeric" data-r="${ab}${k}" value="${rv(ab,k)}" placeholder="–" aria-label="${RN[k]} ${ab==='a'?'Kurs':'zu Hause'} richtig"><u>von</u><input class="rs-in" inputmode="numeric" data-v="${ab}${k}" value="${von(ab,k)}" placeholder="–" aria-label="von"></span>`;
   const today = new Date(), iso = r ? r.date : `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
-  const nextName = r ? r.name||'' : (last && /(\d+)\s*$/.test(last.name||'') ? last.name.replace(/(\d+)\s*$/, m => +m+1) : '');
+  const nextName = r ? r.name||'' : 'Modelltest ' + (Math.max(0, ...resList().map(x => { const m = /(?:modelltest|mt)\s*(\d+)/i.exec(x.name||''); return m ? +m[1] : 0; })) + 1);
   return `<div class="rs-form">
     <div class="rs-fh"><b>${r ? 'Test bearbeiten' : 'Test eintragen'}</b><button class="rs-x" data-res="cancel" aria-label="Schließen">✕</button></div>
     <div class="rs-row"><label>Datum<input type="date" id="rsDate" value="${iso}"></label><label>Modelltest<input id="rsName" value="${esc(nextName)}" placeholder="z. B. Modelltest 5" maxlength="40"></label></div>
@@ -2436,7 +2451,7 @@ function resPanel(){
   let body;
   if (resEdit) body = resForm();
   else if (!n) body = `<div class="rs-empty">Trage nach jedem Modelltest deine Ergebnisse ein – dann siehst du hier deinen Verlauf.<button class="rs-save" data-res="new">+ Ersten Test eintragen</button></div>`;
-  else body = `<div class="rs-bar"><div class="rs-seg"><button data-res="view" data-v="chart" class="${resView==='chart'?'on':''}">Diagramm</button><button data-res="view" data-v="table" class="${resView==='table'?'on':''}">Tabelle</button></div><button class="rs-add" data-res="new" aria-label="Test eintragen">+</button></div>
+  else body = `<div class="rs-b3"><button data-res="view" data-v="chart" class="${resView==='chart'?'on':''}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-6 4 3 7-8"/></svg>Diagramm</button><button data-res="view" data-v="table" class="${resView==='table'?'on':''}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M4 14.5h16M10 5v14"/></svg>Tabelle</button><button class="rs-new" data-res="new" aria-label="Test eintragen"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Neu</button></div>
     ${resView==='chart' ? `<div class="rs-mini">${RK.map(k => `<div class="rs-mc"><b style="color:${RC[k]}">${RN[k]}</b>${resChart(list, k)}</div>`).join('')}</div>
       <div class="rs-leg"><span><i></i>Kurs (A)</span><span><i class="d"></i>zu Hause (B)</span><span><i class="z"></i>bestanden (ab 60 %)</span></div>` : resTable(list)}`;
   return `<div class="panel pf-sec rs">${resEdit ? '' : sub}${body}</div>`;
@@ -2465,7 +2480,7 @@ document.addEventListener('click', e => {
   else if (a==='del'){ if (!resDel){ resDel = true; } else { const r = RES.find(x => x.id===resEdit); if (r){ r.del = 1; r.t = Date.now(); persist(); } resEdit = null; resDel = false; } }
   else if (a==='save'){
     const o = resRead(); if (typeof o === 'string'){ let el = document.querySelector('.rs-err'); if (!el){ el = document.createElement('p'); el.className = 'rs-err'; document.querySelector('.rs-act').before(el); } el.textContent = o; return; }
-    const date = $('#rsDate').value || new Date().toISOString().slice(0,10), name = $('#rsName').value.trim().slice(0,40), now = Date.now();
+    const date = $('#rsDate').value || new Date().toISOString().slice(0,10), name = resNorm($('#rsName').value), now = Date.now();
     if (resEdit==='new') RES.push({id:'r'+now.toString(36)+Math.random().toString(36).slice(2,6), date, name, a:o.a, b:o.b, pts:resMode==='pts'?o.pts:null, mode:resMode, t:now, t0:now});
     else { const r = RES.find(x => x.id===resEdit); if (r) Object.assign(r, {date, name, a:o.a, b:o.b, pts:resMode==='pts'?o.pts:null, mode:resMode, t:now}); }
     persist(); resEdit = null; resErr = ''; resView = resView || 'chart';
@@ -2490,7 +2505,7 @@ const PF_SUBS = {
 function pfOpen(id){ pfSub = id; resEdit = null; history.pushState({pf:id}, '', '#profil'); renderProfil(); window.scrollTo(0, 0); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-pfsub]'); if (b && currentView()==='profil') pfOpen(b.dataset.pfsub); });
 window.addEventListener('popstate', e => { if (currentView()==='profil' && pfSub && !(e.state && e.state.pf)){ pfSub = null; resEdit = null; renderProfil(); } });
-window.addEventListener('hashchange', () => { if (currentView()!=='profil' && pfSub){ pfSub = null; resEdit = null; } });
+window.addEventListener('hashchange', () => { if (currentView()!=='profil'){ pfNameEd = false; if (pfSub){ pfSub = null; resEdit = null; } } });
 function renderProfil(){
   const tm = PROF.tm, g = goalSec(), today = tm[todayKey()]||0;
   const days = Object.keys(tm).filter(k => tm[k] >= 60).sort();
@@ -2513,9 +2528,10 @@ function renderProfil(){
     return `<div class="pf-chart">${goal? `<div class="goal" style="bottom:calc(${(goal/mx*100).toFixed(1)}% * (150 - 40) / 150 + 22px)"><span>Ziel</span></div>`:''}${arr.map(x => `<div class="col"><span class="v">${x.s>=60? Math.round(x.s/60):''}</span><div class="bar${goal && x.s<goal?' low':''}" style="height:${(x.s/mx*100*(110/150)).toFixed(1)}%"></div><span class="lb">${x.lb}</span></div>`).join('')}</div>`; };
   const presets = [10,15,20,30,45,60];
   $('#profArea').innerHTML = `<div class="g-head"><button class="btn" id="pfBack">← Zurück</button><h1>${pfSub ? PF_SUBS[pfSub][0] : 'Mein Profil'}</h1></div>
-    ${!pfSub ? `<div class="panel pf-top"><div class="pf-av">${PROF.name? esc(PROF.name.trim()[0].toUpperCase()) : '👤'}</div>
-      <input class="pf-name" id="pfName" value="${esc(PROF.name||'')}" placeholder="Dein Name" maxlength="30" autocomplete="off">
-      <button class="pf-mring" data-pfsub="stat" style="--p:${pct.toFixed(1)}" aria-label="Heute ${Math.floor(today/60)} von ${PROF.goal} Minuten"><span><b>${Math.floor(today/60)}</b><small>/${PROF.goal} Min</small></span></button></div>
+    ${!pfSub ? `<div class="panel pf-top"><div class="pf-hd"><div class="pf-av">${PROF.name? esc(PROF.name.trim()[0].toUpperCase()) : '👤'}</div>
+      ${pfNameEd ? `<input class="pf-name" id="pfName" value="${esc(PROF.name||'')}" placeholder="Vorname" maxlength="30" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" name="pf-nick" enterkeyhint="done">` : `<b class="pf-nm">${PROF.name? esc(PROF.name) : 'Dein Name'}</b>`}
+      <button class="pf-pen" id="pfPen" aria-label="${pfNameEd?'Fertig':'Name bearbeiten'}">${pfNameEd ? '✓' : PEN_SVG}</button></div>
+      <div class="pf-bar"><div class="pf-bl"><span>Heute</span><b>${Math.floor(today/60)} Min</b></div><div class="pf-bt"><i style="width:${Math.min(100,pct).toFixed(1)}%"></i></div></div></div>
     <div class="pf-rows">${Object.entries(PF_SUBS).map(([id,[t,ico,col,sub]]) => `<button class="pf-row" data-pfsub="${id}"><i class="pf-ic" style="background:${col}">${ico}</i><span class="pf-rt"><b>${t}</b><small>${typeof sub==='function' ? sub() : sub}</small></span><span class="pf-chev" aria-hidden="true">${CHEV_R}</span></button>`).join('')}</div>` : ''}
     ${pfSub==='res' ? resPanel() : ''}
     ${pfSub==='stat' ? `    <div class="panel pf-sec"><div class="lbl">Heute</div><div class="pf-today">
@@ -2578,6 +2594,10 @@ function renderProfil(){
       <p class="hint" style="margin:6px 0 0">Aussprache: Aufnahmen aus <a href="https://de.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a> / <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> (freie Lizenzen, meist CC BY-SA; Sprecher*innen auf der jeweiligen Dateiseite). Ohne Aufnahme: Sprachausgabe des Geräts.</p></div>` : ''}`;
 }
 
+function pfNameDone(){ if(!pfNameEd) return; pfNameEd=false; if(currentView()==='profil') renderProfil(); }
+document.addEventListener('click', e => { if (e.target.closest('#pfPen')) { e.preventDefault(); if (pfNameEd) { pfNameDone(); return; } pfNameEd = true; renderProfil(); const i = $('#pfName'); if (i){ i.focus(); const n=i.value.length; i.setSelectionRange(n,n); } } });
+document.addEventListener('keydown', e => { if (e.target.id==='pfName' && e.key==='Enter'){ e.preventDefault(); e.target.blur(); } });
+document.addEventListener('focusout', e => { if (e.target.id==='pfName') setTimeout(()=>{ if (!document.activeElement || document.activeElement.id!=='pfName') pfNameDone(); }, 150); });
 document.addEventListener('input', e => { if (e.target.id==='pfName'){ PROF.name = e.target.value.slice(0,30); PROF.t = Date.now(); updateProfBtn(); const av = document.querySelector('.pf-av'); if (av) av.textContent = PROF.name.trim()? PROF.name.trim()[0].toUpperCase() : '👤'; persist(); } });
 document.addEventListener('click', e => {
   const sg = e.target.closest('[data-sxsug]');

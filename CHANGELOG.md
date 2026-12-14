@@ -6,6 +6,12 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.15.1 — 2026-12-14 (Build 185)
+- Profil-Kopf: Name nur noch über den kleinen Stift bearbeitbar (✓ oder Enter speichert); statt Ring eine schmale Leiste „Heute … Min“, die sich bis zum Tagesziel füllt – keine „/Ziel“-Zahl mehr, nichts läuft über.
+- Meine Modelltests: drei getrennte Knöpfe Diagramm · Tabelle · Neu (mit Symbolen) über die ganze Breite; Neu schmaler.
+- Weniger Rand zwischen Kasten und Diagrammen (10 px).
+- „Neu“ schlägt immer den nächsten freien „Modelltest N“ vor; Eingaben wie „mt 5“, „modelltest5“ oder „5“ werden als „Modelltest 5“ gespeichert.
+
 ## 2.15.0 — 2026-12-14 (Build 184)
 - Profil neu aufgebaut: oben Name mit kleinem Tagesring (Minuten heute / Ziel), darunter vier Bereiche als Zeilen, die eine eigene Seite öffnen – Meine Modelltests, Statistik, Einstellungen, Über diese App (Navigation „Profil › …“ mit Zurück-Knopf, auch Wischen zurück).
 - Statistik: Heute, Serien, Lernzeit, Wofür du deine Zeit nutzt, letzte 7 Tage und 8 Wochen. Einstellungen: Tagesziel, Übersetzung, Zusatzinfos, Hören, Transkript.
