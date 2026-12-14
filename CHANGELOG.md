@@ -6,6 +6,13 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.14.0 — 2026-12-14 (Build 183)
+- Neu im Profil: „Meine Modelltests“ (aufklappbar) – eigene Ergebnisse der Freitags-Modelltests eintragen, je Fertigkeit (Lesen, Sprachbausteine, Hören) für den Kurs (A) und zu Hause (B).
+- Ansicht „Diagramm“ (Standard): eine Karte pro Fertigkeit, 0–100 %, Bereich ab 60 % (bestanden) hellgrün, Kurs = Linie, zu Hause = gestrichelt, Werte als farbige Etiketten (weichen der anderen Linie aus); bei vielen Tests werden Beschriftungen ausgedünnt.
+- Ansicht „Tabelle“: wie das Blatt, sanft eingefärbt (ab 60 % grün, 45–59 % orange, darunter rot).
+- Eintragen in Prozent oder in Punkten („18 von 25“ → 72 %, „von“ wird gemerkt); Tests bearbeiten (Zeile oder Punkt antippen) und löschen („Ja, löschen“). Leer beim ersten Start, keine Vorgabewerte.
+- Daten nur auf dem Gerät, im Konto-Sync und im Backup.
+
 ## 2.13.0 — 2026-12-14 (Build 182)
 - Unterricht 37 (12. Dezember): 13 Karten – Position beziehen, sich beziehen auf, in Bezug auf, diesbezüglich, sechs Nomen-Verb-Verbindungen (eine Frage stellen, eine Entscheidung treffen, Maßnahmen ergreifen, einen Beruf ergreifen, Bescheid geben/sagen, Kontakt aufnehmen) und drei idiomatische Sätze (um den heißen Brei herumreden, reinen Wein einschenken, Tacheles reden). Mit Übersetzungen und Wortzerlegung.
 - Kurzvortrag Thema 4 „Ein berufliches Vorbild“ mit den Redemitteln aus dem Protokoll und einem Entwurf „Mein Vortrag“. Themen jetzt neueste zuerst.
