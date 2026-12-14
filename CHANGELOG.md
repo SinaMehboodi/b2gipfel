@@ -6,6 +6,10 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.16.5 — 2026-12-14 (Build 192)
+- Profil-Unterseiten: Abstand zwischen Navigationsleiste und erstem Kasten jetzt 12 px – wie überall sonst in der App (vorher 16 px).
+- Meine Modelltests: Die Diagrammhöhe passt sich dem Bildschirm an, damit alle drei Diagramme ohne Scrollen sichtbar sind (auf großen Bildschirmen bleibt die volle Höhe).
+
 ## 2.16.4 — 2026-12-14 (Build 191)
 - Meine Modelltests: Kasten oben/seitlich 10 px Rand, Diagramme etwas flacher – alle drei passen wieder auf einen Bildschirm (Abstände Titel/0 % bleiben).
 - Kurzvortrag einheitlich: Teile überall „i. Einleitung · ii. Strukturankündigung · iii. Hauptteil · iv. Schluss“, Alternativen immer a/b/c, Aufgabe ohne Vorspann, „Mein Vortrag: ein Arbeitgeber“. Thema 3 und 4 jetzt mit den gelben Markierungen aus dem Protokoll (U29–34, U37).

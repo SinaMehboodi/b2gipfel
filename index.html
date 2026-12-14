@@ -484,7 +484,7 @@ button.ac.ic{width:32px;height:32px;padding:0!important}
 .pf-goals button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .pf-step{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
 .pf-step button{border:0;padding:6px 12px}.pf-step b{min-width:58px;text-align:center;font-variant-numeric:tabular-nums}
-.pf-sec{margin-top:16px}
+.pf-sec{margin-top:16px}.crumb+.pf-sec{margin-top:0}
 .pf-seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;margin:8px 0 4px;background:var(--surface-2)}
 .pf-seg button{border:0;background:transparent;border-radius:999px;padding:6px 14px;font:700 13px var(--f-body);color:var(--muted);cursor:pointer}
 .pf-seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -1418,7 +1418,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.16.4', APP_BUILD = 191, APP_DATE = '14. Dezember 2026';
+const APP_VERSION = '2.16.5', APP_BUILD = 192, APP_DATE = '14. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -1791,7 +1791,7 @@ function noteHTML(c, editing){
 }
 /* Quellen-Farben: eine Farbe pro Herkunft – Etikett, Kartenschimmer und Lern-Leiste nutzen dieselbe */
 function setHdr(){ const h = document.querySelector('header.top'); if (h) document.documentElement.style.setProperty('--hdr', Math.round(h.getBoundingClientRect().height)+'px'); }
-window.addEventListener('resize', setHdr); setTimeout(setHdr, 0);
+window.addEventListener('resize', () => { RS_H0 = 146; RS_FIT = 0; }); addEventListener('resize', setHdr); setTimeout(setHdr, 0);
 function srcKey(c){ const id = String(c.lesson||''); if (id.startsWith('mt/')) return 'mt'; if (id.startsWith('buch-')) return 'buch';
   if (c.level==='G') return 'gram'; if (c.level==='S') return 'rm'; if (c.level==='Mein') return 'mein'; return 'kurs'; }
 const SRC_C = {kurs:'var(--s-kurs)', buch:'var(--s-buch)', mt:'var(--s-mt)', gram:'var(--s-gram)', rm:'var(--s-rm)', mein:'var(--s-mein)', mix:'var(--s-mix)'};
@@ -2402,7 +2402,7 @@ const resD = iso => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso||''); return 
 const resN = v => v==null || v==='' ? null : +v;
 const resFmt = v => v==null ? '–' : (Math.round(v*10)/10).toString().replace('.', ',') + ' %';
 function resChart(list, k, pos){
-  const W = 310, n = list.length, H0 = n > 8 ? 156 : 146, last = pos===2, H = last ? H0 : H0-4, p = {l:36, r:10, t:11, b:20}, w = W-p.l-p.r, h = H0-p.t-p.b;
+  const W = 310, n = list.length, H0 = n > 8 ? RS_H0 + 10 : RS_H0, last = pos===2, H = last ? H0 : H0-4, p = {l:36, r:10, t:11, b:20}, w = W-p.l-p.r, h = H0-p.t-p.b;
   const ins = n > 8 ? 10 : 18, x = i => n < 2 ? p.l + w/2 : p.l + ins + i*(w-2*ins)/(n-1), y = v => p.t + h - (v/100)*h;
   const show = i => n <= 6 || i % 2 === (n-1) % 2 || i === n-1;
   let g = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${RN[k]}"><rect x="${p.l}" y="${y(100)}" width="${w}" height="${y(60)-y(100)}" fill="color-mix(in srgb,var(--ok) 10%,transparent)"/>`;
@@ -2523,11 +2523,19 @@ const PF_SUBS = {
         'Tagesziel, Übersetzung, Zusatzinfos, Audio'],
   about: ['Über diese App', '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 11v5.5M12 7.8v.2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>', '#6b7280',
         () => `v${APP_VERSION} · Hinweise · Quellen`]};
-function pfOpen(id){ pfSub = id; resEdit = null; history.pushState({pf:id}, '', '#profil'); renderProfil(); window.scrollTo(0, 0); }
+function pfOpen(id){ RS_FIT = 0; pfSub = id; resEdit = null; history.pushState({pf:id}, '', '#profil'); renderProfil(); window.scrollTo(0, 0); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-pfsub]'); if (b && currentView()==='profil') pfOpen(b.dataset.pfsub); });
 window.addEventListener('popstate', e => { if (currentView()==='profil' && pfSub && !(e.state && e.state.pf)){ pfSub = null; resEdit = null; renderProfil(); } });
 window.addEventListener('hashchange', () => { if (currentView()!=='profil'){ pfNameEd = false; if (pfSub){ pfSub = null; resEdit = null; } } });
-function renderProfil(){
+let RS_H0 = 146, RS_FIT = 0;
+function resFit(){ if (currentView()!=='profil' || pfSub!=='res' || resView!=='chart' || resEdit) return;
+  const m = document.querySelector('#profArea .rs-mini'), nav = document.querySelector('.bottomnav'), sv = m && m.querySelector('svg'); if (!m || !nav || !sv) return;
+  const bottom = m.getBoundingClientRect().bottom + window.scrollY, avail = nav.getBoundingClientRect().top - 8, sc = sv.getBoundingClientRect().width / 310;
+  const over = bottom - avail; if (Math.abs(over) < 4 || !sc) return;
+  const h = Math.max(112, Math.min(146, Math.round(RS_H0 - over / (3 * sc))));
+  if (h !== RS_H0 && RS_FIT < 3){ RS_H0 = h; RS_FIT++; renderProfil(); } }
+function renderProfil(){ renderProfil0(); if (pfSub==='res') requestAnimationFrame(resFit); }
+function renderProfil0(){
   const tm = PROF.tm, g = goalSec(), today = tm[todayKey()]||0;
   const days = Object.keys(tm).filter(k => tm[k] >= 60).sort();
   const total = Object.values(tm).reduce((a,b)=>a+b,0);
