@@ -6,6 +6,11 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.19.1 — 2026-12-15 (Build 199)
+- Kurzvortrag › Mein Text: oranger Hinweis oben – „Das ist ein Entwurf. Schreib deinen eigenen Text!“ (bzw. „Das ist dein eigener Text …“) mit Knopf „Bearbeiten“. Der versteckte Knopf unten ist weg.
+- Im Bearbeiten-Modus heißt der Knopf jetzt „Speichern“ (statt „Fertig: Lesen“); speichert sofort und zeigt „Gespeichert ✓“.
+- Fehler behoben: Beim Tippen im Vortragstext brach ein Skript ab, dadurch wurde der Text nicht zuverlässig gespeichert.
+
 ## 2.19.0 — 2026-12-14 (Build 198)
 - Linie B2: Lernwortschatz **Kapitel 5 · Aktiv im Handwerk** (89 Karten in 6 Abschnitten: Handwerkliche Berufe, Im Baumarkt, Das ist schon erledigt!, Können Sie mir helfen?, Das kann man besser machen., Die Zukunft des Handwerks) – mit Erklärung, eigenem Beispielsatz, Verbformen, Übersetzungen (5 Sprachen) und Wortzerlegung.
 
