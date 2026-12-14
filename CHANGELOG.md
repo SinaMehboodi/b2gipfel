@@ -6,6 +6,11 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.16.4 — 2026-12-14 (Build 191)
+- Meine Modelltests: Kasten oben/seitlich 10 px Rand, Diagramme etwas flacher – alle drei passen wieder auf einen Bildschirm (Abstände Titel/0 % bleiben).
+- Kurzvortrag einheitlich: Teile überall „i. Einleitung · ii. Strukturankündigung · iii. Hauptteil · iv. Schluss“, Alternativen immer a/b/c, Aufgabe ohne Vorspann, „Mein Vortrag: ein Arbeitgeber“. Thema 3 und 4 jetzt mit den gelben Markierungen aus dem Protokoll (U29–34, U37).
+- Navigationsleiste: kein „·“ mehr vor „Thema …“.
+
 ## 2.16.3 — 2026-12-14 (Build 190)
 - Meine Modelltests: Diagramme höher (y-Achse gestreckt), Titel näher an der Linie darüber, mehr Abstand unter 0 %; Hinweistext oben wieder entfernt.
 - Kurzvortrag: Reiter „Timer“ entfernt – der Timer ist schon in „Mein Text“.
