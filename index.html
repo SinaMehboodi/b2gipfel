@@ -635,7 +635,7 @@ table.dk.mini td b{font-weight:800;color:var(--brand-700);background:color-mix(i
 .kv-rbar .kvfs i{width:1px;height:16px;background:color-mix(in srgb,var(--muted) 50%,transparent)}
 .kv-rbar{position:sticky;top:64px;z-index:5;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin-bottom:10px}
 .kv-rbar{flex-wrap:nowrap}
-.kv-rbar .kv-now{min-height:0;font-size:13px;flex:1;min-width:0;white-space:nowrap}
+.kv-rbar .kv-now{min-height:0;font-size:13px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kv-rbar .iconbtn{flex-shrink:0}.kv-rbar .btn{flex-shrink:0}
 .kv-rbar .iconbtn[data-kvhl][aria-pressed="false"]{opacity:.45}
 .kv-read .hl.rede{background:linear-gradient(transparent 12%,color-mix(in srgb,var(--rede) 75%,transparent) 12%,color-mix(in srgb,var(--rede) 75%,transparent) 92%,transparent 92%);color:inherit;padding:0;border-radius:0;box-shadow:none}
@@ -1091,13 +1091,20 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 .rs-b3 button{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font:700 14px var(--f-body);cursor:pointer;padding:0;min-width:0;white-space:nowrap}
 .rs-b3 button svg{flex:none}
 .rs-b3 button.on{background:var(--ink);border-color:var(--ink);color:var(--surface)}
-.rs-b3 .rs-new{padding:0 16px;background:#7c5cc4;border-color:#7c5cc4;color:#fff}
+.rs-b3 .rs-new{padding:0;width:44px;background:#7c5cc4;border-color:#7c5cc4;color:#fff}
 .rs-add{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:#7c5cc4;color:#fff;font:700 22px/1 var(--f-body);cursor:pointer}
 .rs-mini{display:grid;gap:0;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}.rs-mc{padding:8px 12px 0}.rs-mc+.rs-mc{border-top:1px solid var(--line)}.rs-mc:last-child{padding-bottom:6px}.rs-mc b{font:700 14px var(--f-body)}.rs-mc svg{display:block;margin-top:2px}
 .rs-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin-top:10px}.rs-leg span{display:inline-flex;align-items:center;gap:6px}.rs-leg i{width:16px;height:0;border-top:2.6px solid var(--ink)}.rs-leg i.d{border-top-style:dashed}.rs-leg i.z{height:8px;border:0;background:color-mix(in srgb,var(--ok) 14%,transparent)}
 .rs-tbl{width:100%;border-collapse:separate;border-spacing:4px;font:700 13px var(--f-body);font-variant-numeric:tabular-nums}.rs-tbl th{font:600 12px var(--f-body);text-align:center}
 .rs-tbl td{text-align:center;border-radius:8px;padding:6px 2px}.rs-tbl td small{display:block;font:600 10.5px var(--f-body);opacity:.92}.rs-tbl td.dt{text-align:left;color:var(--ink)}.rs-tbl td.dt small{font-weight:500;color:var(--muted);opacity:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:80px}
 .rs-tbl tr[data-res]{cursor:pointer}
+.rs-tbl td.ed{width:34px;padding:0}.rs-pen{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);color:var(--muted);background:var(--surface)}
+.rs-intro{margin:6px 0 4px;font:500 14px/1.45 var(--f-body);color:var(--muted)}
+.rs-l{display:flex;flex-direction:column;gap:4px;font:600 12.5px var(--f-body);color:var(--muted);min-width:0}
+.rs-dt{margin-top:10px}.rs-dt .rs-l{margin-bottom:4px}
+.rs-ds{display:grid;grid-template-columns:72px minmax(0,1fr) 92px;gap:8px}
+.rs-ds select{height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:600 16px var(--f-body);padding:0 10px;min-width:0;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 15px) 19px,calc(100% - 10px) 19px;background-size:5px 5px;background-repeat:no-repeat}
+.rs-nm{margin-top:10px}.rs-nm input{height:44px}
 .rs-empty{border:1.5px dashed var(--line);border-radius:14px;padding:20px 16px;margin-top:12px;text-align:center;color:var(--muted);font-size:14px;line-height:1.5}.rs-empty .rs-save{margin-top:12px}
 .rs-form{margin-top:10px}.rs-form *{box-sizing:border-box}
 .rs-fh{display:flex;align-items:center;justify-content:space-between}.rs-fh b{font:800 17px var(--f-body)}
@@ -1410,7 +1417,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.16.0', APP_BUILD = 187, APP_DATE = '14. Dezember 2026';
+const APP_VERSION = '2.16.1', APP_BUILD = 188, APP_DATE = '14. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -1424,7 +1431,7 @@ const RES_SEED = [
 // Modelltest-Ergebnisse: {id, date, name, a:{l,s,h}, b:{l,s,h}, pts, mode, t, t0, del}
 // eigene Wörter: {id, w, pos, art, pl, pres, prat, perf, def, ex1, ex2, t, del}
 let db = null, docRef = null, saveTimer = null, saving = false, dirty = false;
-function loadLocal(){ try{ const o = JSON.parse(localStorage.getItem(LS)||'{}'); P = o.p||{}; DAYS = o.d||{}; level = ['B1+','B2','my'].includes(o.l) ? o.l : level; KV = o.kv||{}; if (o.pr) PROF = {...PROF, ...o.pr, tm:o.pr.tm||{}}; MY = Array.isArray(o.my) ? o.my : []; RES = Array.isArray(o.res) ? o.res : []; RES_SEEDED = !!o.rsd; }catch(e){} for (let i = 0; i < 7; i++){ const a = 'g:passiv:'+i, b = 'g:passiv-alle:'+(15+i); if (P[a]){ if (!P[b]) P[b] = P[a]; delete P[a]; } } if (!RES_SEEDED){ if (!RES.length) RES = RES_SEED.map(x => ({...x, a:{...x.a}, b:{...x.b}})); RES_SEEDED = true; saveLocal(); } }
+function loadLocal(){ try{ const o = JSON.parse(localStorage.getItem(LS)||'{}'); P = o.p||{}; DAYS = o.d||{}; level = ['B1+','B2','my'].includes(o.l) ? o.l : level; KV = o.kv||{}; if (o.pr) PROF = {...PROF, ...o.pr, tm:o.pr.tm||{}}; MY = Array.isArray(o.my) ? o.my : []; RES = Array.isArray(o.res) ? o.res : []; RES_SEEDED = !!o.rsd; }catch(e){} if (!KV.fs2){ KV.fs = Math.max(16, (KV.fs||21) - 2); KV.fs2 = 1; saveLocal(); } for (let i = 0; i < 7; i++){ const a = 'g:passiv:'+i, b = 'g:passiv-alle:'+(15+i); if (P[a]){ if (!P[b]) P[b] = P[a]; delete P[a]; } } if (!RES_SEEDED){ if (!RES.length) RES = RES_SEED.map(x => ({...x, a:{...x.a}, b:{...x.b}})); RES_SEEDED = true; saveLocal(); } }
 function saveLocal(){ try{ localStorage.setItem(LS, JSON.stringify({p:P,d:DAYS,l:level,kv:KV,pr:PROF,my:MY,res:RES,rsd:RES_SEEDED})); }catch(e){} }
 function setSync(cloud, text){ $('#sync').classList.toggle('cloud', cloud); $('#syncText').textContent = text; }
 function persist(){
@@ -2182,7 +2189,7 @@ function renderKV(){
         <div class="rm">${p.rm.map(([l,t]) => `<div class="rm-line"><span>${l?`<em class="rm-l">${esc(l)}</em> `:''}${rmHTML(t)}</span></div>`).join('')}</div>
       </div></div>`).join('')}</div>`;
   else if (kvSub==='text'){
-    const fs = KV.fs || 21;
+    const fs = KV.fs || 19;
     const paras = text.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
     body = kvEdit || !text.trim() ? `<div class="kv-tool"><button class="ac sv" data-kvmode="read"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1V19c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6.5V20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Fertig: Lesen</button><button class="ac cn" id="kvReset" title="Entwurf wiederherstellen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4.5 11.5 9 16M5 11.5h9a5 5 0 0 1 0 10h-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Entwurf</button></div>
       <p class="hint" style="margin:0 0 10px">Kopiere deinen eigenen Vortrag hier hinein oder passe den Entwurf an. Leere Zeile = neuer Absatz. ${esc(KVD.mine.note)}</p>
@@ -2214,7 +2221,7 @@ function kvTick(){
   let acc = 0, cur = KVD.parts.length-1;
   for (let i=0;i<KVD.parts.length;i++){ acc += KVD.parts[i].sec; if (t < acc){ cur = i; break; } }
   $$('#kvBar .kv-seg').forEach((el,i) => el.classList.toggle('on', i===cur));
-  if ($('#kvNow')) $('#kvNow').innerHTML = t >= tot ? '<b>Zeit ist um.</b>' : `<b>Jetzt: ${cur+1} · ${esc(KVD.parts[cur].title)}</b>`;
+  if ($('#kvNow')) $('#kvNow').innerHTML = t >= tot ? '<b>Zeit ist um.</b>' : ($('#kvNow').closest('.kv-rbar') ? `<b>${cur+1} · ${esc(KVD.parts[cur].title.replace('Strukturankündigung','Struktur').split(' /')[0])}</b>` : `<b>Jetzt: ${cur+1} · ${esc(KVD.parts[cur].title)}</b>`);
   if (t >= tot + 5) kvStop();
 }
 const KV_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor"/></svg>', KV_STOP='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>';
@@ -2418,11 +2425,20 @@ function resTable(list){
   const cell = (r, k) => { const a = r.a ? r.a[k] : null, b = r.b ? r.b[k] : null;
     const st = a==null ? '' : `background:color-mix(in srgb,${col(a)} 18%,transparent);color:color-mix(in srgb,${col(a)} 80%,var(--ink))`;
     return `<td style="${st}">${a==null?'–':Math.round(a)+' %'}<small>B: ${b==null?'–':Math.round(b)+' %'}</small></td>`; };
-  return `<table class="rs-tbl"><tr><th></th>${RK.map(k => `<th style="color:${RC[k]}">${RSH[k].replace('Sprachbaust.','Sprachb.')}</th>`).join('')}</tr>
-    ${list.map(r => `<tr data-res="edit" data-id="${r.id}"><td class="dt">${resD(r.date)}${r.name?`<small>${esc(r.name)}</small>`:''}</td>${RK.map(k => cell(r, k)).join('')}</tr>`).join('')}</table>
-    <p class="hint" style="margin:8px 0 0">Tippe auf eine Zeile, um sie zu bearbeiten.</p>`;
+  return `<table class="rs-tbl"><tr><th></th>${RK.map(k => `<th style="color:${RC[k]}">${RSH[k].replace('Sprachbaust.','Sprachb.')}</th>`).join('')}<th></th></tr>
+    ${list.map(r => `<tr data-res="edit" data-id="${r.id}"><td class="dt">${resD(r.date)}${r.name?`<small>${esc(r.name)}</small>`:''}</td>${RK.map(k => cell(r, k)).join('')}<td class="ed"><span class="rs-pen" aria-label="Bearbeiten">${PEN_SVG}</span></td></tr>`).join('')}</table>
+    <p class="hint" style="margin:8px 0 0">Zum Bearbeiten oder Löschen tippe auf ✎ (oder auf die Zeile).</p>`;
 }
 function resNorm(v){ v = (v||'').trim().replace(/\s+/g,' ').slice(0,40); const m = /^(?:modell\s*-?\s*test|mt)?\s*(\d+)$/i.exec(v); return m ? 'Modelltest ' + (+m[1]) : v; }
+const RMON = ['Jan.','Feb.','März','Apr.','Mai','Juni','Juli','Aug.','Sep.','Okt.','Nov.','Dez.'];
+function resDateSel(iso){ const [y, m, d] = iso.split('-').map(Number), Y = new Date().getFullYear();
+  const opt = (v, l, cur) => `<option value="${v}"${v===cur?' selected':''}>${l}</option>`;
+  const ys = []; for (let i = Math.min(y, Y-1); i <= Math.max(y, Y+1); i++) ys.push(i);
+  return `<select id="rsD" aria-label="Tag">${Array.from({length:31}, (_, i) => opt(i+1, i+1, d)).join('')}</select>
+    <select id="rsM" aria-label="Monat">${RMON.map((l, i) => opt(i+1, l, m)).join('')}</select>
+    <select id="rsY" aria-label="Jahr">${ys.map(v => opt(v, v, y)).join('')}</select>`; }
+function resDateRead(){ const y = +$('#rsY').value, m = +$('#rsM').value, d = Math.min(+$('#rsD').value, new Date(y, m, 0).getDate());
+  return `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`; }
 function resForm(){
   const r = resEdit==='new' ? null : RES.find(x => x.id===resEdit);
   const last = resList().slice(-1)[0];
@@ -2437,7 +2453,9 @@ function resForm(){
   const nextName = r ? r.name||'' : 'Modelltest ' + (Math.max(0, ...resList().map(x => { const m = /(?:modelltest|mt)\s*(\d+)/i.exec(x.name||''); return m ? +m[1] : 0; })) + 1);
   return `<div class="rs-form">
     <div class="rs-fh"><b>${r ? 'Test bearbeiten' : 'Test eintragen'}</b><button class="rs-x" data-res="cancel" aria-label="Schließen">✕</button></div>
-    <div class="rs-row"><label>Datum<input type="date" id="rsDate" value="${iso}"></label><label>Modelltest<input id="rsName" value="${esc(nextName)}" placeholder="z. B. Modelltest 5" maxlength="40"></label></div>
+    <p class="rs-intro">${r ? 'Ändere die Werte und tippe auf „Speichern“.' : 'Bitte trage hier die Ergebnisse deines Modelltests ein – als Prozent oder als Punkte.'}</p>
+    <div class="rs-dt"><span class="rs-l">Datum</span><div class="rs-ds">${resDateSel(iso)}</div></div>
+    <label class="rs-l rs-nm">Modelltest<input id="rsName" value="${esc(nextName)}" placeholder="z. B. Modelltest 5" maxlength="40"></label>
     <div class="rs-seg"><button data-res="mode" data-m="pct" class="${resMode==='pct'?'on':''}">Prozent</button><button data-res="mode" data-m="pts" class="${resMode==='pts'?'on':''}">Punkte</button></div>
     ${RK.map(k => `<div class="rs-skb"><div class="rs-sn"><i style="background:${RC[k]}"></i>${RN[k]}</div><div class="rs-two"><label class="rs-cell"><em>Kurs (A)</em>${inp('a',k)}</label><label class="rs-cell"><em>zu Hause (B)</em>${inp('b',k)}</label></div></div>`).join('')}
     <p class="hint" style="margin:8px 0 0">${resMode==='pct' ? 'Leere Felder kannst du später nachtragen.' : '„von“ wird gemerkt – beim nächsten Test trägst du nur noch die richtigen Antworten ein.'+(r ? ' Leere Felder behalten ihren bisherigen Wert.' : '')}</p>
@@ -2452,7 +2470,7 @@ function resPanel(){
   let body;
   if (resEdit) body = resForm();
   else if (!n) body = `<div class="rs-empty">Trage nach jedem Modelltest deine Ergebnisse ein – dann siehst du hier deinen Verlauf.<button class="rs-save" data-res="new">+ Ersten Test eintragen</button></div>`;
-  else body = `<div class="rs-b3"><button data-res="view" data-v="chart" class="${resView==='chart'?'on':''}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-6 4 3 7-8"/></svg>Diagramm</button><button data-res="view" data-v="table" class="${resView==='table'?'on':''}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M4 14.5h16M10 5v14"/></svg>Tabelle</button><button class="rs-new" data-res="new" aria-label="Test eintragen"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Neu</button></div>
+  else body = `<div class="rs-b3"><button data-res="view" data-v="chart" class="${resView==='chart'?'on':''}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-6 4 3 7-8"/></svg>Diagramm</button><button data-res="view" data-v="table" class="${resView==='table'?'on':''}">${PEN_SVG}Bearbeiten</button><button class="rs-new" data-res="new" aria-label="Neuen Test eintragen"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
     ${resView==='chart' ? `<div class="rs-mini">${RK.map((k, j) => `<div class="rs-mc"><b style="color:${RC[k]}">${RN[k]}</b>${resChart(list, k, j)}</div>`).join('')}</div>
       <div class="rs-leg"><span><i></i>Kurs (A)</span><span><i class="d"></i>zu Hause (B)</span><span><i class="z"></i>bestanden (ab 60 %)</span></div>` : resTable(list)}`;
   return `<div class="panel pf-sec rs">${resEdit ? '' : sub}${body}</div>`;
@@ -2481,7 +2499,7 @@ document.addEventListener('click', e => {
   else if (a==='del'){ if (!resDel){ resDel = true; } else { const r = RES.find(x => x.id===resEdit); if (r){ r.del = 1; r.t = Date.now(); persist(); } resEdit = null; resDel = false; } }
   else if (a==='save'){
     const o = resRead(); if (typeof o === 'string'){ let el = document.querySelector('.rs-err'); if (!el){ el = document.createElement('p'); el.className = 'rs-err'; document.querySelector('.rs-act').before(el); } el.textContent = o; return; }
-    const date = $('#rsDate').value || new Date().toISOString().slice(0,10), name = resNorm($('#rsName').value), now = Date.now();
+    const date = resDateRead(), name = resNorm($('#rsName').value), now = Date.now();
     if (resEdit==='new') RES.push({id:'r'+now.toString(36)+Math.random().toString(36).slice(2,6), date, name, a:o.a, b:o.b, pts:resMode==='pts'?o.pts:null, mode:resMode, t:now, t0:now});
     else { const r = RES.find(x => x.id===resEdit); if (r) Object.assign(r, {date, name, a:o.a, b:o.b, pts:resMode==='pts'?o.pts:null, mode:resMode, t:now}); }
     persist(); resEdit = null; resErr = ''; resView = resView || 'chart';
@@ -2953,7 +2971,7 @@ document.addEventListener('click', e => {
   if (t.dataset.kvsub){ kvSub = t.dataset.kvsub; renderKV(); return; }
   if (t.dataset.kvmode){ kvEdit = t.dataset.kvmode==='edit'; renderKV(); window.scrollTo(0,0); return; }
   if (t.dataset.kvhl!==undefined){ KV.hl = KV.hl===false; KV.__t = Date.now(); persist(); t.setAttribute('aria-pressed', String(KV.hl!==false)); const r = document.querySelector('.kv-read'); if (r) r.classList.toggle('nohl', KV.hl===false); return; }
-  if (t.dataset.kvfs){ KV.fs = Math.min(30, Math.max(16, (KV.fs||21) + 2*(+t.dataset.kvfs))); KV.__t = Date.now(); persist(); const r = document.querySelector('.kv-read'); if (r) r.style.fontSize = KV.fs+'px'; return; }
+  if (t.dataset.kvfs){ KV.fs = Math.min(30, Math.max(16, (KV.fs||19) + 2*(+t.dataset.kvfs))); KV.__t = Date.now(); persist(); const r = document.querySelector('.kv-read'); if (r) r.style.fontSize = KV.fs+'px'; return; }
   if (t.id==='kvReset'){ delete KV[kvKey()]; if (KVD.id==='t1'){ delete KV.text; ['einleitung','struktur','hauptteil','schluss'].forEach(k => delete KV[k]); } KV.__t = Date.now(); kvResult = null; persist(); renderKV(); return; }
   if (t.dataset.bsec!==undefined){ bSection = t.dataset.bsec || null; bStatus = ''; renderBuch(); return; }
   if (t.dataset.bstat!==undefined){ bStatus = t.dataset.bstat; renderBuch(); return; }
