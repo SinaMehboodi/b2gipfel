@@ -163,3 +163,5 @@ Existing tests: m1 (234 words), m2 (190), m3 (147), m4 = Prüfungsexpress Modell
 See `CHANGELOG.md` for the full history (v2.0.0 → today).
 
 - Grammatik (seit 2.18.0): Übersicht nach Bereichen (`CATS` in `renderGram`). Neue Themen-IDs dort einem Bereich zuordnen – sonst landen sie unter „Weitere Themen“.
+
+- Typografie (seit 2.20.0): nur Carlito (`--f-body`, `--f-display`, `--f-word`). Größen nur aus der Skala 13/15/17/19/22/26/30 (32/36/44 für große Zahlen), Stärken nur 400/700. Seitentitel 26, Kachel-/Kartentitel 19.

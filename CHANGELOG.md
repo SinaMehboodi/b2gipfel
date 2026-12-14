@@ -6,6 +6,12 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.20.0 — 2026-12-15 (Build 200)
+- Schrift einheitlich: die ganze App nutzt jetzt nur noch **Carlito** (wie Calibri in den Protokollen) – Geist ist entfernt.
+- Feste Schriftgrößen: 13 · 15 · 17 · 19 · 22 · 26 · 30 px (dazu 32/36/44 nur für große Zahlen); vorher gab es ca. 30 verschiedene Größen. Nur zwei Stärken: normal (400) und fett (700).
+- Titel einheitlich: Seitentitel 26 px, Kachel-/Kartentitel und Bereichsüberschriften 19 px.
+- Kurze Untertitel in Deklination und Profil, damit nichts mehr abgeschnitten wird.
+
 ## 2.19.1 — 2026-12-15 (Build 199)
 - Kurzvortrag › Mein Text: oranger Hinweis oben – „Das ist ein Entwurf. Schreib deinen eigenen Text!“ (bzw. „Das ist dein eigener Text …“) mit Knopf „Bearbeiten“. Der versteckte Knopf unten ist weg.
 - Im Bearbeiten-Modus heißt der Knopf jetzt „Speichern“ (statt „Fertig: Lesen“); speichert sofort und zeigt „Gespeichert ✓“.
