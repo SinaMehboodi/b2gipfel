@@ -6,6 +6,10 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.16.6 — 2026-12-14 (Build 193)
+- Meine Modelltests öffnet jetzt mit der Tabelle (Bearbeiten) – dort sieht man gleich, wie man Werte ändert.
+- Zeile „4 Tests · zuletzt …“ steht jetzt unten statt oben; mehr Platz für die Diagramme.
+
 ## 2.16.5 — 2026-12-14 (Build 192)
 - Profil-Unterseiten: Abstand zwischen Navigationsleiste und erstem Kasten jetzt 12 px – wie überall sonst in der App (vorher 16 px).
 - Meine Modelltests: Die Diagrammhöhe passt sich dem Bildschirm an, damit alle drei Diagramme ohne Scrollen sichtbar sind (auf großen Bildschirmen bleibt die volle Höhe).

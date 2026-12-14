@@ -1081,7 +1081,7 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 
 /* v2.14 – Meine Modelltests (Ergebnisse) im Profil */
 .pf-sec.rs{padding-top:12px}
-#profArea .panel.rs{padding:10px 10px 12px!important}#profArea .panel.rs .rs-sum,#profArea .panel.rs .rs-how,#profArea .panel.rs .rs-leg,#profArea .panel.rs>.rs-tbl{padding-left:6px;padding-right:6px}
+#profArea .panel.rs{padding:10px 10px 12px!important}#profArea .panel.rs>.hint,#profArea .panel.rs .rs-sum,#profArea .panel.rs .rs-how,#profArea .panel.rs .rs-leg,#profArea .panel.rs>.rs-tbl{padding-left:6px;padding-right:6px}
 .rs-head{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:4px 0;text-align:left;color:var(--ink);cursor:pointer;font-family:var(--f-body)}
 .rs-head>span{flex:1;min-width:0;display:flex;flex-direction:column}.rs-head b{font:800 17px var(--f-body)}.rs-head small{font:500 13px var(--f-body);color:var(--muted);margin-top:2px}
 .rs-chev{font-style:normal;flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);font-size:14px}
@@ -1100,6 +1100,7 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 .rs-tbl tr[data-res]{cursor:pointer}
 .rs-tbl td.ed{width:34px;padding:0}.rs-pen{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);color:var(--muted);background:var(--surface)}
 .rs-how{margin:0 0 4px;font:500 13px/1.45 var(--f-body);color:var(--muted)}.rs-how b{color:var(--ink);font-weight:700}
+.rs-foot{margin:8px 0 0!important}
 .rs-intro{margin:6px 0 4px;font:500 14px/1.45 var(--f-body);color:var(--muted)}
 .rs-l{display:flex;flex-direction:column;gap:4px;font:600 12.5px var(--f-body);color:var(--muted);min-width:0}
 .rs-dt{margin-top:10px}.rs-dt .rs-l{margin-bottom:4px}
@@ -1418,7 +1419,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.16.5', APP_BUILD = 192, APP_DATE = '14. Dezember 2026';
+const APP_VERSION = '2.16.6', APP_BUILD = 193, APP_DATE = '14. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2394,7 +2395,7 @@ function updateProfBtn(){
   { const pi = document.getElementById('profIni'); if (PROF.name && PROF.name.trim()) pi.textContent = PROF.name.trim()[0].toUpperCase(); else pi.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4.5 20c1.2-3.6 4-5.3 7.5-5.3s6.3 1.7 7.5 5.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'; }
 }
 /* ===== Meine Modelltests (Ergebnisse) – v2.14 ===== */
-let resOpen = false, resView = 'chart', resEdit = null, resMode = 'pct', resDel = false, resErr = '';
+let resOpen = false, resView = 'table', resEdit = null, resMode = 'pct', resDel = false, resErr = '';
 const RK = ['l','s','h'], RN = {l:'Lesen', s:'Sprachbausteine', h:'Hören'}, RSH = {l:'Lesen', s:'Sprachbaust.', h:'Hören'};
 const RC = {l:'#2f6fd6', s:'#8b5cf6', h:'#0e9aa7'};
 const resList = () => RES.filter(r => !r.del).sort((a, b) => a.date.localeCompare(b.date) || (a.t0||0) - (b.t0||0));
@@ -2468,14 +2469,14 @@ function resForm(){
 }
 function resPanel(){
   const list = resList(), n = list.length, last = list[n-1];
-  const sub = `<p class="hint rs-sum">${n ? `${n} ${n===1?'Test':'Tests'} · zuletzt ${resD(last.date)} · ab 60 % bestanden` : 'Trage deine Ergebnisse ein, um deinen Verlauf zu sehen.'}</p>`;
+  const sub = `<p class="hint rs-sum rs-foot">${n ? `${n} ${n===1?'Test':'Tests'} · zuletzt ${resD(last.date)}${resView==='table' ? ' · ab 60 % bestanden' : ''}` : 'Trage deine Ergebnisse ein, um deinen Verlauf zu sehen.'}</p>`;
   let body;
   if (resEdit) body = resForm();
   else if (!n) body = `<div class="rs-empty">Trage nach jedem Modelltest deine Ergebnisse ein – dann siehst du hier deinen Verlauf.<button class="rs-save" data-res="new">+ Ersten Test eintragen</button></div>`;
   else body = `<div class="rs-b3"><button data-res="view" data-v="chart" class="${resView==='chart'?'on':''}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-6 4 3 7-8"/></svg>Diagramm</button><button data-res="view" data-v="table" class="${resView==='table'?'on':''}">${PEN_SVG}Bearbeiten</button><button class="rs-new" data-res="new" aria-label="Neuen Test eintragen"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
     ${resView==='chart' ? `<div class="rs-mini">${RK.map((k, j) => `<div class="rs-mc"><b style="color:${RC[k]}">${RN[k]}</b>${resChart(list, k, j)}</div>`).join('')}</div>
       <div class="rs-leg"><span><i></i>Kurs (A)</span><span><i class="d"></i>zu Hause (B)</span><span><i class="z"></i>bestanden (ab 60 %)</span></div>` : resTable(list)}`;
-  return `<div class="panel pf-sec rs">${resEdit ? '' : sub}${body}</div>`;
+  return `<div class="panel pf-sec rs">${body}${!resEdit && n ? sub : ''}</div>`;
 }
 function resRead(){
   const num = s => { s = String(s||'').replace(',', '.').replace('%','').trim(); return s==='' ? null : +s; };
@@ -2523,7 +2524,7 @@ const PF_SUBS = {
         'Tagesziel, Übersetzung, Zusatzinfos, Audio'],
   about: ['Über diese App', '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 11v5.5M12 7.8v.2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>', '#6b7280',
         () => `v${APP_VERSION} · Hinweise · Quellen`]};
-function pfOpen(id){ RS_FIT = 0; pfSub = id; resEdit = null; history.pushState({pf:id}, '', '#profil'); renderProfil(); window.scrollTo(0, 0); }
+function pfOpen(id){ RS_FIT = 0; if (id==='res') resView = 'table'; pfSub = id; resEdit = null; history.pushState({pf:id}, '', '#profil'); renderProfil(); window.scrollTo(0, 0); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-pfsub]'); if (b && currentView()==='profil') pfOpen(b.dataset.pfsub); });
 window.addEventListener('popstate', e => { if (currentView()==='profil' && pfSub && !(e.state && e.state.pf)){ pfSub = null; resEdit = null; renderProfil(); } });
 window.addEventListener('hashchange', () => { if (currentView()!=='profil'){ pfNameEd = false; if (pfSub){ pfSub = null; resEdit = null; } } });
