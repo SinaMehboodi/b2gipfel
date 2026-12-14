@@ -1093,7 +1093,7 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 .rs-b3 button.on{background:var(--ink);border-color:var(--ink);color:var(--surface)}
 .rs-b3 .rs-new{padding:0;width:44px;background:#7c5cc4;border-color:#7c5cc4;color:#fff}
 .rs-add{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:#7c5cc4;color:#fff;font:700 22px/1 var(--f-body);cursor:pointer}
-.rs-mini{display:grid;gap:0;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}.rs-mc{padding:8px 12px 0}.rs-mc+.rs-mc{border-top:1px solid var(--line)}.rs-mc:last-child{padding-bottom:6px}.rs-mc b{font:700 14px var(--f-body)}.rs-mc svg{display:block;margin-top:2px}
+.rs-mini{display:grid;gap:0;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}.rs-mc{padding:5px 12px 0}.rs-mc+.rs-mc{border-top:1px solid var(--line)}.rs-mc:last-child{padding-bottom:6px}.rs-mc b{font:700 14px/18px var(--f-body);display:block}.rs-mc svg{margin-top:-4px}.rs-mc svg{display:block;margin-top:2px}
 .rs-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin-top:10px}.rs-leg span{display:inline-flex;align-items:center;gap:6px}.rs-leg i{width:16px;height:0;border-top:2.6px solid var(--ink)}.rs-leg i.d{border-top-style:dashed}.rs-leg i.z{height:8px;border:0;background:color-mix(in srgb,var(--ok) 14%,transparent)}
 .rs-tbl{width:100%;border-collapse:separate;border-spacing:4px;font:700 13px var(--f-body);font-variant-numeric:tabular-nums}.rs-tbl th{font:600 12px var(--f-body);text-align:center}
 .rs-tbl td{text-align:center;border-radius:8px;padding:6px 2px}.rs-tbl td small{display:block;font:600 10.5px var(--f-body);opacity:.92}.rs-tbl td.dt{text-align:left;color:var(--ink)}.rs-tbl td.dt small{font-weight:500;color:var(--muted);opacity:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:80px}
@@ -1418,7 +1418,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.16.2', APP_BUILD = 189, APP_DATE = '14. Dezember 2026';
+const APP_VERSION = '2.16.3', APP_BUILD = 190, APP_DATE = '14. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -1996,6 +1996,7 @@ function renderWrite(){
     return;
   }
   const d = WRITE[wkind];
+  if (kvSub==='timer') kvSub = 'text';
   const SUBS = [['aufgabe','Aufgabe'],['redemittel','Struktur & Redemittel']].concat(d.pannen?[['pannen','Gründe & Lösungen']]:[]).concat([['modell','Modelltext'+(d.models.length>1?'e':'')]]);
   let body = '';
   if (wsub==='aufgabe'){
@@ -2170,7 +2171,7 @@ function renderKV(){
       <div class="g-grid">${KVALL.topics.map((tp,i) => [tp,i]).reverse().map(([tp,i]) => `<button class="g-tile" data-kvtopic="${i}"><span class="src">🎤 ${esc(tp.short.split(':')[0])}</span><h3>${esc((tp.short.split(':')[1]||tp.short).trim())}</h3><span class="sub">${esc(tp.src)}</span><span class="meta"><span>${tp.parts.length} Teile mit Redemitteln</span><span>${tp.model?'mit Beispiel':''}</span></span></button>`).join('')}</div>`;
     return;
   }
-  const SUBS = [['aufgabe','Aufgabe'],['redemittel','Redemittel'],['text','Mein Text'],['timer','⏱ Timer']].concat(KVD.model ? [['beispiel','Beispiel']] : []);
+  const SUBS = [['aufgabe','Aufgabe'],['redemittel','Redemittel'],['text','Mein Text']].concat(KVD.model ? [['beispiel','Beispiel']] : []);
   if (!SUBS.some(x => x[0]===kvSub)) kvSub = 'aufgabe';
   let body = '';
   if (kvSub==='aufgabe') body = `<div class="panel"><div class="src">${esc(KVD.src)}</div><p class="task">${fmt(KVD.task)}</p>
@@ -2401,7 +2402,7 @@ const resD = iso => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso||''); return 
 const resN = v => v==null || v==='' ? null : +v;
 const resFmt = v => v==null ? '–' : (Math.round(v*10)/10).toString().replace('.', ',') + ' %';
 function resChart(list, k, pos){
-  const W = 310, n = list.length, H0 = n > 8 ? 150 : 140, last = pos===2, H = last ? H0 : H0-14, p = {l:36, r:10, t:16, b:20}, w = W-p.l-p.r, h = H0-p.t-p.b;
+  const W = 310, n = list.length, H0 = n > 8 ? 166 : 156, last = pos===2, H = last ? H0 : H0-4, p = {l:36, r:10, t:11, b:20}, w = W-p.l-p.r, h = H0-p.t-p.b;
   const ins = n > 8 ? 10 : 18, x = i => n < 2 ? p.l + w/2 : p.l + ins + i*(w-2*ins)/(n-1), y = v => p.t + h - (v/100)*h;
   const show = i => n <= 6 || i % 2 === (n-1) % 2 || i === n-1;
   let g = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${RN[k]}"><rect x="${p.l}" y="${y(100)}" width="${w}" height="${y(60)-y(100)}" fill="color-mix(in srgb,var(--ok) 10%,transparent)"/>`;
@@ -2467,7 +2468,7 @@ function resForm(){
 }
 function resPanel(){
   const list = resList(), n = list.length, last = list[n-1];
-  const sub = `${n ? '<p class="rs-how">Hier trägst du deine Modelltest-Ergebnisse ein: <b>+</b> für einen neuen Test, <b>✎ Bearbeiten</b> zum Ändern.</p>' : ''}<p class="hint rs-sum">${n ? `${n} ${n===1?'Test':'Tests'} · zuletzt ${resD(last.date)} · ab 60 % bestanden` : 'Trage deine Ergebnisse ein, um deinen Verlauf zu sehen.'}</p>`;
+  const sub = `<p class="hint rs-sum">${n ? `${n} ${n===1?'Test':'Tests'} · zuletzt ${resD(last.date)} · ab 60 % bestanden` : 'Trage deine Ergebnisse ein, um deinen Verlauf zu sehen.'}</p>`;
   let body;
   if (resEdit) body = resForm();
   else if (!n) body = `<div class="rs-empty">Trage nach jedem Modelltest deine Ergebnisse ein – dann siehst du hier deinen Verlauf.<button class="rs-save" data-res="new">+ Ersten Test eintragen</button></div>`;

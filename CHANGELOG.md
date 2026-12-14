@@ -6,6 +6,10 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.16.3 — 2026-12-14 (Build 190)
+- Meine Modelltests: Diagramme höher (y-Achse gestreckt), Titel näher an der Linie darüber, mehr Abstand unter 0 %; Hinweistext oben wieder entfernt.
+- Kurzvortrag: Reiter „Timer“ entfernt – der Timer ist schon in „Mein Text“.
+
 ## 2.16.2 — 2026-12-14 (Build 189)
 - Meine Modelltests: kurzer Hinweis ganz oben – „Hier trägst du deine Modelltest-Ergebnisse ein: + für einen neuen Test, ✎ Bearbeiten zum Ändern.“
 
