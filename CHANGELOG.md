@@ -6,6 +6,10 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.20.2 — 2026-12-15 (Build 202)
+- Zurückgenommen: Die Reiter merken sich die letzte Stelle nicht mehr (2.20.1).
+- Modelltests starten jetzt immer bei der Übersicht, wenn man den Bereich verlassen hat (vorher öffnete sich z. B. direkt wieder „Modelltest 4 › Hören“). Nach einer Lernrunde aus dem Modelltest kommt man weiterhin an dieselbe Stelle zurück.
+
 ## 2.20.1 — 2026-12-15 (Build 201)
 - Untere Leiste merkt sich, wo du warst: Wechselst du z. B. von Prüfung › Modelltest 4 › Hören zu Grammatik und tippst dann wieder auf „Prüfung“, kommst du genau dorthin zurück – an dieselbe Scroll-Stelle. Gilt für alle Reiter. Ein zweites Tippen auf den aktiven Reiter führt zur Übersicht.
 

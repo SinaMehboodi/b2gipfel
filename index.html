@@ -1426,7 +1426,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.20.1', APP_BUILD = 201, APP_DATE = '15. Dezember 2026';
+const APP_VERSION = '2.20.2', APP_BUILD = 202, APP_DATE = '15. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2340,13 +2340,6 @@ function renderBuch(){
 /* ---------- routing ---------- */
 const VIEWS = ['wortschatz','lernen','buch','grammatik','schreiben','kurzvortrag','pruefung','profil','modell'];
 function currentView(){ const h = location.hash.replace('#',''); return VIEWS.includes(h) ? h : 'wortschatz'; }
-const TAB_OF = v => ['schreiben','kurzvortrag','modell','pruefung'].includes(v) ? 'pruefung' : v;
-const tabLast = {}, scrollMem = {}; let tabRestore = false;
-addEventListener('scroll', () => { if (!tabRestore) scrollMem[currentView()] = scrollY; }, {passive:true});
-document.addEventListener('click', e => { const a = e.target.closest('.bottomnav a, nav.tabs a'); if (!a) return;
-  const tab = a.dataset.nav, cur = TAB_OF(currentView()); if (!tab || tab===cur) return;
-  tabRestore = true; const to = tabLast[tab];
-  if (to && to!==tab){ e.preventDefault(); location.hash = '#'+to; } }, true);
 function route(){
   let v = currentView();
   if (v==='lernen' && !S) { v='wortschatz'; history.replaceState(null,'','#wortschatz'); }
@@ -2360,13 +2353,12 @@ function route(){
   if (v==='kurzvortrag') renderKV();
   if (v==='buch') renderBuch();
   if (v==='profil') renderProfil();
+  if (v!=='modell' && v!=='lernen') mtPath = {t:null, s:null, p:null};
   if (v==='modell') renderMT();
   if (v!=='kurzvortrag') kvStop();
   document.body.classList.toggle('studying', v==='lernen');
   renderDock();
-  if (v!=='lernen' && v!=='profil') tabLast[TAB_OF(v)] = v;
-  if (tabRestore){ const y = scrollMem[v] || 0; window.scrollTo(0, y); requestAnimationFrame(() => { window.scrollTo(0, y); tabRestore = false; }); }
-  else window.scrollTo(0,0);
+  window.scrollTo(0,0);
 }
 function renderAll(){ const v = currentView(); if (v==='grammatik') renderGram(); if (v==='wortschatz') renderOverview(); if (v==='lernen' && S) renderCard(); if (v==='profil') renderProfil(); if (v==='modell') renderMT(); updateProfBtn(); }
 function fillLessonSelect(){
