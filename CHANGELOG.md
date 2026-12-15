@@ -6,6 +6,11 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.24.0 — 2026-12-15 (Build 206)
+- Runder Knopf in der Mitte: Haus-Symbol (Home · Heute) im Linienstil der Leiste.
+- Navigation: „Linie B2“ heißt jetzt kurz **Buch**.
+- „Heute“: Countdown-Karte bis zur B2-Prüfung (Tage, Datum, Wochen, Fortschrittsbalken). Standardtermin 6. März 2027, in den Einstellungen änderbar.
+
 ## 2.23.0 — 2026-12-15 (Build 205)
 - Schlanke Kopfzeile: nur Logo, Name und Profil; Untertitel und Hell/Dunkel-Knopf entfernt.
 - Einstellungen → **Darstellung**: Hell · Dunkel · Automatisch (folgt dem Gerät).

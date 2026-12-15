@@ -1163,6 +1163,11 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 .ht .li{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;background:none;text-align:left;cursor:pointer;color:var(--ink);text-decoration:none}
 .ht .li+.li{border-top:1px solid var(--line)}.ht .li i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;flex:none}.ht .li i svg{width:20px;height:20px}
 .ht .li span{flex:1;min-width:0}.ht .li b{display:block;font:700 17px/1.3 var(--f-body)}.ht .li small{display:block;color:var(--muted);font-size:13px}.ht .li>svg{width:16px;height:16px;flex:none;color:var(--muted)}
+.ht-cd{display:flex;align-items:center;gap:14px;padding:14px 16px;margin-bottom:12px;border-radius:22px;color:#fff;background:linear-gradient(135deg,#2c3e8f,#6a3fb5 60%,#b5458f);box-shadow:0 10px 24px -14px rgba(80,50,160,.8)}
+.ht-cd .cd-n{flex:none;width:76px;height:76px;border-radius:20px;background:rgba(255,255,255,.16);display:grid;place-content:center;text-align:center;line-height:1}
+.ht-cd .cd-n b{font:700 32px var(--f-body)}.ht-cd .cd-n small{font:700 13px var(--f-body);opacity:.85;margin-top:2px}
+.ht-cd .cd-t{flex:1;min-width:0}.ht-cd .cd-t b{display:block;font:700 19px/1.2 var(--f-body)}.ht-cd .cd-t span{display:block;font-size:15px;opacity:.85;margin-top:2px}
+.ht-cd .cd-bar{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.22);margin-top:10px;overflow:hidden}.ht-cd .cd-bar i{display:block;height:100%;border-radius:3px;background:#fff}
 .ht-ob .ob-t{font:700 19px var(--f-body);color:var(--ink)}.ht-ob p{margin:4px 0 10px;color:var(--muted);font-size:15px}
 .ht-ob input{width:100%;box-sizing:border-box;min-height:46px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font:400 17px var(--f-body);background:var(--surface-2);color:var(--ink)}
 .ht-ob .ob-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}.ht-ob .ob-g button{min-height:40px;border-radius:12px;border:1.5px solid var(--line);background:none;color:var(--ink);font:700 15px var(--f-body)}
@@ -1206,7 +1211,7 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 </div>
   <nav class="tabs" aria-label="Bereiche">
     <a href="#wortschatz" data-nav="wortschatz">Wortschatz</a>
-    <a href="#buch" data-nav="buch">Linie B2</a>
+    <a href="#buch" data-nav="buch">Buch</a>
     <a href="#grammatik" data-nav="grammatik">Grammatik</a>
     <a href="#schreiben" data-nav="schreiben">Schreiben</a>
     <a href="#kurzvortrag" data-nav="kurzvortrag">Kurzvortrag</a>
@@ -1330,8 +1335,8 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 
 <nav class="bottomnav" aria-label="Hauptnavigation">
   <a href="#wortschatz" data-nav="wortschatz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg><span>Wortschatz</span></a>
-  <a href="#buch" data-nav="buch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg><span>Linie B2</span></a>
-  <a class="fab" id="fabHeute" href="#heute" data-nav="heute" aria-label="Heute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></a>
+  <a href="#buch" data-nav="buch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg><span>Buch</span></a>
+  <a class="fab" id="fabHeute" href="#heute" data-nav="heute" aria-label="Home · Heute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></a>
   <a href="#grammatik" data-nav="grammatik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>Grammatik</span></a>
   <a href="#pruefung" data-nav="pruefung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>Prüfung</span></a>
 </nav>
@@ -1457,7 +1462,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.23.0', APP_BUILD = 205, APP_DATE = '15. Dezember 2026';
+const APP_VERSION = '2.24.0', APP_BUILD = 206, APP_DATE = '15. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2469,7 +2474,7 @@ const HT_IC = {
   flame:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>'};
 const htI = (n, w=20) => `<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${HT_IC[n]}</svg>`;
 function htSrc(){ return CARDS; }
-function exDateSel(){ const Y = new Date().getFullYear(), [y, m, d] = (PROF.exam||'').split('-').map(Number);
+function exDateSel(){ const Y = new Date().getFullYear(), [y, m, d] = (exDate()||'').split('-').map(Number);
   const opt = (v, l, cur) => `<option value="${v}"${v===cur?' selected':''}>${l}</option>`;
   return `<select id="exD" aria-label="Tag"><option value="">Tag</option>${Array.from({length:31}, (_, i) => opt(i+1, i+1, d)).join('')}</select>
     <select id="exM" aria-label="Monat"><option value="">Monat</option>${RMON.map((l, i) => opt(i+1, l, m)).join('')}</select>
@@ -2477,8 +2482,10 @@ function exDateSel(){ const Y = new Date().getFullYear(), [y, m, d] = (PROF.exam
 document.addEventListener('change', e => { if (!['exD','exM','exY'].includes(e.target.id)) return;
   const d = +$('#exD').value, m = +$('#exM').value, y = +$('#exY').value; if (!(d && m && y)) return;
   PROF.exam = `${y}-${String(m).padStart(2,'0')}-${String(Math.min(d, new Date(y, m, 0).getDate())).padStart(2,'0')}`; PROF.t = Date.now(); persist(); toast('Prüfungstermin gespeichert ✓'); renderProfil(); });
-document.addEventListener('click', e => { if (e.target.closest('#exClear')){ delete PROF.exam; PROF.t = Date.now(); persist(); renderProfil(); } });
-function exDays(){ if (!PROF.exam) return null; const d = Math.ceil((new Date(PROF.exam+'T00:00') - new Date(dkey(new Date())+'T00:00'))/864e5); return d >= 0 ? d : null; }
+document.addEventListener('click', e => { if (e.target.closest('#exClear')){ PROF.exam = ''; PROF.t = Date.now(); persist(); renderProfil(); } });
+const EXAM_DEF = '2027-03-06';
+const exDate = () => PROF.exam===undefined ? EXAM_DEF : PROF.exam;
+function exDays(){ if (!exDate()) return null; const d = Math.ceil((new Date(exDate()+'T00:00') - new Date(dkey(new Date())+'T00:00'))/864e5); return d >= 0 ? d : null; }
 function renderPrHead(){ const m = $('#prM'), r = $('#prRes'); const d = exDays();
   if (m) m.textContent = d===null ? 'Modelltest-Wortschatz, Schreiben und Sprechen für die B2-Prüfung' : d===0 ? 'Heute ist Prüfung – viel Erfolg!' : `Noch ${d} ${d===1?'Tag':'Tage'} bis zur Prüfung`;
   if (r){ const l = resList(); r.textContent = l.length ? `${l.length} ${l.length===1?'Test':'Tests'} · zuletzt ${resD(l[l.length-1].date)}` : 'Punkte eintragen und Fortschritt sehen'; } }
@@ -2488,7 +2495,13 @@ function renderHeute(){
   const now = new Date(), name = (PROF.name||'').trim();
   const WD = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'], MO = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
   let sub = `${WD[now.getDay()]}, ${now.getDate()}. ${MO[now.getMonth()]}`;
-  if (PROF.exam){ const d = Math.ceil((new Date(PROF.exam+'T00:00') - new Date(dkey(now)+'T00:00'))/864e5); if (d >= 0) sub += d===0 ? ' · heute ist Prüfung – viel Erfolg!' : ` · Prüfung in ${d} ${d===1?'Tag':'Tagen'}`; }
+  const xd = exDays(), xs = exDate();
+  let cd = '';
+  if (xd !== null){ const xD = new Date(xs+'T00:00'), wk = Math.floor(xd/7), rd = xd%7;
+    const pr = Math.max(0, Math.min(100, (1 - xd/120)*100));
+    cd = `<div class="ht-cd"><div class="cd-n"><b>${xd}</b><small>${xd===1?'Tag':'Tage'}</small></div>
+      <div class="cd-t"><b>${xd===0 ? 'Heute ist Prüfung – viel Erfolg! 🍀' : 'bis zur B2-Prüfung'}</b><span>${WD[xD.getDay()].slice(0,2)}, ${xD.getDate()}. ${MO[xD.getMonth()]} ${xD.getFullYear()}</span>${xd>=7 ? `<span>noch ${wk} ${wk===1?'Woche':'Wochen'}${rd ? ' und '+rd+(rd===1?' Tag':' Tage') : ''}</span>` : ''}
+      <i class="cd-bar"><i style="width:${pr.toFixed(1)}%"></i></i></div></div>`; }
   const sec = PROF.tm[todayKey()]||0, g = goalSec(), pct = Math.min(100, sec/g*100), min = Math.floor(sec/60);
   const sk = streakInfo().cur, ws = weekStart(now);
   const week = ['Mo','Di','Mi','Do','Fr','Sa','So'].map((l, i) => { const d = new Date(ws); d.setDate(ws.getDate()+i); const v = PROF.tm[dkey(d)]||0;
@@ -2510,7 +2523,7 @@ function renderHeute(){
       <div class="ob-g">${[10,20,30,45].map(m => `<button data-obg="${m}" class="${PROF.goal===m?'on':''}">${m} Min</button>`).join('')}</div>
       <div class="ob-a"><button class="btn" data-ob="skip">Später</button><button class="btn primary" data-ob="ok">Los geht’s</button></div></div>` : '';
   el.innerHTML = `<div class="ht">${ob}
-    <h1>${name ? 'Hallo '+esc(name)+'!' : 'Hallo!'}</h1><p class="sub">${sub}</p>
+    <h1>${name ? 'Hallo '+esc(name)+'!' : 'Hallo!'}</h1><p class="sub">${sub}</p>${cd}
     <div class="card"><div class="row">
       <div class="ring" style="background:conic-gradient(var(--accent) ${pct.toFixed(1)}%,var(--line) 0)"><div><span><b>${min}</b><br><small>/${PROF.goal} Min</small></span></div></div>
       <div class="st" style="flex:1;min-width:0"><b>${head}</b><span>${sk ? htI('flame',15)+' '+sk+(sk===1?' Tag':' Tage')+' in Folge' : 'Tagesziel: '+PROF.goal+' Minuten'}</span><div class="week">${week}</div></div></div>
@@ -2734,7 +2747,7 @@ function renderProfil0(){
     <div class="panel pf-sec"><p class="hint" style="margin:0">Gezählt wird nur echtes Lernen: Karteikarten üben, ein Grammatik-Thema, eine Schreib-Aufgabe oder dein Kurzvortrag. Menüs und Übersichten zählen nicht, Pausen über 1,5 Minuten auch nicht. Alles bleibt nur auf deinem Gerät.</p></div>
 ` : ''}
     ${pfSub==='set' ? `    <div class="panel pf-sec"><div class="lbl">Darstellung</div><div class="pf-langs">${[['light','<span class="tr-flag"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f5b52e"/><circle cx="12" cy="12" r="4" fill="#fff"/></svg></span>','Hell'],['dark','<span class="tr-flag"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#4c52b8"/><path d="M15.5 14.5a5 5 0 0 1-6-6 5 5 0 1 0 6 6z" fill="#fff"/></svg></span>','Dunkel'],['auto','<span class="tr-flag"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#8a8a99"/><path d="M12 6a6 6 0 0 1 0 12z" fill="#fff"/><circle cx="12" cy="12" r="6" fill="none" stroke="#fff" stroke-width="1.6"/></svg></span>','Automatisch']].map(([k,i,l]) => `<button data-thm="${k}" class="${thmCur()===k?'on':''}">${i}${l}</button>`).join('')}</div></div>
-    <div class="panel pf-sec"><div class="lbl">Prüfungstermin</div><p class="hint" style="margin:0 0 8px">Für den Countdown auf „Heute“.</p><div class="rs-ds">${exDateSel()}</div>${PROF.exam ? '<button class="btn" id="exClear" style="margin-top:10px">Termin entfernen</button>' : ''}</div>
+    <div class="panel pf-sec"><div class="lbl">Prüfungstermin</div><p class="hint" style="margin:0 0 8px">Für den Countdown auf „Heute“.</p><div class="rs-ds">${exDateSel()}</div>${exDate() ? '<button class="btn" id="exClear" style="margin-top:10px">Termin entfernen</button>' : ''}</div>
     <div class="panel pf-sec"><div class="lbl">Tagesziel</div>
       <p style="margin:6px 0 0">Wie viele Minuten möchtest du jeden Tag lernen? (mindestens 10)</p>
       <div class="pf-goals">${presets.map(m => `<button data-goal="${m}" class="${PROF.goal===m?'on':''}">${m} Min</button>`).join('')}
@@ -3436,7 +3449,7 @@ function crumbs(){
 }
 new MutationObserver(() => { crumbs(); clearTimeout(decoLabels.t); decoLabels.t = setTimeout(() => decoLabels(), 0); }).observe(document.body, {childList:true, subtree:true});
 setTimeout(() => { crumbs(); decoLabels(); }, 0);
-const NAV_LBL = {wortschatz:'Wortschatz', liste:'Wortschatz', lernen:'Lernen', buch:'Linie B2', grammatik:'Grammatik', pruefung:'Prüfung', schreiben:'Schreiben', kurzvortrag:'Kurzvortrag', modell:'Modelltests'};
+const NAV_LBL = {wortschatz:'Wortschatz', liste:'Wortschatz', lernen:'Lernen', buch:'Buch', grammatik:'Grammatik', pruefung:'Prüfung', schreiben:'Schreiben', kurzvortrag:'Kurzvortrag', modell:'Modelltests'};
 let pfFrom = 'Wortschatz';
 window.addEventListener('hashchange', e => { const o = (e.oldURL.split('#')[1]||'wortschatz').split('/')[0]; if (location.hash.startsWith('#profil') && NAV_LBL[o]) pfFrom = NAV_LBL[o]; setTimeout(() => { const u = document.querySelector('#profArea .cr-up'); if (u) u.textContent = pfSub ? 'Profil' : pfFrom; }, 0); });
 new MutationObserver(() => { const u = document.querySelector('#profArea .cr-up'), want = pfSub ? 'Profil' : pfFrom; if (u && u.textContent!==want) u.textContent = want; }).observe(document.getElementById('profArea'), {childList:true, subtree:true});
