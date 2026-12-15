@@ -449,6 +449,8 @@ button.ac.ic{width:32px;height:32px;padding:0!important}
 .soon-page h2{font-size:30px;margin-bottom:10px}
 .soon-page p{color:var(--muted)}
 .theme-btn{margin-left:0}
+.theme-btn[hidden]{display:none!important}
+@media (hover:none){.kbd-only,.navrow .keys{display:none!important}}
 .prof-btn{flex-shrink:0;position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;text-decoration:none;color:var(--ink)}
 .prof-btn .ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p,0)*1%),var(--line) 0)}
 .prof-btn .ini{position:relative;width:32px;height:32px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font:700 17px var(--f-body)}
@@ -1161,6 +1163,11 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 .ht .li{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;background:none;text-align:left;cursor:pointer;color:var(--ink);text-decoration:none}
 .ht .li+.li{border-top:1px solid var(--line)}.ht .li i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;flex:none}.ht .li i svg{width:20px;height:20px}
 .ht .li span{flex:1;min-width:0}.ht .li b{display:block;font:700 17px/1.3 var(--f-body)}.ht .li small{display:block;color:var(--muted);font-size:13px}.ht .li>svg{width:16px;height:16px;flex:none;color:var(--muted)}
+.ht-ob .ob-t{font:700 19px var(--f-body);color:var(--ink)}.ht-ob p{margin:4px 0 10px;color:var(--muted);font-size:15px}
+.ht-ob input{width:100%;box-sizing:border-box;min-height:46px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font:400 17px var(--f-body);background:var(--surface-2);color:var(--ink)}
+.ht-ob .ob-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}.ht-ob .ob-g button{min-height:40px;border-radius:12px;border:1.5px solid var(--line);background:none;color:var(--ink);font:700 15px var(--f-body)}
+.ht-ob .ob-g button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.ht-ob .ob-a{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
 .gr-h{display:flex;align-items:center;gap:8px;margin:18px 2px 8px;font:700 19px var(--f-body);color:var(--ink)}.gr-h i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}.gr-h i svg{width:15px;height:15px}
 .gr-g{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;overflow:hidden}
 .gr-r{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;border:0;background:none;text-align:left;cursor:pointer;color:var(--ink)}.gr-r+.gr-r{border-top:1px solid var(--line)}.gr-r span{flex:1;min-width:0}.gr-r b{display:block;font:700 17px/1.3 var(--f-body)}.gr-r small{display:block;margin-top:2px;font:400 15px var(--f-body);color:var(--muted)}.gr-r svg{width:16px;height:16px;flex:none;color:var(--muted)}
@@ -1186,7 +1193,7 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#heute" style="text-decoration:none;color:inherit"><svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"> <defs> <linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#10b981"/><stop offset=".55" stop-color="#059669"/><stop offset="1" stop-color="#0d9488"/> </linearGradient> <linearGradient id="lgm" x1="0" y1="0" x2="0" y2="1"> <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d1fae5"/> </linearGradient> </defs> <rect width="512" height="512" rx="116" fill="url(#lgbg)"/> <circle cx="150" cy="150" r="38" fill="#fde68a" opacity=".9"/> <path d="M60 410 L190 220 L240 285 L300 160 L452 410 Z" fill="url(#lgm)"/> <path d="M300 160 L338 222 L318 214 L300 236 L282 212 L262 222 Z" fill="#059669" opacity=".18"/> <path d="M300 160 V78" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/> <path d="M306 80 L378 100 L306 122 Z" fill="#f59e0b"/> <path d="M60 410 H452" stroke="#ffffff" stroke-width="0"/> </svg><span class="bname">B2-Gipfel<small>Wortschatz · Grammatik · Prüfung</small></span></a>
+  <a class="brand" href="#heute" style="text-decoration:none;color:inherit"><svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"> <defs> <linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#10b981"/><stop offset=".55" stop-color="#059669"/><stop offset="1" stop-color="#0d9488"/> </linearGradient> <linearGradient id="lgm" x1="0" y1="0" x2="0" y2="1"> <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d1fae5"/> </linearGradient> </defs> <rect width="512" height="512" rx="116" fill="url(#lgbg)"/> <circle cx="150" cy="150" r="38" fill="#fde68a" opacity=".9"/> <path d="M60 410 L190 220 L240 285 L300 160 L452 410 Z" fill="url(#lgm)"/> <path d="M300 160 L338 222 L318 214 L300 236 L282 212 L262 222 Z" fill="#059669" opacity=".18"/> <path d="M300 160 V78" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/> <path d="M306 80 L378 100 L306 122 Z" fill="#f59e0b"/> <path d="M60 410 H452" stroke="#ffffff" stroke-width="0"/> </svg><span class="bname">B2-Gipfel</span></a>
   <div id="aud" hidden>
   <audio id="audEl" preload="metadata"></audio>
   <button id="audBack" aria-label="10 Sekunden zurück">↺10</button>
@@ -1205,7 +1212,7 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
     <a href="#kurzvortrag" data-nav="kurzvortrag">Kurzvortrag</a>
   </nav>
   <a class="prof-btn" id="profBtn" href="#profil" aria-label="Profil" title="Profil"><span class="ring"></span><span class="ini" id="profIni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4.5 20c1.2-3.6 4-5.3 7.5-5.3s6.3 1.7 7.5 5.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a>
-  <button class="theme-btn" id="themeBtn" type="button" aria-label="Hell / Dunkel umschalten" title="Hell / Dunkel"><span class="t-sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="t-moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z" fill="currentColor"/></svg></span></button>
+  <button class="theme-btn" id="themeBtn" type="button" hidden aria-label="Hell / Dunkel umschalten" title="Hell / Dunkel"><span class="t-sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="t-moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z" fill="currentColor"/></svg></span></button>
   <div class="sync" id="sync" title="Speicherort deines Lernstands"><i></i><span id="syncText">Auf diesem Gerät</span></div>
 </div></header>
 
@@ -1268,7 +1275,7 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
           <div class="face back" id="faceBack"></div>
         </div>
       </div>
-      <button class="btn primary flipbtn" id="flipBtn">Umdrehen <span style="opacity:.7;font-weight:400">(Leertaste)</span></button>
+      <button class="btn primary flipbtn" id="flipBtn">Umdrehen <span class="kbd-only" style="opacity:.7;font-weight:400">(Leertaste)</span></button>
       <div class="answer" id="answer" hidden>
         <button data-s="x" style="--c:var(--bad);--cb:var(--bad-bg)"><span class="emo">😕</span> Weiß ich nicht<small class="ivl" id="ivlx"></small><kbd>1</kbd></button>
         <button data-s="u" style="--c:var(--mid);--cb:var(--mid-bg)"><span class="emo">🤔</span> Unsicher<small class="ivl" id="ivlu"></small><kbd>2</kbd></button>
@@ -1304,11 +1311,12 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
   <section class="view" id="v-profil"><div id="profArea"></div></section>
   <section class="view" id="v-heute"><div id="heuteArea"></div></section>
   <section class="view" id="v-pruefung">
-    <div class="mt-ws page-box"><div class="wsh"><h2 class="wsh-t">Prüfungsvorbereitung</h2><div class="wsh-m">Modelltest-Wortschatz, Schreiben und Sprechen für die B2-Prüfung</div></div></div>
+    <div class="mt-ws page-box"><div class="wsh"><h2 class="wsh-t">Prüfungsvorbereitung</h2><div class="wsh-m" id="prM">Modelltest-Wortschatz, Schreiben und Sprechen für die B2-Prüfung</div></div></div>
     <div class="g-grid">
       <a class="g-tile hub" href="#schreiben"><span class="src">✉️ E-Mail · Forumsbeitrag</span><h3>Schreiben</h3><span class="sub">Struktur, Redemittel, Modelltexte und Lückentext</span></a>
       <a class="g-tile hub" href="#kurzvortrag"><span class="src">🎤 Mündliche Prüfung · 2 Minuten</span><h3>Kurzvortrag</h3><span class="sub">Struktur mit Zeiten, Redemittel, Beispiel, mein Vortrag und Timer</span></a>
       <a class="g-tile hub" href="#modell"><span class="src">📝 Wortschatz · B1–B2</span><h3>Modelltests</h3><span class="sub">Wichtige Wörter aus jedem Modelltest – pro Test, Prüfungsteil und Teil</span></a>
+      <a class="g-tile hub" href="#profil" data-pfgo="res"><span class="src">📈 Ergebnisse · Verlauf</span><h3>Meine Modelltests</h3><span class="sub" id="prRes">Punkte eintragen und Fortschritt sehen</span></a>
     </div>
   </section>
   <section class="view" id="v-modell"><div id="mtArea"></div></section>
@@ -1449,7 +1457,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.22.0', APP_BUILD = 204, APP_DATE = '15. Dezember 2026';
+const APP_VERSION = '2.23.0', APP_BUILD = 205, APP_DATE = '15. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2376,6 +2384,7 @@ function route(){
   if (v==='kurzvortrag') renderKV();
   if (v==='buch') renderBuch();
   if (v==='profil') renderProfil();
+  if (v==='pruefung') renderPrHead();
   if (v!=='modell' && v!=='lernen') mtPath = {t:null, s:null, p:null};
   if (v==='modell') renderMT();
   if (v==='heute') renderHeute();
@@ -2469,6 +2478,11 @@ document.addEventListener('change', e => { if (!['exD','exM','exY'].includes(e.t
   const d = +$('#exD').value, m = +$('#exM').value, y = +$('#exY').value; if (!(d && m && y)) return;
   PROF.exam = `${y}-${String(m).padStart(2,'0')}-${String(Math.min(d, new Date(y, m, 0).getDate())).padStart(2,'0')}`; PROF.t = Date.now(); persist(); toast('Prüfungstermin gespeichert ✓'); renderProfil(); });
 document.addEventListener('click', e => { if (e.target.closest('#exClear')){ delete PROF.exam; PROF.t = Date.now(); persist(); renderProfil(); } });
+function exDays(){ if (!PROF.exam) return null; const d = Math.ceil((new Date(PROF.exam+'T00:00') - new Date(dkey(new Date())+'T00:00'))/864e5); return d >= 0 ? d : null; }
+function renderPrHead(){ const m = $('#prM'), r = $('#prRes'); const d = exDays();
+  if (m) m.textContent = d===null ? 'Modelltest-Wortschatz, Schreiben und Sprechen für die B2-Prüfung' : d===0 ? 'Heute ist Prüfung – viel Erfolg!' : `Noch ${d} ${d===1?'Tag':'Tage'} bis zur Prüfung`;
+  if (r){ const l = resList(); r.textContent = l.length ? `${l.length} ${l.length===1?'Test':'Tests'} · zuletzt ${resD(l[l.length-1].date)}` : 'Punkte eintragen und Fortschritt sehen'; } }
+document.addEventListener('click', e => { const a = e.target.closest('[data-pfgo]'); if (!a) return; e.preventDefault(); const id = a.dataset.pfgo; location.hash = '#profil'; setTimeout(() => pfOpen(id), 0); });
 function renderHeute(){
   const el = $('#heuteArea'); if (!el) return;
   const now = new Date(), name = (PROF.name||'').trim();
@@ -2491,7 +2505,11 @@ function renderHeute(){
   if (g1) items.push(`<button class="li" data-ht="gram"><i style="background:#3b82c4">${htI('gram')}</i><span><b>${fmt(g1.title)}</b><small>Grammatik · ${esc(g1.src||'')}</small></span>${CHEV_R}</button>`);
   if (kv) items.push(`<button class="li" data-ht="kv"><i style="background:#d6336c">${htI('mic')}</i><span><b>${esc(kv.short||kv.title)}</b><small>Kurzvortrag · mein Text und Timer</small></span>${CHEV_R}</button>`);
   if (bk) items.push(`<a class="li" href="#buch"><i style="background:#c8702a">${htI('book')}</i><span><b>Linie B2 · Kapitel ${bk.num||''}</b><small>${esc(bk.title||'')} · ${(bk.cards||[]).length} Wörter</small></span>${CHEV_R}</a>`);
-  el.innerHTML = `<div class="ht">
+  const ob = !PROF.name && !PROF.ob ? `<div class="card ht-ob"><b class="ob-t">Willkommen bei B2-Gipfel 👋</b><p>Wie heißt du, und wie viel Zeit willst du täglich lernen?</p>
+      <input id="obName" type="text" maxlength="24" placeholder="Dein Name" autocomplete="given-name">
+      <div class="ob-g">${[10,20,30,45].map(m => `<button data-obg="${m}" class="${PROF.goal===m?'on':''}">${m} Min</button>`).join('')}</div>
+      <div class="ob-a"><button class="btn" data-ob="skip">Später</button><button class="btn primary" data-ob="ok">Los geht’s</button></div></div>` : '';
+  el.innerHTML = `<div class="ht">${ob}
     <h1>${name ? 'Hallo '+esc(name)+'!' : 'Hallo!'}</h1><p class="sub">${sub}</p>
     <div class="card"><div class="row">
       <div class="ring" style="background:conic-gradient(var(--accent) ${pct.toFixed(1)}%,var(--line) 0)"><div><span><b>${min}</b><br><small>/${PROF.goal} Min</small></span></div></div>
@@ -2501,6 +2519,12 @@ function renderHeute(){
     ${items.length ? `<div class="lbl">Neu im Unterricht</div><div class="list">${items.join('')}</div>` : ''}
   </div>`;
 }
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-obg]'); if (g){ PROF.goal = +g.dataset.obg; document.querySelectorAll('[data-obg]').forEach(x => x.classList.toggle('on', x===g)); return; }
+  const o = e.target.closest('[data-ob]'); if (!o) return;
+  if (o.dataset.ob==='ok'){ const n = ($('#obName').value||'').trim(); if (n) PROF.name = n; }
+  PROF.ob = 1; PROF.t = Date.now(); persist(); updateProfBtn(); renderHeute();
+});
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-ht]'); if (!t || currentView()!=='heute') return;
   const a = t.dataset.ht, src = htSrc();
@@ -2709,7 +2733,8 @@ function renderProfil0(){
     <div class="panel pf-sec"><div class="lbl">Letzte 8 Wochen (Minuten)</div>${chart(last8, 0)}</div>
     <div class="panel pf-sec"><p class="hint" style="margin:0">Gezählt wird nur echtes Lernen: Karteikarten üben, ein Grammatik-Thema, eine Schreib-Aufgabe oder dein Kurzvortrag. Menüs und Übersichten zählen nicht, Pausen über 1,5 Minuten auch nicht. Alles bleibt nur auf deinem Gerät.</p></div>
 ` : ''}
-    ${pfSub==='set' ? `    <div class="panel pf-sec"><div class="lbl">Prüfungstermin</div><p class="hint" style="margin:0 0 8px">Für den Countdown auf „Heute“.</p><div class="rs-ds">${exDateSel()}</div>${PROF.exam ? '<button class="btn" id="exClear" style="margin-top:10px">Termin entfernen</button>' : ''}</div>
+    ${pfSub==='set' ? `    <div class="panel pf-sec"><div class="lbl">Darstellung</div><div class="pf-langs">${[['light','<span class="tr-flag"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f5b52e"/><circle cx="12" cy="12" r="4" fill="#fff"/></svg></span>','Hell'],['dark','<span class="tr-flag"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#4c52b8"/><path d="M15.5 14.5a5 5 0 0 1-6-6 5 5 0 1 0 6 6z" fill="#fff"/></svg></span>','Dunkel'],['auto','<span class="tr-flag"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#8a8a99"/><path d="M12 6a6 6 0 0 1 0 12z" fill="#fff"/><circle cx="12" cy="12" r="6" fill="none" stroke="#fff" stroke-width="1.6"/></svg></span>','Automatisch']].map(([k,i,l]) => `<button data-thm="${k}" class="${thmCur()===k?'on':''}">${i}${l}</button>`).join('')}</div></div>
+    <div class="panel pf-sec"><div class="lbl">Prüfungstermin</div><p class="hint" style="margin:0 0 8px">Für den Countdown auf „Heute“.</p><div class="rs-ds">${exDateSel()}</div>${PROF.exam ? '<button class="btn" id="exClear" style="margin-top:10px">Termin entfernen</button>' : ''}</div>
     <div class="panel pf-sec"><div class="lbl">Tagesziel</div>
       <p style="margin:6px 0 0">Wie viele Minuten möchtest du jeden Tag lernen? (mindestens 10)</p>
       <div class="pf-goals">${presets.map(m => `<button data-goal="${m}" class="${PROF.goal===m?'on':''}">${m} Min</button>`).join('')}
@@ -3031,6 +3056,11 @@ document.addEventListener('toggle', e => { if (e.target.classList && e.target.cl
 /* ===== WORT ZERLEGT – Ende ===== */
 
 function isDark(){ const t = document.documentElement.getAttribute('data-theme'); return t ? t==='dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+function thmCur(){ try{ const v = localStorage.getItem('karteikasten-theme'); return v==='light'||v==='dark' ? v : 'auto'; }catch(e){ return 'auto'; } }
+document.addEventListener('click', e => { const b = e.target.closest('[data-thm]'); if (!b) return; const k = b.dataset.thm;
+  try{ if (k==='auto') localStorage.removeItem('karteikasten-theme'); else localStorage.setItem('karteikasten-theme', k); }catch(_){}
+  if (k==='auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', k);
+  syncThemeColor(); document.querySelectorAll('[data-thm]').forEach(x => x.classList.toggle('on', x.dataset.thm===k)); });
 function syncThemeColor(){ const m = document.getElementById('themeColor'); if (m) m.content = isDark() ? '#0b0d0c' : '#fafaf7'; }
 syncThemeColor(); updateProfBtn();
 document.getElementById('themeBtn').addEventListener('click', () => {
@@ -3347,6 +3377,7 @@ function audInit(){
 
 /* Kleine farbige Symbole statt Emojis in Kasten-Labels */
 const LBL_ICO = {
+  '📈':['#7c5cc4','<path d="M4 18l5-6 4 3 7-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'],
  '📚':['#2f9c90','<path d="M5 4h4v16H5zM10 4h4v16h-4zM15.5 4.5l3.5 1-3.5 14-3.5-1z" fill="currentColor"/>'],
  '📘':['#2f7fd1','<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" fill="currentColor"/>'],
  '📎':['#8a8a99','<path d="M8 12.5l6-6a3 3 0 0 1 4.2 4.2l-7.5 7.5a5 5 0 0 1-7-7L10 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'],

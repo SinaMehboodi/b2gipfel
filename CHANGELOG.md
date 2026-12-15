@@ -6,6 +6,13 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.23.0 — 2026-12-15 (Build 205)
+- Schlanke Kopfzeile: nur Logo, Name und Profil; Untertitel und Hell/Dunkel-Knopf entfernt.
+- Einstellungen → **Darstellung**: Hell · Dunkel · Automatisch (folgt dem Gerät).
+- Prüfung: Countdown bis zum Prüfungstermin unter dem Titel; neue Kachel „Meine Modelltests“ (Ergebnisse).
+- Auf Touch-Geräten keine Tastatur-Hinweise mehr („Leertaste“, Tastenkürzel).
+- Erster Start: kurze Begrüßung auf „Heute“ mit Name und Tagesziel (überspringbar).
+
 ## 2.22.0 — 2026-12-15 (Build 204)
 - Neue Startseite **Heute**: Begrüßung, Datum, Tagesziel-Ring, Serie und Wochenbalken.
 - Ein Knopf „Weiterlernen · ca. N Min“ (Wiederholung + neue Wörter) und drei Chips: wiederholen, neue Wörter, Grammatik.
