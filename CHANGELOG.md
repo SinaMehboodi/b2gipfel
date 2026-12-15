@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.24.1 — 2026-12-15 (Build 207)
+- Prüfung: Countdown unter dem Titel und Kachel „Meine Modelltests“ wieder entfernt (beides gibt es schon auf „Heute“ bzw. im Profil).
+
 ## 2.24.0 — 2026-12-15 (Build 206)
 - Runder Knopf in der Mitte: Haus-Symbol (Home · Heute) im Linienstil der Leiste.
 - Navigation: „Linie B2“ heißt jetzt kurz **Buch**.
