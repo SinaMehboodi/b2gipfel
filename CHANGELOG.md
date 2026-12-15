@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.20.1 — 2026-12-15 (Build 201)
+- Untere Leiste merkt sich, wo du warst: Wechselst du z. B. von Prüfung › Modelltest 4 › Hören zu Grammatik und tippst dann wieder auf „Prüfung“, kommst du genau dorthin zurück – an dieselbe Scroll-Stelle. Gilt für alle Reiter. Ein zweites Tippen auf den aktiven Reiter führt zur Übersicht.
+
 ## 2.20.0 — 2026-12-15 (Build 200)
 - Schrift einheitlich: die ganze App nutzt jetzt nur noch **Carlito** (wie Calibri in den Protokollen) – Geist ist entfernt.
 - Feste Schriftgrößen: 13 · 15 · 17 · 19 · 22 · 26 · 30 px (dazu 32/36/44 nur für große Zahlen); vorher gab es ca. 30 verschiedene Größen. Nur zwei Stärken: normal (400) und fett (700).
