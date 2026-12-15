@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.24.2 — 2026-12-15 (Build 208)
+- „Heute“: Begrüßung und Prüfungs-Countdown in einem Banner – „Hallo …!“, „Prüfung am …“ und die Tage im Kreis rechts. Die große Countdown-Karte entfällt.
+
 ## 2.24.1 — 2026-12-15 (Build 207)
 - Prüfung: Countdown unter dem Titel und Kachel „Meine Modelltests“ wieder entfernt (beides gibt es schon auf „Heute“ bzw. im Profil).
 

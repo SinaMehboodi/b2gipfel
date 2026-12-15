@@ -1163,11 +1163,10 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 .ht .li{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;background:none;text-align:left;cursor:pointer;color:var(--ink);text-decoration:none}
 .ht .li+.li{border-top:1px solid var(--line)}.ht .li i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;flex:none}.ht .li i svg{width:20px;height:20px}
 .ht .li span{flex:1;min-width:0}.ht .li b{display:block;font:700 17px/1.3 var(--f-body)}.ht .li small{display:block;color:var(--muted);font-size:13px}.ht .li>svg{width:16px;height:16px;flex:none;color:var(--muted)}
-.ht-cd{display:flex;align-items:center;gap:14px;padding:14px 16px;margin-bottom:12px;border-radius:22px;color:#fff;background:linear-gradient(135deg,#2c3e8f,#6a3fb5 60%,#b5458f);box-shadow:0 10px 24px -14px rgba(80,50,160,.8)}
-.ht-cd .cd-n{flex:none;width:76px;height:76px;border-radius:20px;background:rgba(255,255,255,.16);display:grid;place-content:center;text-align:center;line-height:1}
-.ht-cd .cd-n b{font:700 32px var(--f-body)}.ht-cd .cd-n small{font:700 13px var(--f-body);opacity:.85;margin-top:2px}
-.ht-cd .cd-t{flex:1;min-width:0}.ht-cd .cd-t b{display:block;font:700 19px/1.2 var(--f-body)}.ht-cd .cd-t span{display:block;font-size:15px;opacity:.85;margin-top:2px}
-.ht-cd .cd-bar{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.22);margin-top:10px;overflow:hidden}.ht-cd .cd-bar i{display:block;height:100%;border-radius:3px;background:#fff}
+.ht .ht-hb{display:flex;align-items:center;gap:12px;padding:16px 16px 16px 18px;margin:2px 0 12px;border-radius:22px;color:#fff;background:linear-gradient(135deg,#2c3e8f,#6a3fb5 60%,#b5458f);box-shadow:0 10px 24px -14px rgba(80,50,160,.8)}
+.ht .ht-hb .hb-l{flex:1;min-width:0}.ht .ht-hb h1{font:700 30px/1.15 var(--f-body);color:#fff;margin:0;overflow-wrap:anywhere}.ht .ht-hb p{font-size:15px;opacity:.85;margin:4px 0 0}
+.ht .ht-hb .hb-n{flex:none;width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.5);display:grid;place-content:center;text-align:center;line-height:1}
+.ht .ht-hb .hb-n b{font:700 28px var(--f-body)}.ht .ht-hb .hb-n small{font:700 13px var(--f-body);opacity:.85}
 .ht-ob .ob-t{font:700 19px var(--f-body);color:var(--ink)}.ht-ob p{margin:4px 0 10px;color:var(--muted);font-size:15px}
 .ht-ob input{width:100%;box-sizing:border-box;min-height:46px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font:400 17px var(--f-body);background:var(--surface-2);color:var(--ink)}
 .ht-ob .ob-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}.ht-ob .ob-g button{min-height:40px;border-radius:12px;border:1.5px solid var(--line);background:none;color:var(--ink);font:700 15px var(--f-body)}
@@ -1461,7 +1460,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.24.1', APP_BUILD = 207, APP_DATE = '15. Dezember 2026';
+const APP_VERSION = '2.24.2', APP_BUILD = 208, APP_DATE = '15. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2489,13 +2488,12 @@ function renderHeute(){
   const now = new Date(), name = (PROF.name||'').trim();
   const WD = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'], MO = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
   let sub = `${WD[now.getDay()]}, ${now.getDate()}. ${MO[now.getMonth()]}`;
-  const xd = exDays(), xs = exDate();
-  let cd = '';
-  if (xd !== null){ const xD = new Date(xs+'T00:00'), wk = Math.floor(xd/7), rd = xd%7;
-    const pr = Math.max(0, Math.min(100, (1 - xd/120)*100));
-    cd = `<div class="ht-cd"><div class="cd-n"><b>${xd}</b><small>${xd===1?'Tag':'Tage'}</small></div>
-      <div class="cd-t"><b>${xd===0 ? 'Heute ist Prüfung – viel Erfolg! 🍀' : 'bis zur B2-Prüfung'}</b><span>${WD[xD.getDay()].slice(0,2)}, ${xD.getDate()}. ${MO[xD.getMonth()]} ${xD.getFullYear()}</span>${xd>=7 ? `<span>noch ${wk} ${wk===1?'Woche':'Wochen'}${rd ? ' und '+rd+(rd===1?' Tag':' Tage') : ''}</span>` : ''}
-      <i class="cd-bar"><i style="width:${pr.toFixed(1)}%"></i></i></div></div>`; }
+  const xd = exDays(), xs = exDate(), hi = name ? 'Hallo '+esc(name)+'!' : 'Hallo!';
+  let line = sub, circ = '';
+  if (xd !== null){ const xD = new Date(xs+'T00:00');
+    line = xd===0 ? 'Heute ist Prüfung – viel Erfolg!' : `Prüfung am ${WD[xD.getDay()].slice(0,2)}, ${xD.getDate()}. ${MO[xD.getMonth()]}`;
+    circ = xd===0 ? '<div class="hb-n"><b>🍀</b></div>' : `<div class="hb-n" aria-label="noch ${xd} Tage"><b>${xd}</b><small>${xd===1?'Tag':'Tage'}</small></div>`; }
+  const cd = `<div class="ht-hb"><div class="hb-l"><h1>${hi}</h1><p>${line}</p></div>${circ}</div>`;
   const sec = PROF.tm[todayKey()]||0, g = goalSec(), pct = Math.min(100, sec/g*100), min = Math.floor(sec/60);
   const sk = streakInfo().cur, ws = weekStart(now);
   const week = ['Mo','Di','Mi','Do','Fr','Sa','So'].map((l, i) => { const d = new Date(ws); d.setDate(ws.getDate()+i); const v = PROF.tm[dkey(d)]||0;
@@ -2517,7 +2515,7 @@ function renderHeute(){
       <div class="ob-g">${[10,20,30,45].map(m => `<button data-obg="${m}" class="${PROF.goal===m?'on':''}">${m} Min</button>`).join('')}</div>
       <div class="ob-a"><button class="btn" data-ob="skip">Später</button><button class="btn primary" data-ob="ok">Los geht’s</button></div></div>` : '';
   el.innerHTML = `<div class="ht">${ob}
-    <h1>${name ? 'Hallo '+esc(name)+'!' : 'Hallo!'}</h1><p class="sub">${sub}</p>${cd}
+    ${cd}
     <div class="card"><div class="row">
       <div class="ring" style="background:conic-gradient(var(--accent) ${pct.toFixed(1)}%,var(--line) 0)"><div><span><b>${min}</b><br><small>/${PROF.goal} Min</small></span></div></div>
       <div class="st" style="flex:1;min-width:0"><b>${head}</b><span>${sk ? htI('flame',15)+' '+sk+(sk===1?' Tag':' Tage')+' in Folge' : 'Tagesziel: '+PROF.goal+' Minuten'}</span><div class="week">${week}</div></div></div>
