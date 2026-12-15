@@ -6,6 +6,13 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.22.0 — 2026-12-15 (Build 204)
+- Neue Startseite **Heute**: Begrüßung, Datum, Tagesziel-Ring, Serie und Wochenbalken.
+- Ein Knopf „Weiterlernen · ca. N Min“ (Wiederholung + neue Wörter) und drei Chips: wiederholen, neue Wörter, Grammatik.
+- Liste „Neu im Unterricht“: letzter Unterricht, neuestes Grammatikthema, aktueller Kurzvortrag, neuestes Buchkapitel.
+- Prüfungstermin in den Einstellungen (Tag/Monat/Jahr) → Countdown auf „Heute“.
+- Der runde Knopf in der Mitte öffnet jetzt „Heute“; die Zahl „heute fällig“ ist auf 40 begrenzt („heute · von N“).
+
 ## 2.21.0 — 2026-12-15 (Build 203)
 - Unterricht 38: 5 neue Karten – abwesend ↔ anwesend (mit Abwesenheit/Anwesenheit/Anwesenheitsliste), unmöglich + Verb, ausgesprochen + Adjektiv, verringern + AKK (Passiv), sich verringern (reflexiv); mit Übersetzungen und Wortzerlegung.
 - Grammatik › Verben & Zeiten: neues Thema „Drei Varianten des Verbs werden“ (Transformation · Passiv · Futur, Tafel-Tabelle, geworden vs. worden) mit 8 Übungskarten.
