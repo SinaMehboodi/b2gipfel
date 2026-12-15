@@ -6,6 +6,11 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.21.0 — 2026-12-15 (Build 203)
+- Unterricht 38: 5 neue Karten – abwesend ↔ anwesend (mit Abwesenheit/Anwesenheit/Anwesenheitsliste), unmöglich + Verb, ausgesprochen + Adjektiv, verringern + AKK (Passiv), sich verringern (reflexiv); mit Übersetzungen und Wortzerlegung.
+- Grammatik › Verben & Zeiten: neues Thema „Drei Varianten des Verbs werden“ (Transformation · Passiv · Futur, Tafel-Tabelle, geworden vs. worden) mit 8 Übungskarten.
+- Quellen ergänzt: Forum/Interview „Unterricht 35–38“, Kurzvortrag 4 „Unterricht 37–38“.
+
 ## 2.20.2 — 2026-12-15 (Build 202)
 - Zurückgenommen: Die Reiter merken sich die letzte Stelle nicht mehr (2.20.1).
 - Modelltests starten jetzt immer bei der Übersicht, wenn man den Bereich verlassen hat (vorher öffnete sich z. B. direkt wieder „Modelltest 4 › Hören“). Nach einer Lernrunde aus dem Modelltest kommt man weiterhin an dieselbe Stelle zurück.
