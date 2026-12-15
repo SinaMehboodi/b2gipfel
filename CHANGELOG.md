@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.24.3 — 2026-12-15 (Build 209)
+- Hell/Dunkel-Knopf oben rechts ist wieder da (zusätzlich zu Einstellungen → Darstellung).
+
 ## 2.24.2 — 2026-12-15 (Build 208)
 - „Heute“: Begrüßung und Prüfungs-Countdown in einem Banner – „Hallo …!“, „Prüfung am …“ und die Tage im Kreis rechts. Die große Countdown-Karte entfällt.
 
