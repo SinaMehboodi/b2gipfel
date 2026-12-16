@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.28.1 — 2026-12-16 (Build 215)
+- Karte: Der farbige Status-Streifen links (rot/orange/grün) reicht jetzt immer von oben bis unten – auch beim Scrollen der Rückseite.
+
 ## 2.28.0 — 2026-12-16 (Build 214)
 - Sprachniveau auf den Karten (Kurs und Buch), wie bei den Modelltests: kleines Schild A1 · A2 · B1 · B2 · C1 neben der Quelle.
   - A1–B1: laut den offiziellen Wortlisten von Goethe-Institut/ÖSD (Start Deutsch 1, Goethe-Zertifikat A2, Zertifikat B1).

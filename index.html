@@ -151,8 +151,7 @@ main.wrap{padding-top:28px;padding-bottom:120px}
 .flip.flipped{transform:rotateY(180deg)}
 .flip.drag{transition:none}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--surface);border-radius:var(--r-xl);
-  box-shadow:0 1px 0 var(--line),0 2px 4px rgba(24,32,58,.05),0 18px 40px -12px rgba(24,32,58,.22);border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
-.face::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--stc,transparent)}
+  box-shadow:inset 6px 0 0 var(--stc,transparent),0 1px 0 var(--line),0 2px 4px rgba(24,32,58,.05),0 18px 40px -12px rgba(24,32,58,.22);border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
 .face.front{background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--lvc) 10%,var(--surface)) 0%,var(--surface) 62%)}
 .face.back{transform:rotateY(180deg);overflow:auto}
 .face-head{display:flex;align-items:flex-start;gap:8px;padding:16px 18px 0 22px;flex:none}
@@ -1469,7 +1468,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.28.0', APP_BUILD = 214, APP_DATE = '16. Dezember 2026';
+const APP_VERSION = '2.28.1', APP_BUILD = 215, APP_DATE = '16. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
