@@ -6,6 +6,13 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.33.0 — 2026-12-17 (Build 223)
+- Ein einheitlicher Mini-Player unten für beide Audios: Hörtraining (SWR, blaugrün) und Modelltest-Hören (lila).
+  - Knöpfe: Abspielen/Pause · −10 · +10 · Tempo (1× → 1,2× → 0,8×) · ✕; Fortschritt und Zeit.
+  - Die lila Leiste oben in der Kopfzeile entfällt; Logo und Knöpfe bleiben sichtbar.
+  - Beim Karten-Lernen: Kopfhörer-Knopf oben in der Leiste (für beide).
+  - Startet man das eine Audio, pausiert das andere automatisch.
+
 ## 2.32.0 — 2026-12-16 (Build 222)
 - Hörtraining läuft weiter, wenn man in andere Bereiche wechselt (Wortschatz, Buch, Grammatik …).
   - Unten erscheint ein Mini-Player: Pause/Abspielen, −10 s, Fortschritt, ✕ zum Beenden; Tippen auf den Titel öffnet den großen Player.

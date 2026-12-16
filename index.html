@@ -1206,12 +1206,13 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 .ht .hpl{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#1a8f9e;color:#fff;flex:none;font-style:normal}
 .ht .hok{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ok) 16%,var(--surface));color:var(--ok);font:700 19px var(--f-body);flex:none;font-style:normal}
 
-.hr-mini{position:fixed;left:10px;right:10px;bottom:calc(76px + max(env(safe-area-inset-bottom),8px));z-index:34;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:18px;color:#fff;background:linear-gradient(135deg,#0f5e8c,#1a8f9e);box-shadow:0 12px 26px -10px rgba(10,80,110,.7)}
+.hr-mini{position:fixed;left:8px;right:8px;bottom:calc(76px + max(env(safe-area-inset-bottom),8px));z-index:34;display:flex;align-items:center;gap:5px;padding:7px 8px;border-radius:18px;color:#fff;background:linear-gradient(135deg,#0f5e8c,#1a8f9e);box-shadow:0 12px 26px -10px rgba(10,80,110,.7)}
 .hr-mini[hidden]{display:none}
+.hr-mini.mt{background:linear-gradient(135deg,#5b3fb0,#7c5cc4)}.hr-mini.mt .hm-p{color:#5b3fb0}
 .hr-mini button{border:0;cursor:pointer;flex:none}.hr-mini .hm-p{width:42px;height:42px;border-radius:50%;background:#fff;color:#0f5e8c;display:grid;place-items:center}
 .hr-mini .hm-m{flex:1;min-width:0;color:#fff;text-decoration:none}.hr-mini b{display:block;font:700 15px var(--f-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hr-mini small{font-size:13px;opacity:.88}
 .hr-mini i{display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.3);margin-top:4px}.hr-mini u{display:block;height:100%;border-radius:2px;background:#fff}
-.hr-mini .hm-x{height:34px;min-width:34px;padding:0 8px;border-radius:10px;background:rgba(255,255,255,.18);color:#fff;font:700 13px var(--f-body)}
+.hr-mini .hm-x{height:34px;min-width:32px;padding:0 6px;border-radius:10px;background:rgba(255,255,255,.18);color:#fff;font:700 13px var(--f-body)}
 body.hr-mini-on main.wrap{padding-bottom:calc(220px + env(safe-area-inset-bottom))}
 @media (min-width:900px){.hr-mini{left:auto;right:20px;width:380px;bottom:20px}}
 .hr-chip{flex:none;display:flex;align-items:center;gap:2px;height:34px;padding:0 8px;border:0;border-radius:12px;background:color-mix(in srgb,#1a8f9e 14%,var(--surface));color:#1a8f9e;cursor:pointer}.hr-chip[hidden]{display:none}.hr-chip.on{background:#1a8f9e;color:#fff}
@@ -1513,7 +1514,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.32.0', APP_BUILD = 222, APP_DATE = '16. Dezember 2026';
+const APP_VERSION = '2.33.0', APP_BUILD = 223, APP_DATE = '17. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2545,7 +2546,7 @@ function hrAudio(fresh){
   if (HR.a){ HR.a.pause(); HR.a.src = ''; }
   const a = HR.a = new Audio(HR_MP3 + '?t=' + Math.floor(Date.now()/600000));
   a.preload = 'metadata'; a.playbackRate = HR.rate; HR.err = false; HR.counted = false; HR.loaded = Date.now();
-  a.addEventListener('timeupdate', hrTick); a.addEventListener('loadedmetadata', hrPaint); a.addEventListener('play', () => { HR.closed = false; hrPaint(); hrMini(); }); a.addEventListener('pause', () => { hrPaint(); hrMini(); });
+  a.addEventListener('timeupdate', hrTick); a.addEventListener('loadedmetadata', hrPaint); a.addEventListener('play', () => { HR.closed = false; HR.last = Date.now(); const m = $('#audEl'); if (m && !m.paused) m.pause(); hrPaint(); hrMini(); }); a.addEventListener('pause', () => { hrPaint(); hrMini(); });
   a.addEventListener('ended', () => { hrDone(); hrPaint(); hrMini(); });
   a.addEventListener('error', () => { HR.err = true; hrPaint(); });
   if ('mediaSession' in navigator){ try{ navigator.mediaSession.metadata = new MediaMetadata({title: HR.title || 'SWR Aktuell Nachrichten', artist:'SWR Aktuell', album:'B2-Gipfel · Hörtraining'});
@@ -2563,25 +2564,40 @@ function hrTick(){ const a = HR.a; if (!a) return; if (currentView()!=='hoeren')
   $('#hrCur').textContent = hrFmt(a.currentTime); $('#hrRem').textContent = a.duration ? '−'+hrFmt(a.duration - a.currentTime) : '–:––'; }
 function hrSeek(d){ const a = HR.a; if (!a) return; a.currentTime = Math.max(0, Math.min((a.duration||0), a.currentTime + d)); hrTick(); }
 function hrPause(){ if (HR.a && !HR.a.paused) HR.a.pause(); }
+function curAud(){
+  const m = $('#audEl'), mLive = !!(m && audCur && !MTA.closed && m.src && (!m.paused || (m.currentTime > 0 && !m.ended)));
+  const a = HR.a, hLive = !!(a && !HR.err && !HR.closed && (!a.paused || (a.currentTime > 0 && !a.ended)));
+  if (mLive && (!hLive || (!m.paused && a.paused) || (m.paused === a.paused && MTA.last > (HR.last||0)))) return {k:'mt', el:m, title:($('#audTitle')||{}).textContent || 'Modelltest · Hören', href:null};
+  if (hLive) return {k:'hr', el:a, title: hrTime() ? 'Nachrichten '+hrTime() : 'SWR-Nachrichten', href:'#hoeren'};
+  return null;
+}
+const AR = [1, 1.2, 0.8];
 function hrMini(){
-  const a = HR.a, v = currentView(), m = $('#hrMini'), c = $('#hrChip'); if (!m || !c) return;
-  const live = !!(a && !HR.err && !HR.closed && (!a.paused || (a.currentTime > 0 && !a.ended)));
-  const showM = live && v!=='hoeren' && v!=='lernen', showC = live && v==='lernen';
+  const v = currentView(), m = $('#hrMini'), c = $('#hrChip'); if (!m || !c) return;
+  const A = curAud(), showM = !!A && v!=='lernen' && !(A.k==='hr' && v==='hoeren'), showC = !!A && v==='lernen';
   m.hidden = !showM; c.hidden = !showC; document.body.classList.toggle('hr-mini-on', showM);
-  if (!live) return;
+  if (!A) return; const a = A.el;
   const ic = a.paused ? PLAY_SVG.replace(/30/g,'20') : PAUSE_SVG.replace(/28/g,'18');
   c.innerHTML = HP_SVG.replace(/20/g,'16') + ic; c.classList.toggle('on', !a.paused);
-  if (showM){ const pct = a.duration ? a.currentTime/a.duration*100 : 0;
-    m.innerHTML = `<button class="hm-p" data-hm="p" aria-label="${a.paused?'Abspielen':'Pause'}">${ic}</button><a class="hm-m" href="#hoeren"><b>${hrTime() ? 'Nachrichten '+esc(hrTime()) : 'SWR-Nachrichten'}</b><small>${hrFmt(a.currentTime)} / ${hrFmt(a.duration)}</small><i><u style="width:${pct.toFixed(1)}%"></u></i></a><button class="hm-x" data-hm="b" aria-label="10 Sekunden zurück">−10</button><button class="hm-x" data-hm="x" aria-label="Schließen">✕</button>`; }
+  if (showM){ const pct = a.duration ? a.currentTime/a.duration*100 : 0, rt = String(a.playbackRate||1).replace('.',',')+'×';
+    const tt = `<b>${esc(A.title)}</b><small>${hrFmt(a.currentTime)} / ${hrFmt(a.duration)}</small><i><u style="width:${pct.toFixed(1)}%"></u></i>`;
+    m.className = 'hr-mini'+(A.k==='mt' ? ' mt' : '');
+    m.innerHTML = `<button class="hm-p" data-hm="p" aria-label="${a.paused?'Abspielen':'Pause'}">${ic}</button>${A.href ? `<a class="hm-m" href="${A.href}">${tt}</a>` : `<div class="hm-m">${tt}</div>`}<button class="hm-x" data-hm="b" aria-label="10 Sekunden zurück">−10</button><button class="hm-x" data-hm="f" aria-label="10 Sekunden vor">+10</button><button class="hm-x" data-hm="r" aria-label="Tempo">${rt}</button><button class="hm-x" data-hm="x" aria-label="Schließen">✕</button>`; }
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-hm],#hrChip'); if (!b || !HR.a) return; e.preventDefault();
-  const k = b.id==='hrChip' ? 'p' : b.dataset.hm, a = HR.a;
+  const b = e.target.closest('[data-hm],#hrChip'); if (!b) return; const A = curAud(); if (!A) return; e.preventDefault();
+  const k = b.id==='hrChip' ? 'p' : b.dataset.hm, a = A.el;
   if (k==='p'){ if (a.paused) a.play().catch(() => {}); else a.pause(); }
-  if (k==='b') hrSeek(-10);
-  if (k==='x'){ a.pause(); HR.closed = true; }
-  hrMini();
+  if (k==='b') a.currentTime = Math.max(0, a.currentTime - 10);
+  if (k==='f') a.currentTime = Math.min(a.duration||0, a.currentTime + 10);
+  if (k==='r'){ const n = AR[(AR.indexOf(Math.round((a.playbackRate||1)*10)/10)+1) % AR.length]; a.playbackRate = n; if (A.k==='hr'){ HR.rate = n; } else { const rb = $('#audRate'); if (rb) rb.textContent = n+'×'; } }
+  if (k==='x'){ a.pause(); if (A.k==='hr') HR.closed = true; else MTA.closed = true; }
+  hrMini(); if (A.k==='hr') hrTick();
 });
+(() => { const m = $('#audEl'); if (!m) return; let t = 0;
+  m.addEventListener('timeupdate', () => { if (Date.now()-t > 900){ t = Date.now(); hrMini(); } });
+  m.addEventListener('play', () => { MTA.closed = false; MTA.last = Date.now(); if (HR.a && !HR.a.paused) HR.a.pause(); hrMini(); });
+  ['pause','ended','loadedmetadata'].forEach(ev => m.addEventListener(ev, hrMini)); })();
 function hrHist(){
   const H = PROF.hrh || []; if (!H.length) return `<div class="hr-lbl">Verlauf</div><p class="hr-empty">Noch keine Nachrichten gehört. Wenn eine Sendung zu Ende gehört ist, erscheint sie hier.</p>`;
   const WD = ['So','Mo','Di','Mi','Do','Fr','Sa'];
@@ -3484,6 +3500,7 @@ async function audGet(id){ try{ const db = await audDb(); return await new Promi
 async function audPut(id, v){ const db = await audDb(); return new Promise((res, rej) => { const tx = db.transaction('f','readwrite'); tx.objectStore('f').put(v, id); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); }
 async function audDel(id){ const db = await audDb(); return new Promise(res => { const tx = db.transaction('f','readwrite'); tx.objectStore('f').delete(id); tx.oncomplete = res; tx.onerror = res; }); }
 const AUD_META = {}; let audCur = null, audUrl = null;
+const MTA = {closed:true, last:0};
 const fmtT = x => { x = Math.max(0, Math.floor(x||0)); return Math.floor(x/60)+':'+String(x%60).padStart(2,'0'); };
 const SVG = {
   play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',
@@ -3530,11 +3547,11 @@ async function audOpen(id, noPlay){
     el.addEventListener('loadedmetadata', () => { if (pos && pos < el.duration - 3) el.currentTime = pos; }, {once:true});
   }
   $('#audTitle').textContent = (t ? t.title.replace('Modelltest ','MT') : '')+' · Hören';
-  $('#aud').hidden = false; document.body.classList.add('aud-on');
+  MTA.closed = false; MTA.last = Date.now();
   if (!noPlay){ try{ await el.play(); }catch(e){} }
   if ('mediaSession' in navigator){ try{ navigator.mediaSession.metadata = new MediaMetadata({title:(t?t.title:'')+' · Hörtexte', artist:'B2-Gipfel'});
     navigator.mediaSession.setActionHandler('seekbackward', () => el.currentTime -= 10); navigator.mediaSession.setActionHandler('seekforward', () => el.currentTime += 10); }catch(e){} }
-  audRefreshBox();
+  audRefreshBox(); hrMini();
 }
 let audInited = false;
 function audInit(){
@@ -3779,7 +3796,7 @@ document.addEventListener('change', async e => {
 document.addEventListener('click', async e => {
   const p = e.target.closest('[data-audplay]'); if (p){ audOpen(p.dataset.audplay); return; }
   const d = e.target.closest('[data-auddel]'); if (d){ const id = d.dataset.auddel;
-    if (audCur===id){ $('#audEl').pause(); $('#audEl').removeAttribute('src'); audCur = null; $('#aud').hidden = true; document.body.classList.remove('aud-on'); }
+    if (audCur===id){ $('#audEl').pause(); $('#audEl').removeAttribute('src'); audCur = null; MTA.closed = true; hrMini(); }
     await audDel(id); AUD_META[id] = null; localStorage.removeItem('b2g-audpos-'+id); audRefreshBox(); }
 });
 
