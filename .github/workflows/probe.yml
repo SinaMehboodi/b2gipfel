@@ -1,0 +1,15 @@
+name: probe-swr
+on: { push: { branches: [probe-swr] } }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          U=https://www.swr.de/swraktuell-radio/nachrichten-104.html
+          curl -sL -A "Mozilla/5.0" "$U" -o p.html; wc -c p.html
+          echo "== audio urls"; grep -oE 'https?:[^"'"'"' ]+\.(mp3|m4a|aac)[^"'"'"' ]*' p.html | sed 's/\\\//\//g' | sort -u | head -40
+          echo "== feeds"; grep -oE 'https?:[^"'"'"' ]+(rss|feed|podcast|\.json|\.xml)[^"'"'"' ]*' p.html | sort -u | head -40
+          echo "== data-attrs"; grep -oE 'data-[a-z-]*(media|audio|src|url|player)[a-z-]*="[^"]{0,300}"' p.html | head -30
+          echo "== headings"; grep -oE '<h[1-4][^>]*>[^<]{0,150}' p.html | head -40
+          echo "== mp3 context"; grep -o -i '.\{0,250\}\.mp3.\{0,150\}' p.html | head -8
+          echo "== CORS"; curl -sI -H "Origin: https://sinamehboodi.github.io" "$U" | grep -i "access-control\|content-type"
