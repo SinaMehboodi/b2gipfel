@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.30.1 — 2026-12-16 (Build 220)
+- Hörtraining: Nachrichten-Audio und Titel kommen immer direkt von SWR (nie aus dem Offline-Speicher), damit es wirklich die neueste Sendung ist.
+
 ## 2.30.0 — 2026-12-16 (Build 219)
 - Neu: **Hörtraining** mit den aktuellen SWR-Aktuell-Nachrichten im eigenen Player (Prüfung → Hörtraining).
   - Immer die neueste Sendung (stündlich aktualisiert), mit Uhrzeit und Datum.
