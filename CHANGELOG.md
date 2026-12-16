@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.29.1 — 2026-12-16 (Build 218)
+- Fehler behoben: Das Haus-Symbol im runden Knopf war auf „Heute“ im hellen Modus unsichtbar (grün auf grün). Jetzt immer weiß.
+
 ## 2.29.0 — 2026-12-16 (Build 217)
 - Karte: Die Wortart/Kategorie (z. B. „Nominalisierung“, „Adjektiv“, „Nomen-Verb-Verbindung“) steht jetzt klein über dem Wort statt als Schild in der Kopfzeile – vorne und hinten. Die Kopfzeile bleibt so immer einzeilig.
 
