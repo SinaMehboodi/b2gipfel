@@ -63,7 +63,8 @@ h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;letter-spacing:
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 
 /* top bar */
-header.top{position:sticky;top:0;padding-top:env(safe-area-inset-top);z-index:20;background:color-mix(in srgb,var(--surface) 78%,transparent);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+header.top::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--surface) 78%,transparent);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px)}
+header.top{position:sticky;top:0;padding-top:env(safe-area-inset-top);z-index:20;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
 .top .wrap{display:flex;align-items:center;gap:18px;height:62px}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:700;font-size:22px;white-space:nowrap}
 .brand-logo{width:36px;height:36px;flex-shrink:0;filter:drop-shadow(0 6px 14px rgba(5,150,105,.35))}
@@ -851,7 +852,8 @@ a.g-tile.hub{text-decoration:none;color:inherit}
   .prof-btn{margin-left:auto}
   .top .wrap{height:56px}
   .bottomnav{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;position:fixed;left:0;right:0;bottom:0;z-index:35;padding:8px 8px max(env(safe-area-inset-bottom),8px);
-    background:color-mix(in srgb,var(--surface) 80%,transparent);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+    border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+  .bottomnav::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--surface) 80%,transparent);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px)}
   .bottomnav a{display:flex;flex-direction:column;align-items:center;gap:2px;font:400 13px var(--f-body);color:var(--muted);text-decoration:none;padding:4px 0}
   .bottomnav a svg{width:24px;height:24px}
   .bottomnav a[aria-current="page"]{color:var(--accent)}
@@ -1460,7 +1462,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.24.3', APP_BUILD = 209, APP_DATE = '15. Dezember 2026';
+const APP_VERSION = '2.24.4', APP_BUILD = 210, APP_DATE = '16. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;

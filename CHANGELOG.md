@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.24.4 — 2026-12-16 (Build 210)
+- iPhone: Kopfzeile (Logo, Name, Knöpfe) und das Haus-Symbol im runden Knopf wirkten unscharf. Der Milchglas-Effekt liegt jetzt in einer eigenen Hintergrundebene, der Inhalt bleibt scharf.
+
 ## 2.24.3 — 2026-12-15 (Build 209)
 - Hell/Dunkel-Knopf oben rechts ist wieder da (zusätzlich zu Einstellungen → Darstellung).
 
