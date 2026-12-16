@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.28.2 — 2026-12-16 (Build 216)
+- Status-Streifen wieder gerade wie früher (ohne Bogen an den Ecken), aber weiterhin über die ganze Kartenhöhe.
+
 ## 2.28.1 — 2026-12-16 (Build 215)
 - Karte: Der farbige Status-Streifen links (rot/orange/grün) reicht jetzt immer von oben bis unten – auch beim Scrollen der Rückseite.
 
