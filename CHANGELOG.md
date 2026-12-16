@@ -6,6 +6,14 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.30.0 — 2026-12-16 (Build 219)
+- Neu: **Hörtraining** mit den aktuellen SWR-Aktuell-Nachrichten im eigenen Player (Prüfung → Hörtraining).
+  - Immer die neueste Sendung (stündlich aktualisiert), mit Uhrzeit und Datum.
+  - Abspielen/Pause, −10/+10 Sekunden, Schieberegler, Tempo 0,8× · 1× · 1,2×.
+  - „1. Hören / 2. Hören“ hakt sich automatisch ab, wenn die Sendung zu Ende gehört ist.
+  - Hinweis: Wer? · Was? · Wann? · Wo? auf Papier notieren. Hörzeit zählt zum Tagesziel.
+- „Heute“: neue Zeile „Hörtraining · SWR-Nachrichten“ mit Status (noch nicht / 1× / 2× gehört ✓).
+
 ## 2.29.1 — 2026-12-16 (Build 218)
 - Fehler behoben: Das Haus-Symbol im runden Knopf war auf „Heute“ im hellen Modus unsichtbar (grün auf grün). Jetzt immer weiß.
 

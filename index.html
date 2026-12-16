@@ -1175,6 +1175,29 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 .ht .ht-hb .hb-l{flex:1;min-width:0}.ht .ht-hb h1{font:700 30px/1.15 var(--f-body);color:#fff;margin:0;overflow-wrap:anywhere}.ht .ht-hb p{font-size:15px;opacity:.85;margin:4px 0 0}
 .ht .ht-hb .hb-n{flex:none;width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.5);display:grid;place-content:center;text-align:center;line-height:1}
 .ht .ht-hb .hb-n b{font:700 28px var(--f-body)}.ht .ht-hb .hb-n small{font:700 13px var(--f-body);opacity:.85}
+
+.hr{max-width:560px}.hr-sub{color:var(--muted);font-size:15px;margin:-4px 2px 14px}
+.hr-pl{border-radius:22px;padding:16px;color:#fff;background:linear-gradient(135deg,#0f5e8c,#1a8f9e 55%,#2fb37f);box-shadow:0 12px 26px -14px rgba(10,80,110,.8)}
+.hr-src{display:flex;align-items:center;gap:8px;font:700 13px var(--f-body);color:#fff;opacity:.92;letter-spacing:.04em;text-transform:uppercase}
+.hr-src i{width:8px;height:8px;border-radius:50%;background:#ff6b6b;box-shadow:0 0 0 3px rgba(255,107,107,.3)}
+.hr-t{font:700 22px/1.2 var(--f-body);margin:8px 0 2px;color:#fff}.hr-d{font-size:15px;opacity:.88}
+.hr-bar{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:3px;margin:18px 0 6px;background:linear-gradient(#fff,#fff) 0/var(--p,0%) 100% no-repeat,rgba(255,255,255,.28);outline:none}
+.hr-bar::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);border:0}
+.hr-bar::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:0}
+.hr-tm{display:flex;justify-content:space-between;font-size:13px;opacity:.88}
+.hr-ctl{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:6px}
+.hr-ctl button{border:0;cursor:pointer;display:grid;place-items:center;border-radius:50%}
+.hr-s{width:50px;height:50px;background:rgba(255,255,255,.18);color:#fff;font:700 15px var(--f-body)}
+.hr-p{width:70px;height:70px;background:#fff;color:#0f5e8c;box-shadow:0 6px 16px -6px rgba(0,0,0,.35)}
+.hr-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.hr-rnd{display:flex;gap:6px}.hr-rnd span{padding:6px 10px;border-radius:10px;border:1.5px solid rgba(255,255,255,.5);font:700 13px var(--f-body)}
+.hr-rnd .on{background:#fff;color:#0f5e8c;border-color:#fff}.hr-rnd .dn{background:rgba(255,255,255,.18);border-color:transparent}
+.hr-sp{display:flex;gap:3px;background:rgba(0,0,0,.2);border-radius:12px;padding:3px}.hr-sp button{border:0;background:none;color:#fff;padding:6px 9px;border-radius:9px;font:700 13px var(--f-body);cursor:pointer}.hr-sp .on{background:#fff;color:#0f5e8c}
+.hr-tip{margin:12px 2px 0;padding:12px 14px;border-radius:16px;background:var(--surface-2);font-size:15px;color:var(--muted)}.hr-tip b{color:var(--ink)}
+.hr-new{width:100%;margin-top:12px;min-height:48px}
+.ht .hrw{margin:0 0 12px}.ht .hrw .li{background:var(--surface);border:1.5px solid var(--line);border-radius:20px}
+.ht .hpl{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#1a8f9e;color:#fff;flex:none;font-style:normal}
+.ht .hok{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ok) 16%,var(--surface));color:var(--ok);font:700 19px var(--f-body);flex:none;font-style:normal}
 .ht-ob .ob-t{font:700 19px var(--f-body);color:var(--ink)}.ht-ob p{margin:4px 0 10px;color:var(--muted);font-size:15px}
 .ht-ob input{width:100%;box-sizing:border-box;min-height:46px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font:400 17px var(--f-body);background:var(--surface-2);color:var(--ink)}
 .ht-ob .ob-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}.ht-ob .ob-g button{min-height:40px;border-radius:12px;border:1.5px solid var(--line);background:none;color:var(--ink);font:700 15px var(--f-body)}
@@ -1318,6 +1341,7 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
   </section>
 
   <section class="view" id="v-kurzvortrag"><div id="kvArea"></div></section>
+  <section class="view" id="v-hoeren"><div id="hrArea"></div></section>
   <section class="view" id="v-buch"><div id="buchArea"></div></section>
   <div id="txv" hidden><div class="tx-bar"><b id="txTitle">Transkript</b><span class="tx-acts"><button class="cb s" id="txFindBtn" aria-label="Im Text suchen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><button class="cb e" id="txEdit" aria-label="Text bearbeiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></button><button class="cb x" id="txClose" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></span></div><div class="tx-find" id="txFind" hidden><span class="tx-fi"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="txQ" type="search" placeholder="Im Text suchen …" autocomplete="off" autocapitalize="off" spellcheck="false"></span><span class="tx-fc" id="txFc"></span><button class="tx-fn" id="txPrev" aria-label="Vorheriger Treffer">‹</button><button class="tx-fn" id="txNext" aria-label="Nächster Treffer">›</button><button class="tx-fn" id="txFindX" aria-label="Suche schließen">✕</button></div><div id="txBody"></div></div>
   <section class="view" id="v-profil"><div id="profArea"></div></section>
@@ -1328,6 +1352,7 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
       <a class="g-tile hub" href="#schreiben"><span class="src">✉️ E-Mail · Forumsbeitrag</span><h3>Schreiben</h3><span class="sub">Struktur, Redemittel, Modelltexte und Lückentext</span></a>
       <a class="g-tile hub" href="#kurzvortrag"><span class="src">🎤 Mündliche Prüfung · 2 Minuten</span><h3>Kurzvortrag</h3><span class="sub">Struktur mit Zeiten, Redemittel, Beispiel, mein Vortrag und Timer</span></a>
       <a class="g-tile hub" href="#modell"><span class="src">📝 Wortschatz · B1–B2</span><h3>Modelltests</h3><span class="sub">Wichtige Wörter aus jedem Modelltest – pro Test, Prüfungsteil und Teil</span></a>
+      <a class="g-tile hub" href="#hoeren"><span class="src">🎧 SWR-Nachrichten · täglich</span><h3>Hörtraining</h3><span class="sub">Aktuelle Nachrichten im eigenen Player – 2× hören, auf Papier notieren</span></a>
     </div>
   </section>
   <section class="view" id="v-modell"><div id="mtArea"></div></section>
@@ -1469,7 +1494,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.29.1', APP_BUILD = 218, APP_DATE = '16. Dezember 2026';
+const APP_VERSION = '2.30.0', APP_BUILD = 219, APP_DATE = '16. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2381,7 +2406,7 @@ function renderBuch(){
 }
 
 /* ---------- routing ---------- */
-const VIEWS = ['heute','wortschatz','lernen','buch','grammatik','schreiben','kurzvortrag','pruefung','profil','modell'];
+const VIEWS = ['heute','wortschatz','lernen','buch','grammatik','schreiben','kurzvortrag','pruefung','profil','modell','hoeren'];
 function currentView(){ const h = location.hash.replace('#',''); return VIEWS.includes(h) ? h : 'heute'; }
 function route(){
   let v = currentView();
@@ -2389,7 +2414,7 @@ function route(){
   VIEWS.forEach(x => $('#v-'+x).classList.toggle('on', x===v));
   const navV = v==='lernen' ? ((S&&S.back)||'wortschatz') : v;
   $$('nav.tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.nav===navV ? 'page':'false'));
-  $$('.bottomnav a').forEach(a => a.setAttribute('aria-current', (a.dataset.nav===navV || (a.dataset.nav==='pruefung' && ['schreiben','kurzvortrag','modell'].includes(navV)) || (a.dataset.nav==='wortschatz' && navV==='liste')) ? 'page':'false'));
+  $$('.bottomnav a').forEach(a => a.setAttribute('aria-current', (a.dataset.nav===navV || (a.dataset.nav==='pruefung' && ['schreiben','kurzvortrag','modell','hoeren'].includes(navV)) || (a.dataset.nav==='wortschatz' && navV==='liste')) ? 'page':'false'));
   if (v==='wortschatz'){ renderOverview(); if ($('#sx')){ $('#sx').value = sxQ; renderSearch(); } }
   if (v==='schreiben') renderWrite();
   if (v==='grammatik') renderGram();
@@ -2400,6 +2425,7 @@ function route(){
   if (v==='modell') renderMT();
   if (v==='heute') renderHeute();
   if (v!=='kurzvortrag') kvStop();
+  if (v==='hoeren') renderHoeren(); else hrPause();
   document.body.classList.toggle('studying', v==='lernen');
   renderDock();
   window.scrollTo(0,0);
@@ -2414,9 +2440,10 @@ function fillLessonSelect(){
 /* ---------- events ---------- */
 
 /* ---------- Profil: Lernzeit, Ziel, Serie ---------- */
-const CATS = [['wortschatz','🗂️','Wortschatz (Unterricht)'],['buch','📘','Linie B2'],['grammatik','📐','Grammatik'],['schreiben','✉️','Schreiben'],['kurzvortrag','🎤','Kurzvortrag'],['modelltest','📝','Modelltests']];
+const CATS = [['wortschatz','🗂️','Wortschatz (Unterricht)'],['buch','📘','Linie B2'],['grammatik','📐','Grammatik'],['schreiben','✉️','Schreiben'],['kurzvortrag','🎤','Kurzvortrag'],['modelltest','📝','Modelltests'],['hoeren','🎧','Hörtraining']];
 function studyCat(){
   if (typeof kvTimer!=='undefined' && kvTimer) return 'kurzvortrag';
+  if (typeof HR!=='undefined' && HR.a && !HR.a.paused) return 'hoeren';
   const v = currentView();
   if (v==='lernen' && S){ const c = S.cards[0]||{};
     if (String(c.lesson||'').startsWith('buch')) return 'buch';
@@ -2438,7 +2465,7 @@ let lastAct = Date.now(), tickN = 0;
 ['pointerdown','keydown','touchstart','scroll','input'].forEach(ev => addEventListener(ev, () => { lastAct = Date.now(); }, {passive:true, capture:true}));
 setInterval(() => {
   const cat = studyCat();
-  const active = document.visibilityState==='visible' && cat && (Date.now()-lastAct < 90000 || kvTimer);
+  const active = cat && ((document.visibilityState==='visible' && (Date.now()-lastAct < 90000 || kvTimer)) || cat==='hoeren');
   if (!active) return;
   const k = todayKey(), before = PROF.tm[k]||0;
   PROF.cat = PROF.cat || {}; const dc = PROF.cat[k] = PROF.cat[k] || {}; dc[cat] = (dc[cat]||0) + 5;
@@ -2471,6 +2498,79 @@ function updateProfBtn(){
   { const pi = document.getElementById('profIni'); if (PROF.name && PROF.name.trim()) pi.textContent = PROF.name.trim()[0].toUpperCase(); else pi.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4.5 20c1.2-3.6 4-5.3 7.5-5.3s6.3 1.7 7.5 5.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'; }
 }
 
+
+/* ===== Hörtraining (SWR-Nachrichten) – v2.30 ===== */
+const HR_MP3 = 'https://swr-pd.ard-mcdn.de/swr/swraktuell-radio/nachrichten.mp3';
+const HR_PAGE = 'https://www.swr.de/swraktuell-radio/nachrichten-104.html';
+const HR = {a:null, title:'', loaded:0, rate:1, err:false};
+const hrTime = () => { const m = (HR.title||'').match(/(\d{1,2}:\d{2})\s*Uhr/); return m ? m[1]+' Uhr' : ''; };
+const hrDate = () => (HR.title||'').split(',')[0].trim();
+const HP_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>';
+const PLAY_SVG = '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+const PAUSE_SVG = '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
+function hrState(){ const h = PROF.hr || {}; return h.d===todayKey() ? h : {d:todayKey(), n:0, t:''}; }
+function hrRow(){ const h = hrState(), done = h.n >= 2;
+  return `<div class="hrw"><a class="li" href="#hoeren"><i style="background:linear-gradient(135deg,#0f5e8c,#1a8f9e)">${HP_SVG}</i><span><b>Hörtraining · SWR-Nachrichten</b><small>${done ? 'heute 2× gehört ✓' : h.n===1 ? 'heute 1× gehört · noch einmal' : 'heute noch nicht gehört'}${h.t ? ' · '+esc(h.t) : ''}</small></span>${done ? '<em class="hok">✓</em>' : `<em class="hpl">${PLAY_SVG.replace(/30/g,'18')}</em>`}</a></div>`; }
+function hrFmt(t){ if (!isFinite(t)) return '–:––'; t = Math.max(0, Math.round(t)); return Math.floor(t/60)+':'+String(t%60).padStart(2,'0'); }
+async function hrLoadTitle(){
+  try{ const r = await fetch(HR_PAGE, {cache:'no-store'}); const t = await r.text();
+    const m = t.match(/<h1[^>]*class="headline"[^>]*>([^<]+)/); if (m){ HR.title = m[1].replace(/\s*-\s*SWR Aktuell Nachrichten\s*$/,'').replace(/&nbsp;/g,' ').trim(); }
+  }catch(e){}
+  if (currentView()==='hoeren') hrPaint();
+}
+function hrAudio(fresh){
+  if (HR.a && !fresh) return HR.a;
+  if (HR.a){ HR.a.pause(); HR.a.src = ''; }
+  const a = HR.a = new Audio(HR_MP3 + '?t=' + Math.floor(Date.now()/600000));
+  a.preload = 'metadata'; a.playbackRate = HR.rate; HR.err = false; HR.counted = false; HR.loaded = Date.now();
+  a.addEventListener('timeupdate', hrTick); a.addEventListener('loadedmetadata', hrPaint); a.addEventListener('play', hrPaint); a.addEventListener('pause', hrPaint);
+  a.addEventListener('ended', () => { hrDone(); hrPaint(); });
+  a.addEventListener('error', () => { HR.err = true; hrPaint(); });
+  if ('mediaSession' in navigator){ try{ navigator.mediaSession.metadata = new MediaMetadata({title: HR.title || 'SWR Aktuell Nachrichten', artist:'SWR Aktuell', album:'B2-Gipfel · Hörtraining'});
+    navigator.mediaSession.setActionHandler('seekbackward', () => hrSeek(-10)); navigator.mediaSession.setActionHandler('seekforward', () => hrSeek(10)); }catch(e){} }
+  return a;
+}
+function hrDone(){ if (HR.counted) return; HR.counted = true; const h = hrState(); h.n = (h.n||0) + 1; h.t = hrTime() || h.t || ''; PROF.hr = h; PROF.t = Date.now(); persist();
+  toast(h.n===1 ? '1× gehört – jetzt noch einmal! 🎧' : h.n===2 ? 'Hörtraining für heute geschafft ✓' : h.n+'× gehört ✓'); }
+function hrTick(){ const a = HR.a; if (!a) return;
+  if (!HR.counted && a.duration && a.currentTime / a.duration > 0.95) hrDone();
+  const b = $('#hrBar'); if (!b) return; b.max = a.duration || 0; if (!HR.drag) b.value = a.currentTime;
+  b.style.setProperty('--p', (a.duration ? a.currentTime/a.duration*100 : 0)+'%');
+  $('#hrCur').textContent = hrFmt(a.currentTime); $('#hrRem').textContent = a.duration ? '−'+hrFmt(a.duration - a.currentTime) : '–:––'; }
+function hrSeek(d){ const a = HR.a; if (!a) return; a.currentTime = Math.max(0, Math.min((a.duration||0), a.currentTime + d)); hrTick(); }
+function hrPause(){ if (HR.a && !HR.a.paused) HR.a.pause(); }
+function hrPaint(){
+  const el = $('#hrArea'); if (!el || currentView()!=='hoeren') return;
+  const a = HR.a, playing = a && !a.paused, h = hrState();
+  const d = new Date(); const WD = ['So','Mo','Di','Mi','Do','Fr','Sa'];
+  const rnd = n => `<span class="${h.n>=n ? 'dn' : h.n===n-1 ? 'on' : ''}">${n}. Hören${h.n>=n ? ' ✓' : ''}</span>`;
+  el.innerHTML = `<div class="g-head"><a class="btn" href="#pruefung" style="text-decoration:none">← Prüfung</a><h1>Hörtraining</h1></div>
+  <div class="hr">
+    <p class="hr-sub">SWR-Nachrichten · gleiche Nachricht 2× hören</p>
+    <div class="hr-pl">
+      <div class="hr-src"><i></i>SWR Aktuell · Nachrichten</div>
+      <div class="hr-t">${hrTime() ? 'Nachrichten von '+esc(hrTime()) : 'Aktuelle Nachrichten'}</div>
+      <div class="hr-d">${HR.err ? 'Audio konnte nicht geladen werden – Internet prüfen.' : [hrDate() ? esc(hrDate()) : '', a && a.duration ? hrFmt(a.duration)+' Min' : 'wird stündlich aktualisiert'].filter(Boolean).join(' · ')}</div>
+      <input type="range" id="hrBar" class="hr-bar" min="0" max="${a && a.duration || 0}" step="0.1" value="${a ? a.currentTime : 0}" aria-label="Position">
+      <div class="hr-tm"><span id="hrCur">${hrFmt(a ? a.currentTime : 0)}</span><span id="hrRem">${a && a.duration ? '−'+hrFmt(a.duration - a.currentTime) : '–:––'}</span></div>
+      <div class="hr-ctl"><button class="hr-s" data-hr="b" aria-label="10 Sekunden zurück">−10</button><button class="hr-p" data-hr="p" aria-label="${playing?'Pause':'Abspielen'}">${playing ? PAUSE_SVG : PLAY_SVG}</button><button class="hr-s" data-hr="f" aria-label="10 Sekunden vor">+10</button></div>
+      <div class="hr-row"><div class="hr-rnd">${rnd(1)}${rnd(2)}</div><div class="hr-sp">${[0.8,1,1.2].map(v => `<button data-hrs="${v}" class="${HR.rate===v?'on':''}">${String(v).replace('.',',')}×</button>`).join('')}</div></div>
+    </div>
+    <div class="hr-tip">📝 Auf Papier notieren: <b>Wer? · Was? · Wann? · Wo?</b></div>
+    <button class="btn hr-new" data-hr="n">↻ Neueste Nachrichten laden</button>
+  </div>`;
+  hrTick();
+}
+function renderHoeren(){ if (!HR.a || Date.now() - HR.loaded > 15*60000) { if (!HR.a || HR.a.paused) hrAudio(true); } hrPaint(); hrLoadTitle(); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-hr],[data-hrs]'); if (!b) return;
+  if (b.dataset.hrs){ HR.rate = +b.dataset.hrs; if (HR.a) HR.a.playbackRate = HR.rate; hrPaint(); return; }
+  const k = b.dataset.hr, a = hrAudio(false);
+  if (k==='p'){ if (a.paused){ if (a.ended) { a.currentTime = 0; HR.counted = false; } else if (HR.counted && a.currentTime < 1) HR.counted = false; a.playbackRate = HR.rate; a.play().catch(() => { HR.err = true; hrPaint(); }); } else a.pause(); }
+  if (k==='b') hrSeek(-10); if (k==='f') hrSeek(10);
+  if (k==='n'){ hrAudio(true); HR.title = ''; hrPaint(); hrLoadTitle(); toast('Neueste Nachrichten geladen'); }
+});
+document.addEventListener('input', e => { if (e.target.id!=='hrBar' || !HR.a) return; HR.drag = true; HR.a.currentTime = +e.target.value; hrTick(); HR.drag = false; });
 /* ===== Heute (Startseite) – v2.22 ===== */
 const HT_IC = {
   book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7"/>',
@@ -2530,6 +2630,7 @@ function renderHeute(){
       <div class="st" style="flex:1;min-width:0"><b>${head}</b><span>${sk ? htI('flame',15)+' '+sk+(sk===1?' Tag':' Tage')+' in Folge' : 'Tagesziel: '+PROF.goal+' Minuten'}</span><div class="week">${week}</div></div></div>
       <button class="go" data-ht="go" ${rep+nw ? '' : 'disabled'}>${htI('go',22)}${rep+nw ? 'Weiterlernen · ca. '+est+' Min' : 'Alles erledigt ✓'}</button>
       <div class="chips"><button class="chip" data-ht="rep"><b>${rep}</b><small>wiederholen</small></button><button class="chip" data-ht="new"><b>${nw}</b><small>neue Wörter</small></button><button class="chip" data-ht="gram"><b>1</b><small>Grammatik</small></button></div></div>
+    ${hrRow()}
     ${items.length ? `<div class="lbl">Neu im Unterricht</div><div class="list">${items.join('')}</div>` : ''}
   </div>`;
 }
@@ -3462,7 +3563,7 @@ function crumbs(){
 }
 new MutationObserver(() => { crumbs(); clearTimeout(decoLabels.t); decoLabels.t = setTimeout(() => decoLabels(), 0); }).observe(document.body, {childList:true, subtree:true});
 setTimeout(() => { crumbs(); decoLabels(); }, 0);
-const NAV_LBL = {wortschatz:'Wortschatz', liste:'Wortschatz', lernen:'Lernen', buch:'Buch', grammatik:'Grammatik', pruefung:'Prüfung', schreiben:'Schreiben', kurzvortrag:'Kurzvortrag', modell:'Modelltests'};
+const NAV_LBL = {wortschatz:'Wortschatz', liste:'Wortschatz', lernen:'Lernen', buch:'Buch', grammatik:'Grammatik', pruefung:'Prüfung', schreiben:'Schreiben', kurzvortrag:'Kurzvortrag', modell:'Modelltests', hoeren:'Hörtraining'};
 let pfFrom = 'Wortschatz';
 window.addEventListener('hashchange', e => { const o = (e.oldURL.split('#')[1]||'wortschatz').split('/')[0]; if (location.hash.startsWith('#profil') && NAV_LBL[o]) pfFrom = NAV_LBL[o]; setTimeout(() => { const u = document.querySelector('#profArea .cr-up'); if (u) u.textContent = pfSub ? 'Profil' : pfFrom; }, 0); });
 new MutationObserver(() => { const u = document.querySelector('#profArea .cr-up'), want = pfSub ? 'Profil' : pfFrom; if (u && u.textContent!==want) u.textContent = want; }).observe(document.getElementById('profArea'), {childList:true, subtree:true});
