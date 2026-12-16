@@ -1468,7 +1468,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.28.2', APP_BUILD = 216, APP_DATE = '16. Dezember 2026';
+const APP_VERSION = '2.29.0', APP_BUILD = 217, APP_DATE = '16. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -1809,7 +1809,7 @@ function cardBack(c){
   const fam = (c.parent ? `<span class="par">gehört zu: ${fmtWord(c.parent)}</span>` : '') + (c.family||[]).slice(0,8).map(f => `<span>${fmtWord(f)}</span>`).join('');
   return `<div class="back-body">
     <div>
-      ${c.group ? `<div class="group" style="margin-bottom:4px">${esc(c.group)}</div>`:''}
+      ${c.group || c.label ? `<div class="group" style="margin-bottom:4px">${esc(c.group || c.label)}</div>`:''}
       <div class="back-word">${fmtWord(c.front)}</div>
       ${trLine(c)}<!-- TR -->
     </div>
@@ -1869,7 +1869,6 @@ function head(c){
     <span class="tag lv${isCourse(c)?' kurs':''}" title="${esc(c.lessonLabel)}">${esc(shortLabel(c))}</span>
     ${mt ? `<span class="tag mt-niveau" title="Sprachniveau (geschätzt)">${esc(c.level)}</span>`:''}
     ${!mt && c.lv ? `<span class="tag mt-niveau wn" title="${c.lvg ? 'Sprachniveau (geschätzt nach Worthäufigkeit)' : 'Sprachniveau laut Goethe-/ÖSD-Wortliste'}">${esc(c.lv)}</span>`:''}
-    ${c.label ? `<span class="tag lab">${esc(c.label)}</span>`:''}
 </div>
     ${c.level!=='G' && c.level!=='S' ? `<a class="iconbtn cbz o leo" href="https://dict.leo.org/german-english/${encodeURIComponent(leoTerm(c.front))}" target="_blank" rel="noopener" title="In LEO nachschlagen" aria-label="In LEO nachschlagen"><span class="cbz-emo">🦁</span></a>`:''}
     <button class="iconbtn cbz s" data-act="speak" title="Vorlesen (S)" aria-label="Vorlesen"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -1909,7 +1908,7 @@ function renderCard(){
   const stc = {k:'var(--ok)',u:'var(--mid)',x:'var(--bad)'}[st(c)] || 'transparent';
   ['#faceFront','#faceBack'].forEach(x => { $(x).style.setProperty('--lvc', lvc); $(x).style.setProperty('--stc', stc); });
   $('#faceFront').innerHTML = head(c) + `<div class="front-body">
-      ${c.group && !rev ? `<div class="group">${esc(c.group)}</div>`:''}
+      ${(c.group || c.label) && !rev ? `<div class="group">${esc(c.group || c.label)}</div>`:''}
       <div class="word ${plainT(frontText).length>48?'long':''}">${rev ? fmt(frontText) : fmtWord(frontText)}</div>
       <div class="hint">${rev ? 'Welches Wort ist gemeint?' : (c.level==='G' ? esc(plainT(c.group)) : c.level==='S' ? 'Welche Redemittel kennst du dafür?' : c.parent ? 'Wortfamilie von '+esc(plainT(c.parent.split(/\ue006\s*\ue005/)[0]).replace(/^(r|e|s)\s+/,'').split(/[+(=→]/)[0].trim()) : 'Was bedeutet das?')}</div>
     </div><div class="tap">Tippen zum Umdrehen</div>`;
