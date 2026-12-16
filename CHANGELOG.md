@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.27.0 — 2026-12-16 (Build 213)
+- Grammatik „Das Verb lassen“: neue Bedeutung 5 – **sich lassen + Infinitiv (= man kann)** mit den Beispielen von der Tafel, Erklärungen (leicht/gut/schwer, -bar-Adjektive, Vergangenheit, Unterschied zu „etwas machen lassen“) und 6 neuen Übungen (jetzt 13).
+
 ## 2.26.0 — 2026-12-16 (Build 212)
 - Meine Wörter: Hinweis bei doppelten Wörtern. Gibt es das Wort schon in „Meine Wörter“, erscheint ein gelber Hinweis mit „Öffnen“, und der Knopf heißt „Trotzdem speichern“. Gibt es das Wort schon im Kurs, steht dort, in welchem Unterricht.
 
