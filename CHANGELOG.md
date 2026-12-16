@@ -6,6 +6,13 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.28.0 — 2026-12-16 (Build 214)
+- Sprachniveau auf den Karten (Kurs und Buch), wie bei den Modelltests: kleines Schild A1 · A2 · B1 · B2 · C1 neben der Quelle.
+  - A1–B1: laut den offiziellen Wortlisten von Goethe-Institut/ÖSD (Start Deutsch 1, Goethe-Zertifikat A2, Zertifikat B1).
+  - Nicht in diesen Listen → geschätzt über die Worthäufigkeit (B2 oder C1); der Tooltip zeigt „geschätzt“.
+  - Feste Wendungen und Sätze bekommen kein Schild. Modelltests unverändert.
+- Werkzeug: tools/levels.py.
+
 ## 2.27.0 — 2026-12-16 (Build 213)
 - Grammatik „Das Verb lassen“: neue Bedeutung 5 – **sich lassen + Infinitiv (= man kann)** mit den Beispielen von der Tafel, Erklärungen (leicht/gut/schwer, -bar-Adjektive, Vergangenheit, Unterschied zu „etwas machen lassen“) und 6 neuen Übungen (jetzt 13).
 
