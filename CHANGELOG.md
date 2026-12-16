@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.26.0 — 2026-12-16 (Build 212)
+- Meine Wörter: Hinweis bei doppelten Wörtern. Gibt es das Wort schon in „Meine Wörter“, erscheint ein gelber Hinweis mit „Öffnen“, und der Knopf heißt „Trotzdem speichern“. Gibt es das Wort schon im Kurs, steht dort, in welchem Unterricht.
+
 ## 2.25.0 — 2026-12-16 (Build 211)
 - Unterricht 39 (16. Dezember): 6 neue Karten – schneidern, maßschneidern, zuschneiden, messen, der Klempner, gering = geringfügig – mit Übersetzungen und Wortzerlegung.
 - Grammatik „Drei Varianten des Verbs werden“: Quelle jetzt Unterricht 38–39.

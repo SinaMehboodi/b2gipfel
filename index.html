@@ -985,6 +985,11 @@ a.g-tile.hub{text-decoration:none;color:inherit}
 .pf-stat{display:grid!important;grid-template-columns:32px minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-items:center;align-content:center;padding:12px!important}.pf-stat b{align-self:end}.pf-stat span{align-self:start}
 .pf-stat .xi{grid-row:1/3;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}.pf-stat .xi svg{width:17px;height:17px}
 .pf-stat b{font-size:22px!important;line-height:1.15!important}.pf-stat span{font-size:15px!important;line-height:1.25}
+/* Meine Wörter: Doppelt-Hinweis (v2.26) */
+.my-dup{margin:-4px 0 10px;display:grid;gap:6px;font-size:15px}
+.my-dup .dw{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,#e0a100 16%,var(--surface));border:1.5px solid color-mix(in srgb,#e0a100 55%,transparent);color:var(--ink)}
+.my-dup .dw b{font-weight:700}.my-dup .dw .btn{margin-left:auto;min-height:34px;padding:0 12px;font-size:15px}
+.my-dup .di{padding:8px 12px;border-radius:14px;background:var(--surface-2);color:var(--muted)}
 /* Meine Wörter: zwei gleich breite Knöpfe, neutral, farbiges Symbol (v2.5.2) */
 .my-head{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
 .my-head .my-b:only-child{grid-column:1/-1}
@@ -1358,6 +1363,7 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
     <label class="my-art" data-for="nomen">Artikel<select id="myArt"><option value="der">der</option><option value="die">die</option><option value="das">das</option></select></label>
     <label style="flex:1">Wort *<input id="myW" required placeholder="z. B. sich bewerben + um + AKK"></label>
   </div>
+  <div id="myDup" class="my-dup" hidden></div>
   <label data-for="nomen">Plural (optional)<input id="myPl" placeholder="z. B. -e, -en, ̈-er"></label>
   <div class="my-verb" data-for="verb">
     <label>Präsens (er/sie)<input id="myPres" placeholder="er bewirbt sich"></label>
@@ -1462,7 +1468,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.25.0', APP_BUILD = 211, APP_DATE = '16. Dezember 2026';
+const APP_VERSION = '2.26.0', APP_BUILD = 212, APP_DATE = '16. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2804,7 +2810,7 @@ function myOpen(id){
   myPos = x ? x.pos : 'nomen';
   [['myW','w'],['myPl','pl'],['myPres','pres'],['myPrat','prat'],['myPerf','perf'],['myDef','def'],['myEx1','ex1'],['myEx2','ex2']].forEach(([el,k]) => $('#'+el).value = x ? (x[k]||'') : '');
   $('#myArt').value = x && x.art ? x.art : 'der';
-  $('#myDel').hidden = !x; myDelReset(); myField = $('#myW'); mySyncPos(); myPreview();
+  $('#myDel').hidden = !x; myDelReset(); myField = $('#myW'); mySyncPos(); myPreview(); myDupShow();
   $('#myDlg').showModal(); setTimeout(() => $('#myW').focus(), 50);
 }
 function mySyncPos(){
@@ -2830,6 +2836,17 @@ function myMark(k){
   f.value = f.value.slice(0,a) + lead + '['+k+':'+core+']' + trail + f.value.slice(b);
   f.focus(); const pos = a + lead.length + core.length + 4; f.setSelectionRange(pos, pos); myPreview();
 }
+function myKey(w){ return String(w||'').replace(/\[[ADG]:([^\]]*)\]/g,'$1').toLowerCase().replace(/^\s*(der|die|das|r|e|s)\s+/,'').split(/\s*(?:\+|\(|=|,|;|\/|↔)/)[0].replace(/[.!?…]+$/,'').replace(/\s+/g,' ').trim(); }
+function myDupInfo(w){ const k = myKey(w); if (k.length < 2) return {my:null, course:[]};
+  const my = MY.find(m => m.id!==myEditing && myKey(m.w)===k) || null;
+  const course = []; const seen = new Set();
+  CARDS.forEach(c => { if (c.level==='Mein' || myKey(c.front)!==k) return; const lb = c.lessonLabel || (c.level ? c.level+'-Kurs' : 'Kurs'); if (!seen.has(lb)){ seen.add(lb); course.push(lb); } });
+  return {my, course}; }
+function myDupShow(){ const el = $('#myDup'); if (!el) return; const {my, course} = myDupInfo($('#myW').value);
+  let h = '';
+  if (my) h += `<div class="dw"><b>Schon in „Meine Wörter“:</b> ${fmtWord(mkMarks(myFront(my)))}<button type="button" class="btn" data-myopen="${my.id}">Öffnen</button></div>`;
+  if (course.length) h += `<div class="di">Gibt es schon im Kurs: ${esc(course.slice(0,3).join(' · '))}${course.length>3?' …':''}</div>`;
+  el.innerHTML = h; el.hidden = !h; const sb = $('#mySave'), tn = sb && sb.lastChild; if (tn && tn.nodeType===3) tn.nodeValue = my ? 'Trotzdem speichern' : 'Speichern'; }
 function mySave(){
   const d = myData();
   if (!d.w){ toast('Bitte ein Wort eingeben.'); $('#myW').focus(); return; }
@@ -2838,12 +2855,13 @@ function mySave(){
   persist(); $('#myDlg').close(); assemble(); renderOverview(); toast(myEditing ? 'Gespeichert ✓' : 'Neue Karte erstellt ✓');
 }
 document.addEventListener('focusin', e => { if (e.target.closest && e.target.closest('#myForm') && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) myField = e.target; });
-document.addEventListener('input', e => { if (e.target.closest && e.target.closest('#myForm')) myPreview(); });
+document.addEventListener('input', e => { if (e.target.closest && e.target.closest('#myForm')){ myPreview(); if (e.target.id==='myW') myDupShow(); } });
 document.addEventListener('pointerdown', e => { if (e.target.closest('[data-mark]')) e.preventDefault(); }, true); // keep text selection
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
   if (t.id==='myNew'){ myOpen(null); return; }
   if (t.dataset.myedit){ myOpen(t.dataset.myedit); return; }
+  if (t.dataset.myopen){ myOpen(t.dataset.myopen); return; }
   if (t.id==='myStudy'){ startSession(shuffle(CARDS.filter(c => c.level==='Mein')), 'Meine Wörter', {back:'wortschatz'}); return; }
   if (t.dataset.pos){ myPos = t.dataset.pos; mySyncPos(); myPreview(); return; }
   if (t.dataset.mark){ myMark(t.dataset.mark); return; }
