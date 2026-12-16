@@ -1195,6 +1195,13 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 .hr-sp{display:flex;gap:3px;background:rgba(0,0,0,.2);border-radius:12px;padding:3px}.hr-sp button{border:0;background:none;color:#fff;padding:6px 9px;border-radius:9px;font:700 13px var(--f-body);cursor:pointer}.hr-sp .on{background:#fff;color:#0f5e8c}
 .hr-tip{margin:12px 2px 0;padding:12px 14px;border-radius:16px;background:var(--surface-2);font-size:15px;color:var(--muted)}.hr-tip b{color:var(--ink)}
 .hr-new{width:100%;margin-top:12px;min-height:48px}
+.hr-lbl{display:flex;justify-content:space-between;align-items:baseline;font:700 15px var(--f-body);color:var(--muted);margin:20px 2px 8px}.hr-lbl span{font-weight:400;font-size:13px}
+.hr-empty{color:var(--muted);font-size:15px;margin:0 2px}
+.hr-hist{background:var(--surface);border:1.5px solid var(--line);border-radius:20px;overflow:hidden}
+.hr-hist .hh{display:flex;align-items:center;gap:10px;padding:11px 14px}.hr-hist .hh+.hh{border-top:1px solid var(--line)}
+.hr-hist span{flex:1;min-width:0}.hr-hist b{display:block;font:700 17px var(--f-body);color:var(--ink)}.hr-hist small{display:block;font-size:13px;color:var(--muted)}
+.hr-hist em{font:700 13px var(--f-body);font-style:normal;padding:4px 9px;border-radius:9px;background:var(--surface-2);color:var(--muted);flex:none}.hr-hist em.ok{background:color-mix(in srgb,var(--ok) 14%,var(--surface));color:var(--ok)}
+.hr-more{width:100%;margin-top:10px}
 .ht .hrw{margin:0 0 12px}.ht .hrw .li{background:var(--surface);border:1.5px solid var(--line);border-radius:20px}
 .ht .hpl{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#1a8f9e;color:#fff;flex:none;font-style:normal}
 .ht .hok{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ok) 16%,var(--surface));color:var(--ok);font:700 19px var(--f-body);flex:none;font-style:normal}
@@ -1494,7 +1501,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.30.1', APP_BUILD = 220, APP_DATE = '16. Dezember 2026';
+const APP_VERSION = '2.31.0', APP_BUILD = 221, APP_DATE = '16. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -1536,7 +1543,9 @@ function mergeRemote(r){
   if (Array.isArray(r.my)){ const m = new Map(MY.map(x => [x.id, x])); r.my.forEach(x => { const a = m.get(x.id); if (!a || (x.t||0) > (a.t||0)) m.set(x.id, x); }); MY = [...m.values()]; }
   if (r.pr){ const tm = {...PROF.tm}; for (const k in (r.pr.tm||{})) tm[k] = Math.max(tm[k]||0, r.pr.tm[k]);
     const cat = {...(PROF.cat||{})}; for (const d in (r.pr.cat||{})){ cat[d] = {...(cat[d]||{})}; for (const c in r.pr.cat[d]) cat[d][c] = Math.max(cat[d][c]||0, r.pr.cat[d][c]); }
-    if ((r.pr.t||0) > (PROF.t||0)) PROF = {...PROF, goal:r.pr.goal||PROF.goal, name:r.pr.name||'', lang:r.pr.lang||PROF.lang||'none', zer:!!r.pr.zer, tx:!!r.pr.tx, au:r.pr.au!==false, t:r.pr.t}; PROF.tm = tm; PROF.cat = cat; }
+    if ((r.pr.t||0) > (PROF.t||0)) PROF = {...PROF, goal:r.pr.goal||PROF.goal, name:r.pr.name||'', lang:r.pr.lang||PROF.lang||'none', zer:!!r.pr.zer, tx:!!r.pr.tx, au:r.pr.au!==false, t:r.pr.t, exam:r.pr.exam!==undefined ? r.pr.exam : PROF.exam, ob:r.pr.ob||PROF.ob}; PROF.tm = tm; PROF.cat = cat;
+    if (r.pr.hr && (!PROF.hr || r.pr.hr.d > PROF.hr.d || (r.pr.hr.d===PROF.hr.d && (r.pr.hr.n||0) > (PROF.hr.n||0)))) PROF.hr = r.pr.hr;
+    if (Array.isArray(r.pr.hrh)){ const m = new Map((PROF.hrh||[]).map(x => [x.k, x])); r.pr.hrh.forEach(x => { const y = m.get(x.k); if (!y || (x.n||0) > (y.n||0)) m.set(x.k, x); }); PROF.hrh = [...m.values()].sort((a, b) => b.at - a.at).slice(0, 200); } }
 }
 async function initCloud(){
   if (!window.claude || !window.claude.use) return;
@@ -2530,7 +2539,9 @@ function hrAudio(fresh){
     navigator.mediaSession.setActionHandler('seekbackward', () => hrSeek(-10)); navigator.mediaSession.setActionHandler('seekforward', () => hrSeek(10)); }catch(e){} }
   return a;
 }
-function hrDone(){ if (HR.counted) return; HR.counted = true; const h = hrState(); h.n = (h.n||0) + 1; h.t = hrTime() || h.t || ''; PROF.hr = h; PROF.t = Date.now(); persist();
+function hrDone(){ if (HR.counted) return; HR.counted = true; const h = hrState(); h.n = (h.n||0) + 1; h.t = hrTime() || h.t || ''; PROF.hr = h;
+  const H = PROF.hrh = PROF.hrh || [], key = HR.title || ('?'+todayKey()+' '+new Date().getHours());
+  let x = H.find(y => y.k===key); if (x){ x.n++; x.at = Date.now(); } else { H.unshift({k:key, b:hrDate(), t:hrTime(), n:1, at:Date.now()}); if (H.length > 200) H.length = 200; } PROF.t = Date.now(); persist();
   toast(h.n===1 ? '1× gehört – jetzt noch einmal! 🎧' : h.n===2 ? 'Hörtraining für heute geschafft ✓' : h.n+'× gehört ✓'); }
 function hrTick(){ const a = HR.a; if (!a) return;
   if (!HR.counted && a.duration && a.currentTime / a.duration > 0.95) hrDone();
@@ -2539,6 +2550,13 @@ function hrTick(){ const a = HR.a; if (!a) return;
   $('#hrCur').textContent = hrFmt(a.currentTime); $('#hrRem').textContent = a.duration ? '−'+hrFmt(a.duration - a.currentTime) : '–:––'; }
 function hrSeek(d){ const a = HR.a; if (!a) return; a.currentTime = Math.max(0, Math.min((a.duration||0), a.currentTime + d)); hrTick(); }
 function hrPause(){ if (HR.a && !HR.a.paused) HR.a.pause(); }
+function hrHist(){
+  const H = PROF.hrh || []; if (!H.length) return `<div class="hr-lbl">Verlauf</div><p class="hr-empty">Noch keine Nachrichten gehört. Wenn eine Sendung zu Ende gehört ist, erscheint sie hier.</p>`;
+  const WD = ['So','Mo','Di','Mi','Do','Fr','Sa'];
+  const when = ts => { const d = new Date(ts); return WD[d.getDay()]+', '+d.getDate()+'.'+(d.getMonth()+1)+'. · '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); };
+  const shown = H.slice(0, HR.all ? H.length : 10);
+  return `<div class="hr-lbl">Verlauf <span>${H.length} ${H.length===1?'Sendung':'Sendungen'}</span></div><div class="hr-hist">${shown.map(x => `<div class="hh"><span><b>Nachrichten ${x.t ? 'von '+esc(x.t) : ''}</b><small>${x.b ? esc(x.b)+' · ' : ''}gehört ${x.b && x.b.startsWith(new Date(x.at).getDate()+'.') ? 'um '+when(x.at).split(' · ')[1] : when(x.at)}</small></span><em class="${x.n>=2?'ok':''}">${x.n}×${x.n>=2?' ✓':''}</em></div>`).join('')}</div>${H.length > 10 && !HR.all ? '<button class="btn hr-more" data-hr="all">Alle anzeigen</button>' : ''}`;
+}
 function hrPaint(){
   const el = $('#hrArea'); if (!el || currentView()!=='hoeren') return;
   const a = HR.a, playing = a && !a.paused, h = hrState();
@@ -2558,6 +2576,7 @@ function hrPaint(){
     </div>
     <div class="hr-tip">📝 Auf Papier notieren: <b>Wer? · Was? · Wann? · Wo?</b></div>
     <button class="btn hr-new" data-hr="n">↻ Neueste Nachrichten laden</button>
+    ${hrHist()}
   </div>`;
   hrTick();
 }
@@ -2568,6 +2587,7 @@ document.addEventListener('click', e => {
   const k = b.dataset.hr, a = hrAudio(false);
   if (k==='p'){ if (a.paused){ if (a.ended) { a.currentTime = 0; HR.counted = false; } else if (HR.counted && a.currentTime < 1) HR.counted = false; a.playbackRate = HR.rate; a.play().catch(() => { HR.err = true; hrPaint(); }); } else a.pause(); }
   if (k==='b') hrSeek(-10); if (k==='f') hrSeek(10);
+  if (k==='all'){ HR.all = true; hrPaint(); return; }
   if (k==='n'){ hrAudio(true); HR.title = ''; hrPaint(); hrLoadTitle(); toast('Neueste Nachrichten geladen'); }
 });
 document.addEventListener('input', e => { if (e.target.id!=='hrBar' || !HR.a) return; HR.drag = true; HR.a.currentTime = +e.target.value; hrTick(); HR.drag = false; });

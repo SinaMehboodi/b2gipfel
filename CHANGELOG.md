@@ -6,6 +6,10 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.31.0 — 2026-12-16 (Build 221)
+- Hörtraining: neuer **Verlauf** – jede zu Ende gehörte Sendung mit Datum, Uhrzeit der Sendung und wann gehört; „2× ✓“ wenn zweimal gehört. Die letzten 10 sichtbar, „Alle anzeigen“ für mehr (bis 200 gespeichert, auch im Backup).
+- Prüfungstermin, Hörtraining-Status und Verlauf werden jetzt auch zwischen Geräten abgeglichen.
+
 ## 2.30.1 — 2026-12-16 (Build 220)
 - Hörtraining: Nachrichten-Audio und Titel kommen immer direkt von SWR (nie aus dem Offline-Speicher), damit es wirklich die neueste Sendung ist.
 
