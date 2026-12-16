@@ -1205,6 +1205,16 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 .ht .hrw{margin:0 0 12px}.ht .hrw .li{background:var(--surface);border:1.5px solid var(--line);border-radius:20px}
 .ht .hpl{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#1a8f9e;color:#fff;flex:none;font-style:normal}
 .ht .hok{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ok) 16%,var(--surface));color:var(--ok);font:700 19px var(--f-body);flex:none;font-style:normal}
+
+.hr-mini{position:fixed;left:10px;right:10px;bottom:calc(76px + max(env(safe-area-inset-bottom),8px));z-index:34;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:18px;color:#fff;background:linear-gradient(135deg,#0f5e8c,#1a8f9e);box-shadow:0 12px 26px -10px rgba(10,80,110,.7)}
+.hr-mini[hidden]{display:none}
+.hr-mini button{border:0;cursor:pointer;flex:none}.hr-mini .hm-p{width:42px;height:42px;border-radius:50%;background:#fff;color:#0f5e8c;display:grid;place-items:center}
+.hr-mini .hm-m{flex:1;min-width:0;color:#fff;text-decoration:none}.hr-mini b{display:block;font:700 15px var(--f-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hr-mini small{font-size:13px;opacity:.88}
+.hr-mini i{display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.3);margin-top:4px}.hr-mini u{display:block;height:100%;border-radius:2px;background:#fff}
+.hr-mini .hm-x{height:34px;min-width:34px;padding:0 8px;border-radius:10px;background:rgba(255,255,255,.18);color:#fff;font:700 13px var(--f-body)}
+body.hr-mini-on main.wrap{padding-bottom:calc(220px + env(safe-area-inset-bottom))}
+@media (min-width:900px){.hr-mini{left:auto;right:20px;width:380px;bottom:20px}}
+.hr-chip{flex:none;display:flex;align-items:center;gap:2px;height:34px;padding:0 8px;border:0;border-radius:12px;background:color-mix(in srgb,#1a8f9e 14%,var(--surface));color:#1a8f9e;cursor:pointer}.hr-chip[hidden]{display:none}.hr-chip.on{background:#1a8f9e;color:#fff}
 .ht-ob .ob-t{font:700 19px var(--f-body);color:var(--ink)}.ht-ob p{margin:4px 0 10px;color:var(--muted);font-size:15px}
 .ht-ob input{width:100%;box-sizing:border-box;min-height:46px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font:400 17px var(--f-body);background:var(--surface-2);color:var(--ink)}
 .ht-ob .ob-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}.ht-ob .ob-g button{min-height:40px;border-radius:12px;border:1.5px solid var(--line);background:none;color:var(--ink);font:700 15px var(--f-body)}
@@ -1309,6 +1319,7 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
       <button class="sb-back" id="exitStudy" aria-label="Zurück" title="Zurück"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="sb-mid"><div class="sb-top"><div class="title" id="sessTitle"></div><div class="count" id="sessCount"></div></div>
       <div class="progress"><span id="sessBar"></span></div></div>
+      <button class="hr-chip" id="hrChip" hidden aria-label="Nachrichten abspielen/pausieren"></button>
     </div>
     <div id="studyArea">
       <div class="stage">
@@ -1412,6 +1423,7 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
   <div class="my-prev"><div class="lbl">Vorschau</div><div id="myPrev"></div></div>
   <div class="row"><button type="button" class="ac dl" id="myDel" hidden aria-label="Löschen" title="Löschen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7m-7 0 1 12.5h8L17 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="sp" style="flex:1"></span><button class="ac cn" value="cancel" id="myCancel">Abbrechen</button><button class="ac sv" id="mySave" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Speichern</button></div>
 </form></dialog>
+<div class="hr-mini" id="hrMini" hidden></div>
 <div class="dock" id="dock"><div class="dock-inner">
   <span class="info" id="dockInfo"></span>
   <select id="optOrder" aria-label="Reihenfolge"><option value="orig">🔢 Original</option><option value="shuffle">🔀 Gemischt</option></select>
@@ -1501,7 +1513,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.31.0', APP_BUILD = 221, APP_DATE = '16. Dezember 2026';
+const APP_VERSION = '2.32.0', APP_BUILD = 222, APP_DATE = '16. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2434,7 +2446,8 @@ function route(){
   if (v==='modell') renderMT();
   if (v==='heute') renderHeute();
   if (v!=='kurzvortrag') kvStop();
-  if (v==='hoeren') renderHoeren(); else hrPause();
+  if (v==='hoeren') renderHoeren();
+  hrMini();
   document.body.classList.toggle('studying', v==='lernen');
   renderDock();
   window.scrollTo(0,0);
@@ -2532,8 +2545,8 @@ function hrAudio(fresh){
   if (HR.a){ HR.a.pause(); HR.a.src = ''; }
   const a = HR.a = new Audio(HR_MP3 + '?t=' + Math.floor(Date.now()/600000));
   a.preload = 'metadata'; a.playbackRate = HR.rate; HR.err = false; HR.counted = false; HR.loaded = Date.now();
-  a.addEventListener('timeupdate', hrTick); a.addEventListener('loadedmetadata', hrPaint); a.addEventListener('play', hrPaint); a.addEventListener('pause', hrPaint);
-  a.addEventListener('ended', () => { hrDone(); hrPaint(); });
+  a.addEventListener('timeupdate', hrTick); a.addEventListener('loadedmetadata', hrPaint); a.addEventListener('play', () => { HR.closed = false; hrPaint(); hrMini(); }); a.addEventListener('pause', () => { hrPaint(); hrMini(); });
+  a.addEventListener('ended', () => { hrDone(); hrPaint(); hrMini(); });
   a.addEventListener('error', () => { HR.err = true; hrPaint(); });
   if ('mediaSession' in navigator){ try{ navigator.mediaSession.metadata = new MediaMetadata({title: HR.title || 'SWR Aktuell Nachrichten', artist:'SWR Aktuell', album:'B2-Gipfel · Hörtraining'});
     navigator.mediaSession.setActionHandler('seekbackward', () => hrSeek(-10)); navigator.mediaSession.setActionHandler('seekforward', () => hrSeek(10)); }catch(e){} }
@@ -2543,13 +2556,32 @@ function hrDone(){ if (HR.counted) return; HR.counted = true; const h = hrState(
   const H = PROF.hrh = PROF.hrh || [], key = HR.title || ('?'+todayKey()+' '+new Date().getHours());
   let x = H.find(y => y.k===key); if (x){ x.n++; x.at = Date.now(); } else { H.unshift({k:key, b:hrDate(), t:hrTime(), n:1, at:Date.now()}); if (H.length > 200) H.length = 200; } PROF.t = Date.now(); persist();
   toast(h.n===1 ? '1× gehört – jetzt noch einmal! 🎧' : h.n===2 ? 'Hörtraining für heute geschafft ✓' : h.n+'× gehört ✓'); }
-function hrTick(){ const a = HR.a; if (!a) return;
+function hrTick(){ const a = HR.a; if (!a) return; if (currentView()!=='hoeren') { if (!HR.mt || Date.now()-HR.mt > 900){ HR.mt = Date.now(); hrMini(); } }
   if (!HR.counted && a.duration && a.currentTime / a.duration > 0.95) hrDone();
   const b = $('#hrBar'); if (!b) return; b.max = a.duration || 0; if (!HR.drag) b.value = a.currentTime;
   b.style.setProperty('--p', (a.duration ? a.currentTime/a.duration*100 : 0)+'%');
   $('#hrCur').textContent = hrFmt(a.currentTime); $('#hrRem').textContent = a.duration ? '−'+hrFmt(a.duration - a.currentTime) : '–:––'; }
 function hrSeek(d){ const a = HR.a; if (!a) return; a.currentTime = Math.max(0, Math.min((a.duration||0), a.currentTime + d)); hrTick(); }
 function hrPause(){ if (HR.a && !HR.a.paused) HR.a.pause(); }
+function hrMini(){
+  const a = HR.a, v = currentView(), m = $('#hrMini'), c = $('#hrChip'); if (!m || !c) return;
+  const live = !!(a && !HR.err && !HR.closed && (!a.paused || (a.currentTime > 0 && !a.ended)));
+  const showM = live && v!=='hoeren' && v!=='lernen', showC = live && v==='lernen';
+  m.hidden = !showM; c.hidden = !showC; document.body.classList.toggle('hr-mini-on', showM);
+  if (!live) return;
+  const ic = a.paused ? PLAY_SVG.replace(/30/g,'20') : PAUSE_SVG.replace(/28/g,'18');
+  c.innerHTML = HP_SVG.replace(/20/g,'16') + ic; c.classList.toggle('on', !a.paused);
+  if (showM){ const pct = a.duration ? a.currentTime/a.duration*100 : 0;
+    m.innerHTML = `<button class="hm-p" data-hm="p" aria-label="${a.paused?'Abspielen':'Pause'}">${ic}</button><a class="hm-m" href="#hoeren"><b>${hrTime() ? 'Nachrichten '+esc(hrTime()) : 'SWR-Nachrichten'}</b><small>${hrFmt(a.currentTime)} / ${hrFmt(a.duration)}</small><i><u style="width:${pct.toFixed(1)}%"></u></i></a><button class="hm-x" data-hm="b" aria-label="10 Sekunden zurück">−10</button><button class="hm-x" data-hm="x" aria-label="Schließen">✕</button>`; }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-hm],#hrChip'); if (!b || !HR.a) return; e.preventDefault();
+  const k = b.id==='hrChip' ? 'p' : b.dataset.hm, a = HR.a;
+  if (k==='p'){ if (a.paused) a.play().catch(() => {}); else a.pause(); }
+  if (k==='b') hrSeek(-10);
+  if (k==='x'){ a.pause(); HR.closed = true; }
+  hrMini();
+});
 function hrHist(){
   const H = PROF.hrh || []; if (!H.length) return `<div class="hr-lbl">Verlauf</div><p class="hr-empty">Noch keine Nachrichten gehört. Wenn eine Sendung zu Ende gehört ist, erscheint sie hier.</p>`;
   const WD = ['So','Mo','Di','Mi','Do','Fr','Sa'];
