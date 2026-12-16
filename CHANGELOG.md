@@ -6,6 +6,11 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.25.0 — 2026-12-16 (Build 211)
+- Unterricht 39 (16. Dezember): 6 neue Karten – schneidern, maßschneidern, zuschneiden, messen, der Klempner, gering = geringfügig – mit Übersetzungen und Wortzerlegung.
+- Grammatik „Drei Varianten des Verbs werden“: Quelle jetzt Unterricht 38–39.
+- Forum „Interview“ (Unterricht 35–39) und Kurzvortrag Thema 4 (Unterricht 37–39) – Quellen aktualisiert.
+
 ## 2.24.4 — 2026-12-16 (Build 210)
 - iPhone: Kopfzeile (Logo, Name, Knöpfe) und das Haus-Symbol im runden Knopf wirkten unscharf. Der Milchglas-Effekt liegt jetzt in einer eigenen Hintergrundebene, der Inhalt bleibt scharf.
 
