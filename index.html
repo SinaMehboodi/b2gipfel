@@ -1194,7 +1194,9 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 .hr-rnd .on{background:#fff;color:#0f5e8c;border-color:#fff}.hr-rnd .dn{background:rgba(255,255,255,.18);border-color:transparent}
 .hr-sp{display:flex;gap:2px;background:rgba(0,0,0,.2);border-radius:12px;padding:3px}.hr-sp button{border:0;background:none;color:#fff;padding:6px 7px;border-radius:9px;font:700 13px var(--f-body);cursor:pointer}.hr-sp .on{background:#fff;color:#0f5e8c}
 .hr-info{margin:12px 0 0;padding:14px 16px;border-radius:18px;background:var(--surface);border:1.5px solid var(--line);font-size:15px;color:var(--ink)}
-.hr-info .hi-h{font:700 17px var(--f-body);color:#1a8f9e;margin-bottom:6px}.hr-info ol{margin:0;padding-left:20px;display:grid;gap:4px}.hr-info li span{color:var(--muted)}
+.hr-info{padding:11px 16px}.hr-info .hi-h{font:700 17px var(--f-body);color:#1a8f9e;list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hr-info .hi-h::-webkit-details-marker{display:none}.hr-info .hi-h::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2.2px solid currentColor;border-bottom:2.2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+.hr-info[open] .hi-h::after{transform:rotate(-135deg) translateY(-1px)}.hr-info .hi-s{font:400 13px var(--f-body);color:var(--muted)}.hr-info[open] .hi-s{display:none}.hr-info[open] ol{margin-top:8px}.hr-info ol{margin:0;padding-left:20px;display:grid;gap:4px}.hr-info li span{color:var(--muted)}
 .hr-info p{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);color:var(--muted)}.hr-info p b{color:var(--ink)}
 .hr-tip{margin:12px 2px 0;padding:12px 14px;border-radius:16px;background:var(--surface-2);font-size:15px;color:var(--muted)}.hr-tip b{color:var(--ink)}
 .hr-new{width:100%;margin-top:12px;min-height:48px}
@@ -1517,7 +1519,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.34.0', APP_BUILD = 224, APP_DATE = '17. Dezember 2026';
+const APP_VERSION = '2.34.1', APP_BUILD = 225, APP_DATE = '17. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2629,11 +2631,11 @@ function hrPaint(){
       <div class="hr-ctl"><button class="hr-s" data-hr="b" aria-label="10 Sekunden zurück">−10</button><button class="hr-p" data-hr="p" aria-label="${playing?'Pause':'Abspielen'}">${playing ? PAUSE_SVG : PLAY_SVG}</button><button class="hr-s" data-hr="f" aria-label="10 Sekunden vor">+10</button></div>
       <div class="hr-row"><div class="hr-rnd">${rnd(1)}${rnd(2)}${half}</div><div class="hr-sp">${[0.5,0.8,1,1.2].map(v => `<button data-hrs="${v}" class="${HR.rate===v?'on':''}">${String(v).replace('.',',')}×</button>`).join('')}</div></div>
     </div>
-    <div class="hr-info"><div class="hi-h">Minimum · 1× am Tag</div>
+    <details class="hr-info" id="hrInfo"${(()=>{try{return localStorage.getItem('b2g-hrinfo')==='1'?' open':''}catch(e){return ''}})()}><summary class="hi-h">Minimum · 1× am Tag</summary>
       <ol><li><b>2× die gleiche Nachricht</b> hören (normales Tempo)</li>
       <li>Dabei auf <b>ein Blatt (2 Seiten)</b> mitschreiben – auf die Geschwindigkeit achten <span>· ca. 3 Minuten</span></li>
       <li><b>+ einmal im halben Tempo</b> (0,5×) hören</li></ol>
-      <p>📝 Notieren: <b>Wer? · Was? · Wann? · Wo?</b></p></div>
+      <p>📝 Notieren: <b>Wer? · Was? · Wann? · Wo?</b></p></details>
     <button class="btn hr-new" data-hr="n">↻ Neueste Nachrichten laden</button>
     ${hrHist()}
   </div>`;
@@ -2649,6 +2651,7 @@ document.addEventListener('click', e => {
   if (k==='all'){ HR.all = true; hrPaint(); return; }
   if (k==='n'){ hrAudio(true); HR.title = ''; hrPaint(); hrLoadTitle(); toast('Neueste Nachrichten geladen'); }
 });
+document.addEventListener('toggle', e => { if (e.target.id==='hrInfo'){ try{ localStorage.setItem('b2g-hrinfo', e.target.open ? '1' : '0'); }catch(_){} } }, true);
 document.addEventListener('input', e => { if (e.target.id!=='hrBar' || !HR.a) return; HR.drag = true; HR.a.currentTime = +e.target.value; hrTick(); HR.drag = false; });
 /* ===== Heute (Startseite) – v2.22 ===== */
 const HT_IC = {

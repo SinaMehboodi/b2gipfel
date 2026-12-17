@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.34.1 — 2026-12-17 (Build 225)
+- Hörtraining: Kasten „Minimum · 1× am Tag“ ist jetzt einklappbar (standardmäßig zu, eine Zeile); die App merkt sich, ob er offen ist.
+
 ## 2.34.0 — 2026-12-17 (Build 224)
 - Hörtraining: Kasten „Minimum · 1× am Tag“ (von der Tafel): 2× die gleiche Nachricht hören, dabei ein Blatt (2 Seiten) mitschreiben – auf die Geschwindigkeit achten, ca. 3 Minuten – und einmal im halben Tempo; Notieren: Wer? · Was? · Wann? · Wo?
 - Neues Tempo 0,5× (Player und Mini-Player).
