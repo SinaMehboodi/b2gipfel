@@ -1193,6 +1193,22 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 .hr-rnd{display:flex;gap:6px}.hr-rnd span{padding:6px 10px;border-radius:10px;border:1.5px solid rgba(255,255,255,.5);font:700 13px var(--f-body)}
 .hr-rnd .on{background:#fff;color:#0f5e8c;border-color:#fff}.hr-rnd .dn{background:rgba(255,255,255,.18);border-color:transparent}
 .hr-sp{display:flex;gap:2px;background:rgba(0,0,0,.2);border-radius:12px;padding:3px}.hr-sp button{border:0;background:none;color:#fff;padding:6px 7px;border-radius:9px;font:700 13px var(--f-body);cursor:pointer}.hr-sp .on{background:#fff;color:#0f5e8c}
+
+/* Kopfzeile: Logo, Suche, Profil, Thema – gleiche Größe, abgerundete Quadrate (v2.35) */
+.top .brand-logo{width:40px;height:40px}
+.top .sx-btn,.top .prof-btn,.top .theme-btn{width:40px!important;height:40px!important;border-radius:12px!important;flex:none}
+.top .sx-btn{display:grid;place-items:center;color:#fff;text-decoration:none;background:linear-gradient(145deg,#5aa9f0,#2f7fd1);box-shadow:0 3px 9px -3px rgba(47,127,209,.6),inset 0 1px 0 rgba(255,255,255,.3)}
+.top .sx-btn svg{width:20px;height:20px}.top .sx-btn[aria-current="page"]{box-shadow:0 0 0 2px var(--surface),0 0 0 4px #2f7fd1}
+.top .prof-btn .ring{border-radius:12px}.top .prof-btn .ini{width:34px;height:34px;border-radius:9px}
+.top .sx-btn{margin-left:auto}
+#v-wortschatz #lvlTabs{margin-top:16px!important}.top .prof-btn{margin-left:0!important}
+.sxg-f{display:flex;align-items:center;gap:10px;height:52px;padding:0 10px 0 14px;border-radius:16px;background:var(--surface);border:2px solid #2f7fd1;color:var(--muted);box-shadow:0 6px 18px -10px rgba(47,127,209,.55)}
+.sxg-f svg{width:22px;height:22px;flex:none;color:#2f7fd1}.sxg-f input{flex:1;min-width:0;border:0;outline:0;background:none;font:400 19px var(--f-body);color:var(--ink);-webkit-appearance:none;appearance:none}
+.sxg-f input::-webkit-search-cancel-button{display:none}.sxg-x{border:0;background:var(--surface-2);color:var(--muted);width:30px;height:30px;border-radius:50%;font:700 13px var(--f-body);cursor:pointer;flex:none}.sxg-x[hidden]{display:none}
+.sxg-seg{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--surface-2);border-radius:14px;padding:3px;margin:12px 0 0}.sxg-seg[hidden]{display:none}
+.sxg-seg button{border:0;background:none;padding:8px 0;border-radius:11px;font:700 13px var(--f-body);color:var(--muted);cursor:pointer}.sxg-seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}.sxg-seg button:disabled{opacity:.45;cursor:default}
+#sxGRes{margin-top:12px}.sx-hint{color:var(--muted);font-size:15px;text-align:center;margin:40px 16px}
+mark.sx-hl{background:color-mix(in srgb,#f5c542 50%,transparent);color:inherit;border-radius:4px;padding:0 1px}
 .hr-info{margin:12px 0 0;padding:14px 16px;border-radius:18px;background:var(--surface);border:1.5px solid var(--line);font-size:15px;color:var(--ink)}
 .hr-info{padding:11px 16px}.hr-info .hi-h{font:700 17px var(--f-body);color:#1a8f9e;list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .hr-info .hi-h::-webkit-details-marker{display:none}.hr-info .hi-h::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2.2px solid currentColor;border-bottom:2.2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .2s}
@@ -1269,6 +1285,7 @@ body.hr-mini-on main.wrap{padding-bottom:calc(220px + env(safe-area-inset-bottom
     <a href="#schreiben" data-nav="schreiben">Schreiben</a>
     <a href="#kurzvortrag" data-nav="kurzvortrag">Kurzvortrag</a>
   </nav>
+  <a class="sx-btn" id="sxBtn" href="#suche" data-nav="suche" aria-label="Suchen" title="Suchen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></a>
   <a class="prof-btn" id="profBtn" href="#profil" aria-label="Profil" title="Profil"><span class="ring"></span><span class="ini" id="profIni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4.5 20c1.2-3.6 4-5.3 7.5-5.3s6.3 1.7 7.5 5.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></a>
   <button class="theme-btn" id="themeBtn" type="button" aria-label="Hell / Dunkel umschalten" title="Hell / Dunkel"><span class="t-sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="t-moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z" fill="currentColor"/></svg></span></button>
   <div class="sync" id="sync" title="Speicherort deines Lernstands"><i></i><span id="syncText">Auf diesem Gerät</span></div>
@@ -1293,9 +1310,6 @@ body.hr-mini-on main.wrap{padding-bottom:calc(220px + env(safe-area-inset-bottom
     </div>
     </div>
 
-    <div class="section-head sx-head">
-      <label class="sx-box"><span class="sxi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><input id="sx" type="search" placeholder="In allen Wörtern der App suchen …" aria-label="Alle Wörter durchsuchen" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-    </div>
     <div id="sxRes" hidden></div>
     <div class="lvl-tabs" id="lvlTabs" role="tablist" aria-label="Niveau"></div>
     <div class="lessons" id="lessons"></div>
@@ -1366,6 +1380,7 @@ body.hr-mini-on main.wrap{padding-bottom:calc(220px + env(safe-area-inset-bottom
 
   <section class="view" id="v-kurzvortrag"><div id="kvArea"></div></section>
   <section class="view" id="v-hoeren"><div id="hrArea"></div></section>
+  <section class="view" id="v-suche"><div id="sucheArea"></div></section>
   <section class="view" id="v-buch"><div id="buchArea"></div></section>
   <div id="txv" hidden><div class="tx-bar"><b id="txTitle">Transkript</b><span class="tx-acts"><button class="cb s" id="txFindBtn" aria-label="Im Text suchen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><button class="cb e" id="txEdit" aria-label="Text bearbeiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></button><button class="cb x" id="txClose" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></span></div><div class="tx-find" id="txFind" hidden><span class="tx-fi"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="txQ" type="search" placeholder="Im Text suchen …" autocomplete="off" autocapitalize="off" spellcheck="false"></span><span class="tx-fc" id="txFc"></span><button class="tx-fn" id="txPrev" aria-label="Vorheriger Treffer">‹</button><button class="tx-fn" id="txNext" aria-label="Nächster Treffer">›</button><button class="tx-fn" id="txFindX" aria-label="Suche schließen">✕</button></div><div id="txBody"></div></div>
   <section class="view" id="v-profil"><div id="profArea"></div></section>
@@ -1519,7 +1534,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.34.1', APP_BUILD = 225, APP_DATE = '17. Dezember 2026';
+const APP_VERSION = '2.35.0', APP_BUILD = 226, APP_DATE = '17. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2401,7 +2416,6 @@ function renderBuch(){
       const cat = (id, src, title, list) => { const cs = list.flatMap(bookCards), o = counts(cs);
         return `<button class="g-tile cat pt" data-bcat="${id}"><span class="t1"><b>${title}</b><small>${src}</small></span><span class="sub">${id==='kap' ? [...new Set(list.map(c=>c.book||'B2'))].sort((x,y)=>y.localeCompare(x)).map(bk => { const ns = list.filter(c=>(c.book||'B2')===bk).map(c=>+c.num).sort((a,b)=>a-b); return `${bk}: Kapitel ${ns.length>1 && ns[ns.length-1]-ns[0]===ns.length-1 ? ns[0]+'–'+ns[ns.length-1] : ns.join(', ')}`; }).join(' · ') : list.map(c => c.title).join(' · ')}</span>${tileBar(o,o.total)}<span class="meta"><span>${list.length} ${id==='kap'?'Kapitel':'Listen'} · ${o.total} Karten</span><span>${o.k? o.k+' gekonnt':'noch neu'}</span></span></button>`; };
       $('#buchArea').innerHTML = `${bWsBox(bookAll(), 'Ganzes Buch', 'Linie B2')}
-        <label class="sx-box sx-gap"><span class="sxi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><input id="sxB" type="search" placeholder="In allen Wörtern der App suchen …" aria-label="Im Buch suchen" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(sxQB)}"></label>
         <div id="sxResB" hidden></div>
         <div id="bBody"><div class="g-grid" id="bCats">${cat('kap','📘 Kapitel','Lernwortschatz der Kapitel',kap)}${anh.length? cat('anh','📎 Anhang','Listen am Ende des Buchs',anh):''}</div></div>`;
       renderSearchB();
@@ -2410,7 +2424,6 @@ function renderBuch(){
     const list = bCat==='kap' ? kap : anh;
     $('#buchArea').innerHTML = `<div class="g-head"><button class="btn" id="bCatBack">← Linie B2</button><h1>${bCat==='kap'?'Lernwortschatz der Kapitel':'Anhang: Listen am Ende des Buchs'}</h1></div>
       ${bWsBox(bScope(), bCat==='kap' ? 'Alle Kapitel' : 'Alle Listen')}
-      <label class="sx-box sx-gap"><span class="sxi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><input id="sxC" type="search" placeholder="In allen Wörtern der App suchen …" aria-label="Suchen" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(sxQC)}"></label>
       <div id="sxResC" hidden></div>
       <div class="g-grid" id="cBody">${(bCat==='kap' ? list.slice().reverse() : list).map(tile).join('')}</div>`;
     renderSearchC();
@@ -2433,7 +2446,7 @@ function renderBuch(){
 }
 
 /* ---------- routing ---------- */
-const VIEWS = ['heute','wortschatz','lernen','buch','grammatik','schreiben','kurzvortrag','pruefung','profil','modell','hoeren'];
+const VIEWS = ['heute','wortschatz','lernen','buch','grammatik','schreiben','kurzvortrag','pruefung','profil','modell','hoeren','suche'];
 function currentView(){ const h = location.hash.replace('#',''); return VIEWS.includes(h) ? h : 'heute'; }
 function route(){
   let v = currentView();
@@ -2453,6 +2466,7 @@ function route(){
   if (v==='heute') renderHeute();
   if (v!=='kurzvortrag') kvStop();
   if (v==='hoeren') renderHoeren();
+  if (v==='suche') renderSuche();
   hrMini();
   document.body.classList.toggle('studying', v==='lernen');
   renderDock();
@@ -2527,6 +2541,51 @@ function updateProfBtn(){
 }
 
 
+
+/* ===== Globale Suche (Kopfzeile) – v2.35 ===== */
+let sxQG = '', sxScope = 'all';
+const SX_SC = [['all','Alle'],['kurs','Kurs'],['buch','Buch'],['mt','MT']];
+const sxScOf = g => g==='Modelltests' ? 'mt' : /^Linie/.test(g) ? 'buch' : 'kurs';
+function sxMarkWord(el, q){
+  const rx = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'), 'gi');
+  el.querySelectorAll('.sx-row .w').forEach(w => { const walk = document.createTreeWalker(w, NodeFilter.SHOW_TEXT); const ns = []; while (walk.nextNode()) ns.push(walk.currentNode);
+    ns.forEach(n => { if (n.parentElement.closest('.sx-where')) return; const t = n.nodeValue; rx.lastIndex = 0; if (!rx.test(t)) return; rx.lastIndex = 0;
+      const f = document.createDocumentFragment(); let last = 0, m; while ((m = rx.exec(t))){ f.append(t.slice(last, m.index)); const mk = document.createElement('mark'); mk.className = 'sx-hl'; mk.textContent = m[0]; f.append(mk); last = m.index + m[0].length; if (!m[0].length) break; }
+      f.append(t.slice(last)); n.replaceWith(f); }); });
+}
+function sxGResults(){
+  const box = $('#sxGRes'), seg = $('#sxGSeg'); if (!box) return;
+  const q = sxQG.trim();
+  if (q.length < 2){ seg.hidden = true; box.innerHTML = `<p class="sx-hint">Mindestens 2 Buchstaben · sucht in Wort, Bedeutung, Beispiel und Wortfamilie – in Kurs, Buch und Modelltests.</p>`; return; }
+  const {word, other} = sxRun(q), all = [...word, ...other];
+  const cnt = {all: all.length, kurs:0, buch:0, mt:0}; all.forEach(x => cnt[sxScOf(x[2])]++);
+  seg.hidden = false; seg.innerHTML = SX_SC.map(([k, l]) => `<button data-sxsc="${k}" class="${sxScope===k?'on':''}" ${cnt[k]||k==='all'?'':'disabled'}>${l} · ${cnt[k]}</button>`).join('');
+  const f = x => sxScope==='all' || sxScOf(x[2])===sxScope, W = word.filter(f), O = other.filter(f);
+  sxHits = [...W, ...O].map(x => x[0]); sxBack = 'suche';
+  if (!sxHits.length){ const sug = sxSuggest(q); box.innerHTML = `<div class="sx-empty">Nichts gefunden für „${esc(q)}“.${sug.length ? `<div class="sx-sug">Meintest du: ${sug.map(w => `<button class="chip" data-sxsug="${esc(w)}">${esc(w)}</button>`).join(' ')}</div>` : ''}</div>`; return; }
+  let i = 0;
+  const row = ([c, [where, t], g]) => `<button class="wl-row sx-row" data-sx="${i++}" style="--c:${STATUS[st(c)].c}"><div class="bar"></div><div><div class="w">${fmtWord(c.front)}${where==='Wort' ? '' : ` <span class="sx-where">${where}</span>`}</div>
+       <div class="d">${where==='Wort' ? esc(plainT(c.def||'').slice(0,110)) : sxMark(t, q)}</div><div class="sx-src">${esc(c.lessonLabel||g)}</div></div></button>`;
+  const block = (title, arr) => arr.length ? `<div class="sx-group"><div class="lbl">${title} · ${arr.length}</div><div class="wl">${arr.slice(0,200).map(row).join('')}</div></div>` : '';
+  const wb = block('Im Wort', W); if (W.length > 200) i = W.length;
+  box.innerHTML = `<div class="sx-top"><span><b>${sxHits.length}</b> Treffer</span><button class="btn primary sx-learn" id="sxLearn"><i class="bi">▶</i>Alle lernen</button></div>` + wb + block('In Bedeutung, Beispiel, Wortfamilie …', O);
+  sxMarkWord(box, q);
+}
+function renderSuche(){
+  const el = $('#sucheArea'); if (!el) return;
+  if (!$('#sxG')){
+    el.innerHTML = `<div class="sxg"><label class="sxg-f"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><input id="sxG" type="search" placeholder="Wort suchen …" aria-label="In allen Wörtern suchen" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button class="sxg-x" id="sxGClear" aria-label="Löschen" hidden>✕</button></label>
+      <div class="sxg-seg" id="sxGSeg" hidden></div><div id="sxGRes"></div></div>`;
+  }
+  const inp = $('#sxG'); inp.value = sxQG; $('#sxGClear').hidden = !sxQG; sxGResults();
+  setTimeout(() => { try{ inp.focus({preventScroll:true}); }catch(e){} }, 60);
+}
+document.addEventListener('input', e => { if (e.target.id!=='sxG') return; sxQG = e.target.value; $('#sxGClear').hidden = !sxQG; sxGResults(); });
+document.addEventListener('click', e => {
+  const sc = e.target.closest('[data-sxsc]'); if (sc){ sxScope = sc.dataset.sxsc; sxGResults(); return; }
+  if (e.target.closest('#sxGClear')){ sxQG = ''; $('#sxG').value = ''; $('#sxGClear').hidden = true; sxGResults(); $('#sxG').focus(); return; }
+  const sg = e.target.closest('[data-sxsug]'); if (sg && currentView()==='suche'){ sxQG = sg.dataset.sxsug; $('#sxG').value = sxQG; sxGResults(); }
+});
 /* ===== Hörtraining (SWR-Nachrichten) – v2.30 ===== */
 const HR_MP3 = 'https://swr-pd.ard-mcdn.de/swr/swraktuell-radio/nachrichten.mp3';
 const HR_PAGE = 'https://www.swr.de/swraktuell-radio/nachrichten-104.html';
@@ -3095,7 +3154,6 @@ function renderMT(){
     el.innerHTML = `<div class="g-head"><a class="btn" href="#pruefung" style="text-decoration:none">← Prüfung</a><h1>Modelltests</h1></div>
       <p class="hint" style="margin:-6px 0 12px">Wichtige Wörter aus den Modelltests (B1 bis B2) – je tiefer du gehst, desto genauer der Wortschatz.</p>
       ${mtWsBox('', 'alle Modelltests')}
-      <label class="sx-box sx-gap"><span class="sxi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><input id="sxM" type="search" placeholder="In allen Wörtern der App suchen …" aria-label="In den Modelltests suchen" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(sxQM)}"></label>
       <div id="sxResM" hidden></div>
       <div id="mtBody"><div class="g-grid">${MT.slice().reverse().map(x => tile(`data-mtt="${x.id}"`, '📝 '+esc(x.sub), x.title, x.id)).join('')}</div></div>`;
     renderSearchM(); return;
@@ -3228,7 +3286,7 @@ function renderSearchM(){
 }
 document.addEventListener('input', e => { if (e.target.id==='sxM'){ sxQM = e.target.value; renderSearchM(); } if (e.target.id==='sx'){ sxQ = e.target.value; renderSearch(); } if (e.target.id==='sxB'){ sxQB = e.target.value; renderSearchB(); } if (e.target.id==='sxC'){ sxQC = e.target.value; renderSearchC(); } });
 document.addEventListener('click', e => {
-  const r = e.target.closest('[data-sx]'); if (r && ['wortschatz','buch','modell'].includes(currentView())){ const c = sxHits[+r.dataset.sx]; if (c) startSession([c], 'Suche', {back:sxBack}); return; }
+  const r = e.target.closest('[data-sx]'); if (r && ['wortschatz','buch','modell','suche'].includes(currentView())){ const c = sxHits[+r.dataset.sx]; if (c) startSession([c], 'Suche', {back:sxBack}); return; }
   if (e.target.closest('#sxLearn') && sxHits.length) startSession(uniq(sxHits), 'Suche ('+sxHits.length+')', {back:sxBack});
 });
 /* ===== SUCHE – Ende ===== */
