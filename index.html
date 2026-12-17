@@ -1537,7 +1537,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.37.0', APP_BUILD = 231, APP_DATE = '17. Dezember 2026';
+const APP_VERSION = '2.37.1', APP_BUILD = 232, APP_DATE = '17. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2630,8 +2630,8 @@ function hrSnow(){
   const dpr = Math.min(2, window.devicePixelRatio||1), W = innerWidth, H = innerHeight; cv.width = W*dpr; cv.height = H*dpr;
   const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
   const dark = document.documentElement.getAttribute('data-theme')==='dark' || (!document.documentElement.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
-  const col = dark ? '255,255,255' : '128,160,198';
-  const F = Array.from({length: Math.round(W*H/9000)}, () => ({x: Math.random()*W, y: Math.random()*H*1.1 - H*.25, r: .7 + Math.random()*1.6, v: .25 + Math.random()*.6, s: Math.random()*6.28, w: .3 + Math.random()*.6, o: .45 + Math.random()*.45}));
+  const col = dark ? '255,255,255' : '74,144,226';
+  const F = Array.from({length: Math.round(W*H/9000)}, () => ({x: Math.random()*W, y: Math.random()*H*1.1 - H*.25, ...(() => { const k = Math.random(); const r = k < .6 ? .6 + Math.random()*.9 : k < .9 ? 1.5 + Math.random()*1.3 : 2.8 + Math.random()*1.7; return {r, v: .18 + r*.16 + Math.random()*.3, o: r > 2.8 ? .35 + Math.random()*.2 : .5 + Math.random()*.4}; })(), s: Math.random()*6.28, w: .3 + Math.random()*.6}));
   const t0 = performance.now(), DUR = 7000;
   requestAnimationFrame(() => { cv.style.opacity = '1'; });
   (function step(t){

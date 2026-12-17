@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.37.1 — 2026-12-17 (Build 232)
+- Schnee: im hellen Modus jetzt blau (besser sichtbar); Flocken in drei Größen – viele kleine, einige mittlere, wenige große, weiche (fallen etwas schneller).
+
 ## 2.37.0 — 2026-12-17 (Build 231)
 - Hörtraining: Wenn „2. Hören“ abgehakt wird, fällt ca. 7 Sekunden lang leiser, feiner Schnee über den Bildschirm ❄ (hell: blaugrau, dunkel: weiß), danach blendet er weich aus. Bei „Bewegung reduzieren“ kein Schnee.
 
