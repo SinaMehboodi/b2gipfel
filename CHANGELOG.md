@@ -6,6 +6,11 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.38.0 — 2026-12-17 (Build 233)
+- Hörtraining: Tempo jetzt **0,8× · 0,9× · 1× · 1,2×** (0,5× entfällt; auch im Mini-Player).
+- Dritter Haken heißt jetzt **„Langsam“**: zählt, wenn die Sendung mit 0,8× oder 0,9× (zu 70 %) gehört ist.
+- „Minimum · 1 Nachricht pro Tag“ statt „1× am Tag“; Untertitel über dem Player entfernt (Abstand zur Leiste jetzt 12 px wie überall).
+
 ## 2.37.1 — 2026-12-17 (Build 232)
 - Schnee: im hellen Modus jetzt blau (besser sichtbar); Flocken in drei Größen – viele kleine, einige mittlere, wenige große, weiche (fallen etwas schneller).
 
