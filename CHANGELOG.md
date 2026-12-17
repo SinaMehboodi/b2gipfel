@@ -6,6 +6,11 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.34.0 — 2026-12-17 (Build 224)
+- Hörtraining: Kasten „Minimum · 1× am Tag“ (von der Tafel): 2× die gleiche Nachricht hören, dabei ein Blatt (2 Seiten) mitschreiben – auf die Geschwindigkeit achten, ca. 3 Minuten – und einmal im halben Tempo; Notieren: Wer? · Was? · Wann? · Wo?
+- Neues Tempo 0,5× (Player und Mini-Player).
+- Dritter Haken „½ Tempo“: wird abgehakt, wenn die Sendung mit 0,5× zu Ende gehört ist. „Minimum geschafft ✓“ erst nach 2× normal + 1× halbes Tempo (auch auf „Heute“ und im Verlauf: „2× + ½ ✓“).
+
 ## 2.33.0 — 2026-12-17 (Build 223)
 - Ein einheitlicher Mini-Player unten für beide Audios: Hörtraining (SWR, blaugrün) und Modelltest-Hören (lila).
   - Knöpfe: Abspielen/Pause · −10 · +10 · Tempo (1× → 1,2× → 0,8×) · ✕; Fortschritt und Zeit.
