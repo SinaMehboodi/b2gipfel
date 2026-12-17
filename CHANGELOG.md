@@ -6,6 +6,10 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.36.0 — 2026-12-17 (Build 228)
+- Unterricht 40 (17. Dezember): 9 neue Karten – außer Betrieb, in Betrieb, den Betrieb (wieder) aufnehmen, einhalten + AKK, dennoch = trotzdem, betragen und die Nomen-Verb-Verbindungen sich Gedanken über + AKK machen, in Frage kommen, etwas in Kauf nehmen – mit Übersetzungen, Wortzerlegung und Niveau.
+- Grammatik „werden“: Quelle Unterricht 38–40; Forum „Interview“ (35–40) und Kurzvortrag Thema 4 (37–40) aktualisiert.
+
 ## 2.35.1 — 2026-12-17 (Build 227)
 - Karten-Lernen: Die Seite steht jetzt fest. Wenn man in der Karte bis ans Ende scrollt und weiterzieht, rutscht die Karte nicht mehr unter die Leiste und die Knöpfe unten bleiben an ihrem Platz – nur der Karteninhalt scrollt.
 
