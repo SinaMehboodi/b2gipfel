@@ -1188,7 +1188,9 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 .hr-bar::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);border:0}
 .hr-bar::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:0}
 .hr-tm{display:flex;justify-content:space-between;font-size:13px;opacity:.88}
-.hr-ctl{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:6px}
+.hr-ctl{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:6px;position:relative}
+.hr-ctl .hr-loop{position:absolute;right:0;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:12px;background:none;color:rgba(255,255,255,.75)}
+.hr-ctl .hr-loop.on{background:#fff;color:#0f5e8c}
 .hr-ctl button{border:0;cursor:pointer;display:grid;place-items:center;border-radius:50%}
 .hr-s{width:50px;height:50px;background:rgba(255,255,255,.18);color:#fff;font:700 15px var(--f-body)}
 .hr-p{width:70px;height:70px;background:#fff;color:#0f5e8c;box-shadow:0 6px 16px -6px rgba(0,0,0,.35)}
@@ -1541,7 +1543,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.39.0', APP_BUILD = 234, APP_DATE = '17. Dezember 2026';
+const APP_VERSION = '2.40.0', APP_BUILD = 235, APP_DATE = '17. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2630,7 +2632,8 @@ document.addEventListener('click', e => {
 /* ===== Hörtraining (SWR-Nachrichten) – v2.30 ===== */
 const HR_MP3 = 'https://swr-pd.ard-mcdn.de/swr/swraktuell-radio/nachrichten.mp3';
 const HR_PAGE = 'https://www.swr.de/swraktuell-radio/nachrichten-104.html';
-const HR = {a:null, title:'', loaded:0, rate:1, err:false};
+const HR = {a:null, title:'', loaded:0, rate:1, err:false, loop:(() => { try{ return localStorage.getItem('b2g-hrloop')==='1'; }catch(e){ return false; } })()};
+const LOOP_SVG = '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2.5 20.5 6 17 9.5"/><path d="M3.5 11.5V10a4 4 0 0 1 4-4h13"/><path d="M7 21.5 3.5 18 7 14.5"/><path d="M20.5 12.5V14a4 4 0 0 1-4 4h-13"/></svg>';
 const hrTime = () => { const m = (HR.title||'').match(/(\d{1,2}:\d{2})\s*Uhr/); return m ? m[1]+' Uhr' : ''; };
 const hrDate = () => (HR.title||'').split(',')[0].trim();
 const HP_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>';
@@ -2650,7 +2653,7 @@ function hrAudio(fresh){
   if (HR.a && !fresh) return HR.a;
   if (HR.a){ HR.a.pause(); HR.a.src = ''; }
   const a = HR.a = new Audio(HR_MP3 + '?t=' + Math.floor(Date.now()/600000));
-  a.preload = 'metadata'; a.playbackRate = HR.rate; HR.err = false; HR.counted = false; HR.loaded = Date.now();
+  a.preload = 'metadata'; a.playbackRate = HR.rate; a.loop = HR.loop; HR.err = false; HR.counted = false; HR.loaded = Date.now();
   a.addEventListener('timeupdate', hrTick); a.addEventListener('loadedmetadata', hrPaint); a.addEventListener('play', () => { HR.closed = false; HR.last = Date.now(); const m = $('#audEl'); if (m && !m.paused) m.pause(); hrPaint(); hrMini(); }); a.addEventListener('pause', () => { hrPaint(); hrMini(); });
   a.addEventListener('ended', () => { hrDone(); hrPaint(); hrMini(); });
   a.addEventListener('error', () => { HR.err = true; hrPaint(); });
@@ -2689,6 +2692,8 @@ function hrDone(){ if (HR.counted) return; HR.counted = true; const half = HR.a 
   if (!half && h.n===2) hrSnow();
   toast(hrOk(h) ? 'Minimum für heute geschafft ✓' : half ? 'Langsam gehört ✓' + ((h.n||0) < 2 ? ' – noch '+(2-(h.n||0))+'× normal' : '') : h.n===1 ? '1× gehört – jetzt noch einmal! 🎧' : h.n===2 ? '2× gehört ✓ – jetzt noch einmal langsamer (0,8× / 0,9×)' : h.n+'× gehört ✓'); }
 function hrTick(){ const a = HR.a; if (!a) return; if (currentView()!=='hoeren') { if (!HR.mt || Date.now()-HR.mt > 900){ HR.mt = Date.now(); hrMini(); } }
+  if (a.loop && a.duration && HR.pt > a.duration * 0.9 && a.currentTime < Math.min(3, a.duration * 0.5)) HR.counted = false;   // Wiederholung: neuer Durchlauf zählt wieder
+  HR.pt = a.currentTime;
   if (!HR.counted && a.duration && a.currentTime / a.duration >= 0.7){ hrDone(); if (currentView()==='hoeren') setTimeout(hrPaint, 0); else hrMini(); }
   const b = $('#hrBar'); if (!b) return; b.max = a.duration || 0; if (!HR.drag) b.value = a.currentTime;
   b.style.setProperty('--p', (a.duration ? a.currentTime/a.duration*100 : 0)+'%');
@@ -2751,7 +2756,7 @@ function hrPaint(){
       <div class="hr-d">${HR.err ? 'Audio konnte nicht geladen werden – Internet prüfen.' : [hrDate() ? esc(hrDate()) : '', a && a.duration ? hrFmt(a.duration)+' Min' : 'wird stündlich aktualisiert'].filter(Boolean).join(' · ')}</div>
       <input type="range" id="hrBar" class="hr-bar" min="0" max="${a && a.duration || 0}" step="0.1" value="${a ? a.currentTime : 0}" aria-label="Position">
       <div class="hr-tm"><span id="hrCur">${hrFmt(a ? a.currentTime : 0)}</span><span id="hrRem">${a && a.duration ? '−'+hrFmt(a.duration - a.currentTime) : '–:––'}</span></div>
-      <div class="hr-ctl"><button class="hr-s" data-hr="b" aria-label="10 Sekunden zurück">−10</button><button class="hr-p" data-hr="p" aria-label="${playing?'Pause':'Abspielen'}">${playing ? PAUSE_SVG : PLAY_SVG}</button><button class="hr-s" data-hr="f" aria-label="10 Sekunden vor">+10</button></div>
+      <div class="hr-ctl"><button class="hr-s" data-hr="b" aria-label="10 Sekunden zurück">−10</button><button class="hr-p" data-hr="p" aria-label="${playing?'Pause':'Abspielen'}">${playing ? PAUSE_SVG : PLAY_SVG}</button><button class="hr-s" data-hr="f" aria-label="10 Sekunden vor">+10</button><button class="hr-loop${HR.loop?' on':''}" data-hr="l" aria-pressed="${HR.loop}" aria-label="Wiederholen">${LOOP_SVG}</button></div>
       <div class="hr-row"><div class="hr-rnd">${rnd(1)}${rnd(2)}${half}</div><div class="hr-sp">${[0.8,0.9,1,1.2].map(v => `<button data-hrs="${v}" class="${HR.rate===v?'on':''}">${String(v).replace('.',',')}×</button>`).join('')}</div></div>
     </div>
     <details class="hr-info" id="hrInfo"${(()=>{try{return localStorage.getItem('b2g-hrinfo')==='1'?' open':''}catch(e){return ''}})()}><summary class="hi-h">Minimum · 1 Nachricht pro Tag</summary>
@@ -2771,6 +2776,7 @@ document.addEventListener('click', e => {
   const k = b.dataset.hr, a = hrAudio(false);
   if (k==='p'){ if (a.paused){ if (a.ended) { a.currentTime = 0; HR.counted = false; } else if (HR.counted && a.currentTime < 1) HR.counted = false; a.playbackRate = HR.rate; a.play().catch(() => { HR.err = true; hrPaint(); }); } else a.pause(); }
   if (k==='b') hrSeek(-10); if (k==='f') hrSeek(10);
+  if (k==='l'){ HR.loop = !HR.loop; a.loop = HR.loop; try{ localStorage.setItem('b2g-hrloop', HR.loop ? '1' : '0'); }catch(_){} hrPaint(); toast(HR.loop ? 'Wiederholen an 🔁' : 'Wiederholen aus'); return; }
   if (k==='all'){ HR.all = true; hrPaint(); return; }
   if (k==='n'){ hrAudio(true); HR.title = ''; hrPaint(); hrLoadTitle(); toast('Neueste Nachrichten geladen'); }
 });

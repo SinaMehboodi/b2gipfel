@@ -6,6 +6,11 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.40.0 — 2026-12-17 (Build 235)
+- Hörtraining: neuer Knopf **🔁 Wiederholen** rechts neben +10. An: die Nachricht läuft nach dem Ende automatisch von vorn (weiß hinterlegt = an).
+- Jeder Durchlauf zählt (ab 70 %) als eigenes Hören, also werden „1. Hören“ und „2. Hören“ ohne Antippen abgehakt.
+- Die Einstellung bleibt gespeichert.
+
 ## 2.39.0 — 2026-12-17 (Build 234)
 - Lernrunden merken sich, wo du aufgehört hast: Wer eine Runde mittendrin verlässt (z. B. „Heute · Wiederholung + Neu“ nach 20 von 50 Karten), bekommt beim nächsten Start die Wahl **„▶ Fortsetzen (30)“** oder **„Neu starten“**.
 - Beim Fortsetzen kommen nur die noch nicht bewerteten Karten, inklusive der neuen Wörter am Ende; der Zähler läuft weiter (21 / 50).
