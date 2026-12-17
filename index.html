@@ -1543,7 +1543,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.40.0', APP_BUILD = 235, APP_DATE = '17. Dezember 2026';
+const APP_VERSION = '2.40.1', APP_BUILD = 236, APP_DATE = '17. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2707,7 +2707,7 @@ function curAud(){
   if (hLive) return {k:'hr', el:a, title: hrTime() ? 'Nachrichten '+hrTime() : 'SWR-Nachrichten', href:'#hoeren'};
   return null;
 }
-const AR = [1, 1.2, 0.8, 0.9];
+const AR = [1, 1.2, 0.8, 0.9], ARH = [1, 0.9, 0.8, 0.7];   // ARH: Hörtraining (SWR)
 function hrMini(){
   const v = currentView(), m = $('#hrMini'), c = $('#hrChip'); if (!m || !c) return;
   const A = curAud(), showM = !!A && v!=='lernen' && !(A.k==='hr' && v==='hoeren'), showC = !!A && v==='lernen';
@@ -2726,7 +2726,7 @@ document.addEventListener('click', e => {
   if (k==='p'){ if (a.paused) a.play().catch(() => {}); else a.pause(); }
   if (k==='b') a.currentTime = Math.max(0, a.currentTime - 10);
   if (k==='f') a.currentTime = Math.min(a.duration||0, a.currentTime + 10);
-  if (k==='r'){ const n = AR[(AR.indexOf(Math.round((a.playbackRate||1)*10)/10)+1) % AR.length]; a.playbackRate = n; if (A.k==='hr'){ HR.rate = n; } else { const rb = $('#audRate'); if (rb) rb.textContent = n+'×'; } }
+  if (k==='r'){ const L = A.k==='hr' ? ARH : AR, n = L[(L.indexOf(Math.round((a.playbackRate||1)*10)/10)+1) % L.length]; a.playbackRate = n; if (A.k==='hr'){ HR.rate = n; } else { const rb = $('#audRate'); if (rb) rb.textContent = n+'×'; } }
   if (k==='x'){ a.pause(); if (A.k==='hr') HR.closed = true; else MTA.closed = true; }
   hrMini(); if (A.k==='hr') hrTick();
 });
@@ -2757,12 +2757,12 @@ function hrPaint(){
       <input type="range" id="hrBar" class="hr-bar" min="0" max="${a && a.duration || 0}" step="0.1" value="${a ? a.currentTime : 0}" aria-label="Position">
       <div class="hr-tm"><span id="hrCur">${hrFmt(a ? a.currentTime : 0)}</span><span id="hrRem">${a && a.duration ? '−'+hrFmt(a.duration - a.currentTime) : '–:––'}</span></div>
       <div class="hr-ctl"><button class="hr-s" data-hr="b" aria-label="10 Sekunden zurück">−10</button><button class="hr-p" data-hr="p" aria-label="${playing?'Pause':'Abspielen'}">${playing ? PAUSE_SVG : PLAY_SVG}</button><button class="hr-s" data-hr="f" aria-label="10 Sekunden vor">+10</button><button class="hr-loop${HR.loop?' on':''}" data-hr="l" aria-pressed="${HR.loop}" aria-label="Wiederholen">${LOOP_SVG}</button></div>
-      <div class="hr-row"><div class="hr-rnd">${rnd(1)}${rnd(2)}${half}</div><div class="hr-sp">${[0.8,0.9,1,1.2].map(v => `<button data-hrs="${v}" class="${HR.rate===v?'on':''}">${String(v).replace('.',',')}×</button>`).join('')}</div></div>
+      <div class="hr-row"><div class="hr-rnd">${rnd(1)}${rnd(2)}${half}</div><div class="hr-sp">${[0.7,0.8,0.9,1].map(v => `<button data-hrs="${v}" class="${HR.rate===v?'on':''}">${String(v).replace('.',',')}×</button>`).join('')}</div></div>
     </div>
     <details class="hr-info" id="hrInfo"${(()=>{try{return localStorage.getItem('b2g-hrinfo')==='1'?' open':''}catch(e){return ''}})()}><summary class="hi-h">Minimum · 1 Nachricht pro Tag</summary>
       <ol><li><b>2× die gleiche Nachricht</b> hören (normales Tempo)</li>
       <li>Dabei auf <b>ein Blatt (2 Seiten)</b> mitschreiben – auf die Geschwindigkeit achten <span>· ca. 3 Minuten</span></li>
-      <li><b>+ einmal langsamer</b> hören (0,8× oder 0,9×)</li></ol>
+      <li><b>+ einmal langsamer</b> hören (0,7× · 0,8× oder 0,9×)</li></ol>
       <p>📝 Notieren: <b>Wer? · Was? · Wann? · Wo?</b></p></details>
     <button class="btn hr-new" data-hr="n">↻ Neueste Nachrichten laden</button>
     ${hrHist()}

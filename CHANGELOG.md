@@ -6,6 +6,10 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.40.1 — 2026-12-17 (Build 236)
+- Hörtraining: Tempo jetzt **0,7× · 0,8× · 0,9× · 1×** (1,2× entfällt). Der Mini-Player wechselt bei SWR zwischen 1×, 0,9×, 0,8× und 0,7×.
+- „Langsam“ zählt auch mit 0,7×; der Minimum-Text wurde angepasst.
+
 ## 2.40.0 — 2026-12-17 (Build 235)
 - Hörtraining: neuer Knopf **🔁 Wiederholen** rechts neben +10. An: die Nachricht läuft nach dem Ende automatisch von vorn (weiß hinterlegt = an).
 - Jeder Durchlauf zählt (ab 70 %) als eigenes Hören, also werden „1. Hören“ und „2. Hören“ ohne Antippen abgehakt.
