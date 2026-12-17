@@ -520,6 +520,9 @@ dialog::backdrop{background:rgba(16,19,29,.45)}
 .dlg label{font-weight:700;font-size:17px;display:flex;flex-direction:column;gap:6px}
 .dlg input[type=file],.dlg select{font:inherit;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .dlg .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.run-dlg p{line-height:1.45}
+.run-bar{height:8px;border-radius:99px;background:color-mix(in srgb,var(--muted) 22%,transparent);overflow:hidden}
+.run-bar i{display:block;height:100%;border-radius:inherit;background:var(--ok)}
 .preview-list{max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:400 15px/1.6 var(--f-word)}
 .msg{font-size:17px;font-weight:700}
 .msg.err{color:var(--bad)} .msg.ok{color:var(--ok)}
@@ -1413,6 +1416,7 @@ body.hr-mini-on main.wrap{padding-bottom:calc(220px + env(safe-area-inset-bottom
   <a href="#grammatik" data-nav="grammatik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>Grammatik</span></a>
   <a href="#pruefung" data-nav="pruefung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>Prüfung</span></a>
 </nav>
+<dialog id="runDlg"><div class="dlg run-dlg"><h3>Runde fortsetzen?</h3><p id="runTxt"></p><div class="run-bar"><i id="runBar"></i></div><div class="row"><button class="ac cn" type="button" id="runNew">Neu starten</button><button class="ac sv" type="button" id="runGo">Fortsetzen</button></div></div></dialog>
 <dialog id="importDlg"><form class="dlg" method="dialog" id="importForm">
   <h3>Neuen Unterricht hinzufügen</h3>
   <p>Wähle das PDF-Protokoll. Die App liest den Teil „I. WORTSCHATZ“ und macht daraus Karteikarten. Alles passiert auf deinem Gerät.</p>
@@ -1537,7 +1541,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.38.0', APP_BUILD = 233, APP_DATE = '17. Dezember 2026';
+const APP_VERSION = '2.39.0', APP_BUILD = 234, APP_DATE = '17. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -1837,9 +1841,42 @@ function lessonNeighbor(id, step, set){
     if (lessonCards([same[i].id], set).length) return same[i];
   return null;
 }
+/* Unterbrochene Runden: pro Titel gemerkt (3 Tage) – beim nächsten Start „Fortsetzen“ oder „Neu starten“ */
+const RUN_KEY = 'b2g-runs', RUN_TTL = 3*DAY;
+let RUNS = (() => { try{ const o = JSON.parse(localStorage.getItem(RUN_KEY)||'{}'), now = Date.now(); for (const k in o) if (!o[k] || now - o[k].t > RUN_TTL) delete o[k]; return o; }catch(e){ return {}; } })();
+function runSave(){ try{ localStorage.setItem(RUN_KEY, JSON.stringify(RUNS)); }catch(e){} }
+function runStore(){
+  if (!S || !S.title) return;
+  const done = new Set(Object.keys(S.results).map(i => S.cards[i].key));
+  const rest = S.cards.filter(c => !done.has(c.key)).map(c => c.key);
+  const d = (S.off||0) + done.size, n = (S.off||0) + S.cards.length;
+  if (!done.size || !rest.length || n < 2) delete RUNS[S.title];
+  else RUNS[S.title] = {k:rest, d, n, dir:S.dir, back:S.back, t:Date.now()};
+  Object.keys(RUNS).sort((x, y) => RUNS[y].t - RUNS[x].t).slice(6).forEach(k => delete RUNS[k]);   // höchstens 6 Runden merken
+  runSave();
+}
+function cardIndex(){
+  if (MT.length && !MTCARDS.length) mtBuildCards();
+  const m = new Map(); [...CARDS, ...bookAll(), ...MTCARDS].forEach(c => { if (!m.has(c.key)) m.set(c.key, c); });
+  return m;
+}
+function runAsk(R, rest, cards, title, opts){
+  const nNew = rest.filter(c => st(c)==='new').length;
+  $('#runTxt').innerHTML = `<b>${esc(title)}</b><br>${R.d} von ${R.n} Karten geschafft · noch <b>${rest.length}</b> offen${nNew ? ` (davon ${nNew} neue Wörter)` : ''}.`;
+  $('#runBar').style.width = Math.round(R.d/R.n*100)+'%';
+  $('#runGo').textContent = `▶ Fortsetzen (${rest.length})`;
+  $('#runGo').onclick = () => { $('#runDlg').close(); startSession(rest, title, {...opts, dir:R.dir||opts.dir, back:opts.back||R.back, resume:R}); };
+  $('#runNew').onclick = () => { $('#runDlg').close(); delete RUNS[title]; runSave(); startSession(cards, title, {...opts, fresh:true}); };
+  $('#runDlg').showModal();
+}
 function startSession(cards, title, opts={}){
   if (!cards.length) return;
-  S = {cards, i:0, flipped:false, title, results:{}, dir:opts.dir||'fwd', nav:opts.nav||null, back: opts.back || (currentView()==='lernen' && S ? S.back : currentView())};
+  const R = RUNS[title];
+  if (!opts.fresh && !opts.resume && R && Date.now() - R.t < RUN_TTL){
+    const m = cardIndex(), rest = R.k.map(k => m.get(k)).filter(Boolean);
+    if (rest.length){ runAsk(R, rest, cards, title, opts); return; }
+  }
+  S = {cards, i:0, flipped:false, title, results:{}, off: opts.resume ? opts.resume.d : 0, dir:opts.dir||'fwd', nav:opts.nav||null, back: opts.back || (currentView()==='lernen' && S ? S.back : currentView())};
   const ks = new Set(cards.map(srcKey)); $('#v-lernen').style.setProperty('--dk', SRC_C[ks.size===1 ? [...ks][0] : 'mix']);
   location.hash = 'lernen';
   $('#summary').hidden = true; $('#studyArea').hidden = false;
@@ -1989,8 +2026,8 @@ function renderCard(){
   const r = S.results[S.i];
   $$('#answer button').forEach(b => b.classList.toggle('chosen', r===b.dataset.s));
   { const p = String(S.title).split(' · '); const t = $('#sessTitle'); t.innerHTML = '<b>'+esc(p[0])+'</b>'+(p.length>1 ? '<span> · '+esc(p.slice(1).join(' · '))+'</span>' : ''); }
-  $('#sessCount').innerHTML = `<b>${S.i+1}</b> / ${S.cards.length}`;
-  $('#sessBar').style.width = (Object.keys(S.results).length/S.cards.length*100)+'%';
+  $('#sessCount').innerHTML = `<b>${S.off+S.i+1}</b> / ${S.off+S.cards.length}`;
+  $('#sessBar').style.width = ((S.off+Object.keys(S.results).length)/(S.off+S.cards.length)*100)+'%';
   $('#prevCard').disabled = S.i===0;
   $('#faceBack').scrollTop = 0;
 }
@@ -2012,7 +2049,7 @@ function rate(s){
   P[c.key] = {...prev, s, t:Date.now(), n:(prev.n||0)+(firstThisSession?1:0), w:(prev.w||0)+(s==='x'&&firstThisSession?1:0), g:sch.g, due:sch.due};
   if (firstThisSession){ const k = todayKey(); DAYS[k] = (DAYS[k]||0)+1; }
   S.results[S.i] = s;
-  persist();
+  persist(); runStore();
   next();
 }
 function next(){ if (S.i < S.cards.length-1){ S.i++; S.flipped=false; renderCard(); } else finish(); }
@@ -2024,6 +2061,7 @@ function toggleMark(){
   persist(); renderCard();
 }
 function finish(){
+  if (RUNS[S.title]){ delete RUNS[S.title]; runSave(); }
   const r = Object.values(S.results);
   const n = {k:r.filter(x=>x==='k').length, u:r.filter(x=>x==='u').length, x:r.filter(x=>x==='x').length};
   const again = S.cards.filter((c,i) => S.results[i]==='x' || S.results[i]==='u');
@@ -2051,7 +2089,7 @@ function finish(){
   const cards = S.cards, title = S.title, dir = S.dir;
   const bk = S.back;
   if (again.length) $('#sumAgain').onclick = () => startSession(shuffle(again), title+' · Wiederholung', {dir, back:bk});
-  $('#sumRestart').onclick = () => startSession(cards, title, {dir, back:bk});
+  $('#sumRestart').onclick = () => startSession(cards, title, {dir, back:bk, fresh:true});
   const back = S.back || 'wortschatz';
   $('#sumHome').textContent = 'Zurück';
   $('#sumHome').onclick = () => { S=null; location.hash=back; };

@@ -6,6 +6,11 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.39.0 — 2026-12-17 (Build 234)
+- Lernrunden merken sich, wo du aufgehört hast: Wer eine Runde mittendrin verlässt (z. B. „Heute · Wiederholung + Neu“ nach 20 von 50 Karten), bekommt beim nächsten Start die Wahl **„▶ Fortsetzen (30)“** oder **„Neu starten“**.
+- Beim Fortsetzen kommen nur die noch nicht bewerteten Karten, inklusive der neuen Wörter am Ende; der Zähler läuft weiter (21 / 50).
+- Gemerkt wird pro Runde (höchstens 6) für 3 Tage, nur auf diesem Gerät. Fertige Runden werden gelöscht.
+
 ## 2.38.0 — 2026-12-17 (Build 233)
 - Hörtraining: Tempo jetzt **0,8× · 0,9× · 1× · 1,2×** (0,5× entfällt; auch im Mini-Player).
 - Dritter Haken heißt jetzt **„Langsam“**: zählt, wenn die Sendung mit 0,8× oder 0,9× (zu 70 %) gehört ist.
