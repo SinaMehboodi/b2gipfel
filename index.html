@@ -1537,7 +1537,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.36.1', APP_BUILD = 229, APP_DATE = '17. Dezember 2026';
+const APP_VERSION = '2.36.2', APP_BUILD = 230, APP_DATE = '17. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2628,7 +2628,7 @@ function hrDone(){ if (HR.counted) return; HR.counted = true; const half = HR.a 
   if (half) x.h = 1; else x.n++; x.at = Date.now(); PROF.t = Date.now(); persist();
   toast(hrOk(h) ? 'Minimum für heute geschafft ✓' : half ? '½ Tempo gehört ✓' + ((h.n||0) < 2 ? ' – noch '+(2-(h.n||0))+'× normal' : '') : h.n===1 ? '1× gehört – jetzt noch einmal! 🎧' : h.n===2 ? '2× gehört ✓ – jetzt noch einmal im halben Tempo' : h.n+'× gehört ✓'); }
 function hrTick(){ const a = HR.a; if (!a) return; if (currentView()!=='hoeren') { if (!HR.mt || Date.now()-HR.mt > 900){ HR.mt = Date.now(); hrMini(); } }
-  if (!HR.counted && a.duration && a.currentTime / a.duration > 0.95) hrDone();
+  if (!HR.counted && a.duration && a.currentTime / a.duration >= 0.7){ hrDone(); if (currentView()==='hoeren') setTimeout(hrPaint, 0); else hrMini(); }
   const b = $('#hrBar'); if (!b) return; b.max = a.duration || 0; if (!HR.drag) b.value = a.currentTime;
   b.style.setProperty('--p', (a.duration ? a.currentTime/a.duration*100 : 0)+'%');
   $('#hrCur').textContent = hrFmt(a.currentTime); $('#hrRem').textContent = a.duration ? '−'+hrFmt(a.duration - a.currentTime) : '–:––'; }
@@ -2669,7 +2669,7 @@ document.addEventListener('click', e => {
   m.addEventListener('play', () => { MTA.closed = false; MTA.last = Date.now(); if (HR.a && !HR.a.paused) HR.a.pause(); hrMini(); });
   ['pause','ended','loadedmetadata'].forEach(ev => m.addEventListener(ev, hrMini)); })();
 function hrHist(){
-  const H = PROF.hrh || []; if (!H.length) return `<div class="hr-lbl">Verlauf</div><p class="hr-empty">Noch keine Nachrichten gehört. Wenn eine Sendung zu Ende gehört ist, erscheint sie hier.</p>`;
+  const H = PROF.hrh || []; if (!H.length) return `<div class="hr-lbl">Verlauf</div><p class="hr-empty">Noch keine Nachrichten gehört. Wenn du 70 % einer Sendung gehört hast, erscheint sie hier.</p>`;
   const WD = ['So','Mo','Di','Mi','Do','Fr','Sa'];
   const when = ts => { const d = new Date(ts); return WD[d.getDay()]+', '+d.getDate()+'.'+(d.getMonth()+1)+'. · '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); };
   const shown = H.slice(0, HR.all ? H.length : 10);
@@ -2714,7 +2714,7 @@ document.addEventListener('click', e => {
   if (k==='n'){ hrAudio(true); HR.title = ''; hrPaint(); hrLoadTitle(); toast('Neueste Nachrichten geladen'); }
 });
 document.addEventListener('toggle', e => { if (e.target.id==='hrInfo'){ try{ localStorage.setItem('b2g-hrinfo', e.target.open ? '1' : '0'); }catch(_){} } }, true);
-document.addEventListener('input', e => { if (e.target.id!=='hrBar' || !HR.a) return; HR.drag = true; HR.a.currentTime = +e.target.value; hrTick(); HR.drag = false; });
+document.addEventListener('input', e => { if (e.target.id!=='hrBar' || !HR.a) return; HR.drag = true; HR.a.currentTime = +e.target.value; if (HR.a.currentTime < 5) HR.counted = false; hrTick(); HR.drag = false; });
 /* ===== Heute (Startseite) – v2.22 ===== */
 const HT_IC = {
   book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7"/>',

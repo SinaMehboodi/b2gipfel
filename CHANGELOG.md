@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.36.2 — 2026-12-17 (Build 230)
+- Hörtraining: Ein Durchgang zählt jetzt schon nach **70 %** der Sendung (vorher fast bis zum Ende) – für 1. Hören, 2. Hören und ½ Tempo. Der Haken erscheint sofort; der Rest kann weiter gehört werden. Zurückspulen an den Anfang startet einen neuen Durchgang.
+
 ## 2.36.1 — 2026-12-17 (Build 229)
 - Fehler behoben: Bei „erstellen“ und „herstellen“ (Unterricht 22, B1+) endete ein Beispiel mit „Passiv:“, die Passiv-Sätze fehlten auf der Karte. Jetzt: 2 Aktiv- und 2 Passiv-Beispiele („Passiv: … wird … erstellt.“); Wortfamilie korrigiert (die Erstellung / die Herstellung, der Hersteller).
 - Gleiches Problem bei 4 weiteren Karten („oder:“, „Beispiele:“ am Satzende) – die Überschrift steht jetzt vor dem passenden Beispiel.
