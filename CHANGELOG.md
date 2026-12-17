@@ -6,6 +6,10 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.36.1 — 2026-12-17 (Build 229)
+- Fehler behoben: Bei „erstellen“ und „herstellen“ (Unterricht 22, B1+) endete ein Beispiel mit „Passiv:“, die Passiv-Sätze fehlten auf der Karte. Jetzt: 2 Aktiv- und 2 Passiv-Beispiele („Passiv: … wird … erstellt.“); Wortfamilie korrigiert (die Erstellung / die Herstellung, der Hersteller).
+- Gleiches Problem bei 4 weiteren Karten („oder:“, „Beispiele:“ am Satzende) – die Überschrift steht jetzt vor dem passenden Beispiel.
+
 ## 2.36.0 — 2026-12-17 (Build 228)
 - Unterricht 40 (17. Dezember): 9 neue Karten – außer Betrieb, in Betrieb, den Betrieb (wieder) aufnehmen, einhalten + AKK, dennoch = trotzdem, betragen und die Nomen-Verb-Verbindungen sich Gedanken über + AKK machen, in Frage kommen, etwas in Kauf nehmen – mit Übersetzungen, Wortzerlegung und Niveau.
 - Grammatik „werden“: Quelle Unterricht 38–40; Forum „Interview“ (35–40) und Kurzvortrag Thema 4 (37–40) aktualisiert.
