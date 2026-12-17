@@ -1537,7 +1537,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.36.2', APP_BUILD = 230, APP_DATE = '17. Dezember 2026';
+const APP_VERSION = '2.37.0', APP_BUILD = 231, APP_DATE = '17. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2621,11 +2621,34 @@ function hrAudio(fresh){
   return a;
 }
 const hrOk = h => (h.n||0) >= 2 && !!h.h;
+function hrSnow(){
+  try{ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; }catch(e){}
+  if (document.getElementById('hrSnow')) return;
+  const cv = document.createElement('canvas'); cv.id = 'hrSnow'; cv.setAttribute('aria-hidden','true');
+  cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80;opacity:0;transition:opacity 1.2s ease';
+  document.body.appendChild(cv);
+  const dpr = Math.min(2, window.devicePixelRatio||1), W = innerWidth, H = innerHeight; cv.width = W*dpr; cv.height = H*dpr;
+  const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
+  const dark = document.documentElement.getAttribute('data-theme')==='dark' || (!document.documentElement.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+  const col = dark ? '255,255,255' : '128,160,198';
+  const F = Array.from({length: Math.round(W*H/9000)}, () => ({x: Math.random()*W, y: Math.random()*H*1.1 - H*.25, r: .7 + Math.random()*1.6, v: .25 + Math.random()*.6, s: Math.random()*6.28, w: .3 + Math.random()*.6, o: .45 + Math.random()*.45}));
+  const t0 = performance.now(), DUR = 7000;
+  requestAnimationFrame(() => { cv.style.opacity = '1'; });
+  (function step(t){
+    const el = t - t0; ctx.clearRect(0, 0, W, H);
+    for (const f of F){ f.y += f.v; f.s += .012; const x = f.x + Math.sin(f.s)*f.w*8;
+      if (f.y > H + 4){ f.y = -4; f.x = Math.random()*W; }
+      ctx.beginPath(); ctx.arc(x, f.y, f.r, 0, 6.283); ctx.fillStyle = `rgba(${col},${f.o})`; ctx.fill(); }
+    if (el > DUR && cv.style.opacity !== '0') cv.style.opacity = '0';
+    if (el < DUR + 1400) requestAnimationFrame(step); else cv.remove();
+  })(t0);
+}
 function hrDone(){ if (HR.counted) return; HR.counted = true; const half = HR.a && HR.a.playbackRate <= 0.55;
   const h = hrState(); if (half) h.h = 1; else h.n = (h.n||0) + 1; h.t = hrTime() || h.t || ''; PROF.hr = h;
   const H = PROF.hrh = PROF.hrh || [], key = HR.title || ('?'+todayKey()+' '+new Date().getHours());
   let x = H.find(y => y.k===key); if (!x){ x = {k:key, b:hrDate(), t:hrTime(), n:0, at:Date.now()}; H.unshift(x); if (H.length > 200) H.length = 200; }
   if (half) x.h = 1; else x.n++; x.at = Date.now(); PROF.t = Date.now(); persist();
+  if (!half && h.n===2) hrSnow();
   toast(hrOk(h) ? 'Minimum für heute geschafft ✓' : half ? '½ Tempo gehört ✓' + ((h.n||0) < 2 ? ' – noch '+(2-(h.n||0))+'× normal' : '') : h.n===1 ? '1× gehört – jetzt noch einmal! 🎧' : h.n===2 ? '2× gehört ✓ – jetzt noch einmal im halben Tempo' : h.n+'× gehört ✓'); }
 function hrTick(){ const a = HR.a; if (!a) return; if (currentView()!=='hoeren') { if (!HR.mt || Date.now()-HR.mt > 900){ HR.mt = Date.now(); hrMini(); } }
   if (!HR.counted && a.duration && a.currentTime / a.duration >= 0.7){ hrDone(); if (currentView()==='hoeren') setTimeout(hrPaint, 0); else hrMini(); }

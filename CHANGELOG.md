@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.37.0 — 2026-12-17 (Build 231)
+- Hörtraining: Wenn „2. Hören“ abgehakt wird, fällt ca. 7 Sekunden lang leiser, feiner Schnee über den Bildschirm ❄ (hell: blaugrau, dunkel: weiß), danach blendet er weich aus. Bei „Bewegung reduzieren“ kein Schnee.
+
 ## 2.36.2 — 2026-12-17 (Build 230)
 - Hörtraining: Ein Durchgang zählt jetzt schon nach **70 %** der Sendung (vorher fast bis zum Ende) – für 1. Hören, 2. Hören und ½ Tempo. Der Haken erscheint sofort; der Rest kann weiter gehört werden. Zurückspulen an den Anfang startet einen neuen Durchgang.
 
