@@ -871,7 +871,7 @@ a.g-tile.hub{text-decoration:none;color:inherit}
   .dock #dockClear{grid-column:1/2;padding:9px 6px;font-size:17px}
   .dock #dockStart{grid-column:2/4;padding:9px 6px;font-size:17px}
   body.studying .bottomnav{display:none}
-  body.studying main.wrap{padding-bottom:40px}
+  body.studying main.wrap{padding-bottom:0}
   .wrap{padding-left:12px;padding-right:12px}
   .panel{padding:16px}
   .step{grid-template-columns:30px minmax(0,1fr);gap:6px 10px;padding:12px}
@@ -1201,6 +1201,9 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 .top .sx-btn svg{width:20px;height:20px}.top .sx-btn[aria-current="page"]{box-shadow:0 0 0 2px var(--surface),0 0 0 4px #2f7fd1}
 .top .prof-btn .ring{border-radius:12px}.top .prof-btn .ini{width:34px;height:34px;border-radius:9px}
 .top .sx-btn{margin-left:auto}
+/* Karten-Lernen: Seite steht fest, nur die Karte scrollt (v2.35.1) */
+html:has(body.studying),body.studying{overflow:hidden;overscroll-behavior:none;height:100%}
+body.studying .face{overscroll-behavior:contain}
 #v-wortschatz #lvlTabs{margin-top:16px!important}.top .prof-btn{margin-left:0!important}
 .sxg-f{display:flex;align-items:center;gap:10px;height:52px;padding:0 10px 0 14px;border-radius:16px;background:var(--surface);border:2px solid #2f7fd1;color:var(--muted);box-shadow:0 6px 18px -10px rgba(47,127,209,.55)}
 .sxg-f svg{width:22px;height:22px;flex:none;color:#2f7fd1}.sxg-f input{flex:1;min-width:0;border:0;outline:0;background:none;font:400 19px var(--f-body);color:var(--ink);-webkit-appearance:none;appearance:none}
@@ -1534,7 +1537,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.35.0', APP_BUILD = 226, APP_DATE = '17. Dezember 2026';
+const APP_VERSION = '2.35.1', APP_BUILD = 227, APP_DATE = '17. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
