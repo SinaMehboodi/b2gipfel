@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.46.1 — 2026-12-18 (Build 249)
+- Hörtexte aus dem Buch (allango-Links) wieder entfernt: der Audio-Kasten in den Kapiteln, die Kachel „Hörtexte aus dem Buch“ und die Audioliste. Buch ist wieder wie in 2.45.1.
+
 ## 2.46.0 — 2026-12-18 (Build 248)
 - Buch: **Hörtexte aus dem Buch** (Linie 1 Beruf B2). In jedem Kapitel gibt es unter dem Wortschatz einen aufklappbaren Kasten „🎧 Audios“ mit Audio-Nummer, Aufgabe und Seite. Ein Tipp öffnet genau dieses Audio in allango.
 - Neue Kachel „Hörtexte aus dem Buch“ mit allen 218 Audios, nach Kapitel, BSK-Spezial, Testtraining und Modelltest gruppiert.
