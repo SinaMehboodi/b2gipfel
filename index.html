@@ -1543,7 +1543,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.40.1', APP_BUILD = 236, APP_DATE = '17. Dezember 2026';
+const APP_VERSION = '2.41.0', APP_BUILD = 237, APP_DATE = '17. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -1751,8 +1751,8 @@ function smartAll(src){
   return [...x, ...shuffle(u), ...k];
 }
 // Runde mit 40 Karten: Auswahl nach Reihenfolge oben, innerhalb der Runde die „Weiß ich nicht“-Karten gemischt
-function smartQueue(src){
-  const q = smartAll(src).slice(0, 40), xs = q.filter(c => st(c)==='x');
+function smartQueue(src, n=40){
+  const q = smartAll(src).slice(0, n), xs = q.filter(c => st(c)==='x');
   return [...shuffle(xs), ...q.filter(c => st(c)!=='x')];
 }
 const NEW_PER_RUN = 10;
@@ -1769,8 +1769,12 @@ function fabSource(){
 const newAll = src => uniq(src || CARDS).filter(c => st(c)==='new');
 const wsHead = (title, meta, btns) => `<div class="wsh"><h2 class="wsh-t">${title}</h2><div class="wsh-m">${meta}</div><div class="wsh-b">${btns}</div></div>`;
 const newBtn = (attr, n) => n ? `<button class="btn primary" ${attr}>▶ Neue Wörter (${n})</button>` : `<button class="btn primary done" ${attr} disabled>✓ Alle Wörter gesehen</button>`;
+// „Weiterlernen“: immer 30 Karten = 20 Wiederholungen + 10 neue; fehlt eins, wird mit dem anderen aufgefüllt
+const RUN_SIZE = 30;
 function fabQueue(src){
-  return [...smartQueue(src), ...shuffle(newQueue(src))];
+  const nNew = newAll(src).length, nRep = smartAll(src).length;
+  const r = Math.min(nRep, RUN_SIZE - Math.min(NEW_PER_RUN, nNew)), n = Math.min(nNew, RUN_SIZE - r);
+  return [...(r ? smartQueue(src, r) : []), ...shuffle(newQueue(src, n))];
 }
 
 function renderOverview(){
@@ -2818,7 +2822,7 @@ function renderHeute(){
   const sk = streakInfo().cur, ws = weekStart(now);
   const week = ['Mo','Di','Mi','Do','Fr','Sa','So'].map((l, i) => { const d = new Date(ws); d.setDate(ws.getDate()+i); const v = PROF.tm[dkey(d)]||0;
     return `<span class="${dkey(d)===dkey(now)?'t':''}">${l}<i class="${v>=g?'on':v>0?'p':''}"></i></span>`; }).join('');
-  const src = htSrc(), rep = smartQueue(src).length, nw = newQueue(src).length, est = Math.max(1, Math.round((rep + nw) * 0.25));
+  const src = htSrc(), rep = smartQueue(src).length, nw = newQueue(src).length, est = Math.max(1, Math.round(fabQueue(src).length * 0.25));
   const head = pct>=100 ? 'Tagesziel geschafft 🎉' : sec>0 ? 'Weiter so!' : 'Los geht’s';
   const g1 = GRAM.length ? GRAM[GRAM.length-1] : null;
   const L = LESSONS.filter(l => l.level==='B2').slice(-1)[0] || LESSONS.slice(-1)[0];

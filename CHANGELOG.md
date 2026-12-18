@@ -6,6 +6,11 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.41.0 — 2026-12-18 (Build 237)
+- „Weiterlernen“ (Heute · Wiederholung + Neu) hat jetzt immer **30 Karten**: 20 Wiederholungen + 10 neue Wörter (vorher bis zu 50).
+- Gibt es weniger als 10 neue Wörter, wird mit Wiederholungen aufgefüllt, und umgekehrt.
+- Die Minutenangabe auf dem Knopf richtet sich nach dieser Runde.
+
 ## 2.40.1 — 2026-12-17 (Build 236)
 - Hörtraining: Tempo jetzt **0,7× · 0,8× · 0,9× · 1×** (1,2× entfällt). Der Mini-Player wechselt bei SWR zwischen 1×, 0,9×, 0,8× und 0,7×.
 - „Langsam“ zählt auch mit 0,7×; der Minimum-Text wurde angepasst.
