@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.43.0 — 2026-12-18 (Build 241)
+- Modelltest 5 enthält nur Wortschatz. 33 neue Karten zu festen Verbindungen, zusammengesetzten Wörtern und Pronominaladverbien.
+
 ## 2.42.0 — 2026-12-18 (Build 240)
 - Modelltest 5 mit 163 Lernkarten, Kasusmarkierungen, fünf Übersetzungen und Erklärungen zu den Lücken 46–57.
 
