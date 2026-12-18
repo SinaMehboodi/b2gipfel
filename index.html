@@ -638,6 +638,17 @@ table.dk.mini td b{font-weight:700;color:var(--brand-700);background:color-mix(i
 .stc-all{padding:0 12px 12px 52px;display:flex;flex-direction:column;gap:6px}
 .stc-all .hint{margin:0 0 2px}
 .stc-all .rm-line{font-size:16px;padding:6px 9px}
+.au-box{border:1px solid var(--line);background:var(--surface);border-radius:16px;overflow:hidden;margin:0 0 12px}
+.au-box summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer}
+.au-box summary::-webkit-details-marker{display:none}
+.au-box .ic{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#7c5cc4,#5b3fa8);font-size:16px}
+.au-box summary b{font-size:16px}.au-box summary small{color:var(--muted);font-size:14px;margin-left:auto}
+.au-box .chev{color:var(--muted);transition:transform .2s}.au-box[open] .chev{transform:rotate(180deg)}
+.au-r{display:flex;align-items:center;gap:10px;padding:9px 14px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.au-r .n{flex:none;min-width:44px;height:28px;padding:0 6px;border-radius:8px;display:grid;place-items:center;font:800 13px var(--f-body);background:color-mix(in srgb,#7c5cc4 14%,transparent);color:#7c5cc4}
+.au-r .t{flex:1;min-width:0;font-size:15px}.au-r .t small{display:block;color:var(--muted);font-size:13px}
+.au-r .c{flex:none;color:var(--muted);font-size:18px}
+.au-r.ok .n{background:#7c5cc4;color:#fff}.au-r.ok .c{color:var(--ok);font-weight:800}
 .seg3{display:flex;gap:4px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--muted) 14%,var(--surface));border:1px solid var(--line);margin:4px 0 16px}
 .seg3 button{flex:1 1 auto;border:0;background:none;border-radius:10px;padding:9px 6px;font:700 15px var(--f-body);color:var(--muted);white-space:nowrap;cursor:pointer}
 .seg3 button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -1572,7 +1583,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.45.1', APP_BUILD = 247, APP_DATE = '18. Dezember 2026';
+const APP_VERSION = '2.46.0', APP_BUILD = 248, APP_DATE = '18. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2445,6 +2456,17 @@ const KV_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7
 function kvStop(){ clearInterval(kvTimer); kvTimer = null; const b = $('#kvStart'); if (b){ if (b.classList.contains('kvb')) b.innerHTML = KV_PLAY+'Start'; else b.textContent = 'Start'; } }
 /* ---------- Buch (Linie B2) ---------- */
 let BUCH = [], bChapter = null;
+/* Hörtexte aus dem Buch: Verweise auf allango (nur Nummer, Aufgabe, Seite, Link – keine Audiodateien) */
+let AUD = [];
+fetch('data/audios.json').then(r => r.json()).then(d => { AUD = d; if (currentView()==='buch') renderBuch(); }).catch(() => {});
+const AU_URL = id => 'https://www.allango.net/product/MAXP-607264/aug/978-3-12-607264-9?shhh=true&type=audio&id=978-3-12-607264-9%2F' + id;
+const auGrp = d => { const m = d.match(/^(KB|ÜB) Kap\. (\d+)/); if (m) return 'k'+m[2]; const n = d.match(/^(BSK-Spezial [A-E]|Testtraining [A-C]|Haltestelle [A-D]|Modelltest)/); return n ? n[1] : 'Weitere'; };
+let AUH = (() => { try{ return JSON.parse(localStorage.getItem('b2g-aud')||'{}'); }catch(e){ return {}; } })();
+const auRow = ([n, pg, d, id]) => { const t = d.replace(/^(KB|ÜB) Kap\. \d+ /, '$1 · ').replace(/^(BSK-Spezial [A-E]|Testtraining [A-C]|Haltestelle [A-D]|Modelltest):? ?/, ''); 
+  return `<a class="au-r${AUH[n]?' ok':''}" href="${AU_URL(id)}" target="_blank" rel="noopener" data-au="${n}"><span class="n">${n}</span><span class="t">${esc(t||d)}<small>S. ${pg}</small></span><span class="c">${AUH[n]?'✓':'›'}</span></a>`; };
+function auBlock(g, open){ const L = AUD.filter(r => auGrp(r[2])===g); if (!L.length) return '';
+  const h = L.filter(r => AUH[r[0]]).length;
+  return `<details class="au-box"${open?' open':''}><summary><span class="ic">🎧</span><b>Audios</b><small>${L.length} · ${h} gehört</small><span class="chev">⌄</span></summary><div class="au-l">${L.map(auRow).join('')}</div></details>`; }
 const chName = ch => ch.label ? ch.title : (ch.book ? ch.book+' · Kapitel '+ch.num : 'Kapitel '+ch.num);
 let bSection = null, bStatus = '', bCat = null;
 const bookAll = () => BUCH.flatMap(bookCards);
@@ -2490,8 +2512,15 @@ function renderBuch(){
         return `<button class="g-tile cat pt" data-bcat="${id}"><span class="t1"><b>${title}</b><small>${src}</small></span><span class="sub">${id==='kap' ? [...new Set(list.map(c=>c.book||'B2'))].sort((x,y)=>y.localeCompare(x)).map(bk => { const ns = list.filter(c=>(c.book||'B2')===bk).map(c=>+c.num).sort((a,b)=>a-b); return `${bk}: Kapitel ${ns.length>1 && ns[ns.length-1]-ns[0]===ns.length-1 ? ns[0]+'–'+ns[ns.length-1] : ns.join(', ')}`; }).join(' · ') : list.map(c => c.title).join(' · ')}</span>${tileBar(o,o.total)}<span class="meta"><span>${list.length} ${id==='kap'?'Kapitel':'Listen'} · ${o.total} Karten</span><span>${o.k? o.k+' gekonnt':'noch neu'}</span></span></button>`; };
       $('#buchArea').innerHTML = `${bWsBox(bookAll(), 'Ganzes Buch', 'Linie B2')}
         <div id="sxResB" hidden></div>
-        <div id="bBody"><div class="g-grid" id="bCats">${cat('kap','📘 Kapitel','Lernwortschatz der Kapitel',kap)}${anh.length? cat('anh','📎 Anhang','Listen am Ende des Buchs',anh):''}</div></div>`;
+        <div id="bBody"><div class="g-grid" id="bCats">${cat('kap','📘 Kapitel','Lernwortschatz der Kapitel',kap)}${anh.length? cat('anh','📎 Anhang','Listen am Ende des Buchs',anh):''}${AUD.length? `<button class="g-tile cat pt" data-bcat="aud"><span class="t1"><b>Hörtexte aus dem Buch</b><small>🎧 Audios</small></span><span class="sub">${AUD.length} Audios · öffnen in allango</span><span class="meta"><span>${Object.keys(AUH).length} gehört</span></span></button>`:''}</div></div>`;
       renderSearchB();
+      return;
+    }
+    if (bCat==='aud'){
+      const groups = [...new Set(AUD.map(r => auGrp(r[2])))];
+      $('#buchArea').innerHTML = `<div class="g-head"><button class="btn" id="bCatBack">← Linie B2</button><h1>Hörtexte aus dem Buch</h1></div>
+        <p class="hint" style="margin:-4px 2px 12px">Antippen öffnet das Audio in allango. Gehörte Audios bekommen ein ✓.</p>
+        ${groups.map(g => auBlock(g).replace('<b>Audios</b>', `<b>${g.startsWith('k') ? 'Kapitel '+g.slice(1) : esc(g)}</b>`)).join('')}`;
       return;
     }
     const list = bCat==='kap' ? kap : anh;
@@ -2514,6 +2543,7 @@ function renderBuch(){
   $('#buchArea').innerHTML = `<div class="g-head"><button class="btn" id="bBack">← ${bCat==='anh'?'Anhang':'Kapitel'}</button><h1>${ch.label? esc(ch.title) : chName(ch)+': '+esc(ch.title||'')}</h1></div>
     <div class="mt-ws">${wsHead('Wortschatz', `${esc(chName(ch))} · ${uniq(all).length} Wörter · ${counts(all).k} gekonnt`, bStatus ? `<button class="btn primary" id="bStudy" ${cs.length?'':'disabled'}>▶ Auswahl lernen (${cs.length})</button>` : newBtn('id="bNew"', newAll(inSec).length))}
       ${heroBar(counts(all), counts(all).total)}${smartBar('id="bSmart"', smartAll(inSec))}${secBtns}${stBtns}</div>
+    ${!ch.label && !ch.book ? auBlock('k'+ch.num) : ''}
     ${cs.length? '' : '<div class="empty">Keine Karten in diesem Stapel.</div>'}
     <div class="wl">${cs.map(c => `<div class="wl-row" style="--c:${STATUS[st(c)].c}"><div class="bar"></div><div><div class="w">${fmtWord(c.front)}</div><div class="d">${fmt(c.def)}</div>${c.forms? `<div class="src">${esc(c.pres? c.pres+' · ':'')}${esc(c.forms[1])} · ${esc(c.forms[2])}</div>`:''}</div></div>`).join('')}</div>`;
 }
@@ -2654,6 +2684,12 @@ function renderSuche(){
   setTimeout(() => { try{ inp.focus({preventScroll:true}); }catch(e){} }, 60);
 }
 document.addEventListener('input', e => { if (e.target.id!=='sxG') return; sxQG = e.target.value; $('#sxGClear').hidden = !sxQG; sxGResults(); });
+document.addEventListener('click', e => {   // Buch-Audio geöffnet → als gehört merken
+  const a = e.target.closest('a[data-au]'); if (!a) return;
+  AUH[a.dataset.au] = Date.now(); try{ localStorage.setItem('b2g-aud', JSON.stringify(AUH)); }catch(_){}
+  a.classList.add('ok'); a.querySelector('.c').textContent = '✓';
+  const box = a.closest('.au-box'); if (box){ const L = box.querySelectorAll('.au-r'), h = box.querySelectorAll('.au-r.ok'); box.querySelector('summary small').textContent = L.length+' · '+h.length+' gehört'; }
+});
 document.addEventListener('click', e => {
   const sc = e.target.closest('[data-sxsc]'); if (sc){ sxScope = sc.dataset.sxsc; sxGResults(); return; }
   if (e.target.closest('#sxGClear')){ sxQG = ''; $('#sxG').value = ''; $('#sxGClear').hidden = true; sxGResults(); $('#sxG').focus(); return; }

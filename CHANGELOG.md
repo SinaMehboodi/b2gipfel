@@ -6,6 +6,12 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.46.0 — 2026-12-18 (Build 248)
+- Buch: **Hörtexte aus dem Buch** (Linie 1 Beruf B2). In jedem Kapitel gibt es unter dem Wortschatz einen aufklappbaren Kasten „🎧 Audios“ mit Audio-Nummer, Aufgabe und Seite. Ein Tipp öffnet genau dieses Audio in allango.
+- Neue Kachel „Hörtexte aus dem Buch“ mit allen 218 Audios, nach Kapitel, BSK-Spezial, Testtraining und Modelltest gruppiert.
+- Geöffnete Audios bekommen ein ✓ („gehört“). Das wird auf diesem Gerät gespeichert.
+- In der App stehen nur Nummer, Aufgabe, Seite und Link. Die Audiodateien bleiben bei allango.
+
 ## 2.45.1 — 2026-12-18 (Build 247)
 - Schreiben: neue Reihenfolge **Modelltexte · Gründe & Lösungen · Struktur**; Modelltexte öffnet zuerst.
 - Struktur kompakt: eine Zeile pro Schritt mit Nummer, Titel und einem Beispiel-Redemittel. Antippen klappt alle Redemittel des Schritts auf.
