@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.43.3 — 2026-12-18 (Build 244)
+- Home-Knopf: Der zusätzliche Ring um den runden Knopf auf der Heute-Seite entfällt (stand über den Rand hinaus).
+
 ## 2.43.2 — 2026-12-18 (Build 243)
 - Quellenangaben („B2 · Unterricht 37–41“ usw.) entfernt: in den Kacheln und Aufgaben von Schreiben, Kurzvortrag und Grammatik, unter den Modelltexten, in der Grammatik-Liste und auf Heute. Zahlen wie „9 Schritte · 6 Modelltexte“ bleiben.
 - Prüfung: Untertitel unter „Prüfungsvorbereitung“ entfernt.

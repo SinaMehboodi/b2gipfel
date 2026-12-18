@@ -866,7 +866,7 @@ a.g-tile.hub{text-decoration:none;color:inherit}
   .bottomnav .fab{justify-self:center;margin-top:-26px;width:58px;height:58px;border-radius:50%;border:0;background:var(--brand-gradient);color:#fff;box-shadow:var(--shadow-brand);display:grid;place-items:center}
   .bottomnav .fab svg{width:28px;height:28px;margin:0}
   .bottomnav .fab{text-decoration:none}
-  .bottomnav .fab[aria-current="page"]{box-shadow:0 0 0 4px var(--surface),0 0 0 6px var(--accent),var(--shadow-brand)}
+  .bottomnav .fab[aria-current="page"]{box-shadow:var(--shadow-brand)}
   main.wrap{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
   .dock{bottom:calc(72px + env(safe-area-inset-bottom));padding:8px 10px}
   .dock-inner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;padding:12px;border-radius:18px}
@@ -1545,7 +1545,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.43.2', APP_BUILD = 243, APP_DATE = '18. Dezember 2026';
+const APP_VERSION = '2.43.3', APP_BUILD = 244, APP_DATE = '18. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
