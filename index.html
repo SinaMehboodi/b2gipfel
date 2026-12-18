@@ -623,6 +623,18 @@ table.dk.mini td b{font-weight:700;color:var(--brand-700);background:color-mix(i
 .lvl-tab[aria-pressed="true"]{border-color:var(--accent);background:var(--brand-50)}
 .lvl-tab[aria-pressed="true"] .lv{background:var(--brand-gradient);color:#fff}
 @media (max-width:480px){.lvl-tab{grid-template-columns:1fr;padding:10px 12px}.lvl-tab .lv{display:none}.lvl-tab .minibar{grid-column:1}}
+.seg3{display:flex;gap:4px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--muted) 14%,var(--surface));border:1px solid var(--line);margin:4px 0 16px}
+.seg3 button{flex:1 1 auto;border:0;background:none;border-radius:10px;padding:9px 6px;font:700 15px var(--f-body);color:var(--muted);white-space:nowrap;cursor:pointer}
+.seg3 button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.mg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.mg2 button{display:flex;align-items:center;gap:8px;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:8px 10px;text-align:left;color:var(--ink);cursor:pointer}
+.mg2 .n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:800 13px var(--f-body);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.mg2 .tx{min-width:0;display:flex;flex-direction:column}
+.mg2 b{font:700 15px/1.2 var(--f-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mg2 small{font:500 13px/1.2 var(--f-body);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.mg2 button[aria-pressed="true"]{background:var(--brand-gradient);border-color:transparent;color:#fff;box-shadow:var(--shadow-brand)}
+.mg2 button[aria-pressed="true"] .n{background:rgba(255,255,255,.25);color:#fff}
+.mg2 button[aria-pressed="true"] small{color:rgba(255,255,255,.85)}
 .model-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-bottom:10px}
 .model-card{text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;cursor:pointer;color:var(--ink)}
 .model-card b{display:block;font-size:17px}.model-card small{color:var(--muted);font-size:15px}
@@ -1545,7 +1557,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.44.0', APP_BUILD = 245, APP_DATE = '18. Dezember 2026';
+const APP_VERSION = '2.45.0', APP_BUILD = 246, APP_DATE = '18. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2152,7 +2164,7 @@ let suppressClick = false;
 /* ---------- Schreiben ---------- */
 let ALLG = '', gSub = '';
 let pnOpen = null;
-let WRITE = null, GRAM = [], wkind = null, wsub = 'aufgabe', wmodel = 0, wgaps = false, gTopic = null;
+let WRITE = null, GRAM = [], wkind = null, wsub = 'redemittel', wmodel = 0, wgaps = false, gTopic = null;
 function rmCards(kind){
   const d = WRITE[kind]; const label = kind==='email' ? 'E-Mail' : 'Forum';
   return d.steps.map((st, i) => ({front: label+': '+st.title, def: st.hint, ex:'', list: st.rm, notes:[], key:'rm:'+kind+':'+st.n,
@@ -2168,7 +2180,8 @@ function renderWrite(){
   }
   const d = WRITE[wkind];
   if (kvSub==='timer') kvSub = 'text';
-  const SUBS = [['aufgabe','Aufgabe'],['redemittel','Struktur & Redemittel']].concat(d.pannen?[['pannen','Gründe & Lösungen']]:[]).concat([['modell','Modelltext'+(d.models.length>1?'e':'')]]);
+  if (wsub==='aufgabe') wsub = 'redemittel';
+  const SUBS = [['redemittel','Struktur']].concat(d.pannen?[['pannen','Gründe & Lösungen']]:[]).concat([['modell','Modelltext'+(d.models.length>1?'e':'')]]);
   let body = '';
   if (wsub==='aufgabe'){
     const intro = wkind==='email'
@@ -2197,14 +2210,14 @@ function renderWrite(){
   } else {
     const m = d.models[Math.min(wmodel, d.models.length-1)];
     body = `<div class="models">
-      ${d.models.length>1 ? `<div class="model-list">${d.models.map((x,i) => `<button class="model-card" data-model="${i}" aria-pressed="${i===wmodel}"><b><span class="mnum">${d.models.length-i}</span>${esc(x.title)}</b></button>`).join('')}</div>`:''}
+      ${d.models.length>1 ? `<div class="mg2">${d.models.map((x,i) => `<button data-model="${i}" aria-pressed="${i===wmodel}" title="${esc(x.title)}"><span class="n">${d.models.length-i}</span><span class="tx"><b>${esc(x.short||x.title)}</b>${x.who?`<small>${esc(x.who)}</small>`:''}</span></button>`).join('')}</div>`:''}
       <div class="model-tabs"><span class="sp"></span><button class="chip" id="gapToggle" aria-pressed="${wgaps}">Lückentext: Redemittel verstecken</button></div>
       <div class="letter ${wgaps?'gaps':''}" id="letter">${m.lines.map(l => l ? `<p>${fmt(l)}</p>` : '<div class="gap-p"></div>').join('')}</div>
       <div class="letter-note">${wgaps?'Tippe auf eine gelbe Lücke, um das Redemittel zu sehen.':'Gelb = Redemittel'}</div>
     </div>`;
   }
   $('#writeArea').innerHTML = `<div class="g-head"><button class="btn" id="wBack">← Schreiben</button><h1>${fmt(d.title)}</h1></div>
-    <div class="subtabs">${SUBS.map(([id,l]) => `<button data-wsub="${id}" aria-pressed="${wsub===id}">${l}</button>`).join('')}</div>${body}`;
+    <div class="seg3">${SUBS.map(([id,l]) => `<button data-wsub="${id}" aria-pressed="${wsub===id}">${l}</button>`).join('')}</div>${body}`;
 }
 
 /* ---------- Grammatik ---------- */
@@ -3481,7 +3494,7 @@ document.addEventListener('click', e => {
   if (t.id==='bNew'){ const ch = BUCH.find(x=>x.id===bChapter); let cs = bookCards(ch); if (bSection) cs = cs.filter(c => c.group===bSection); const q = newAll(cs); if (q.length) startSession(q, (ch.book ? 'Linie 1 Beruf · ' : 'Linie B2 · ')+chName(ch)+' · Neue Wörter', {back:'buch'}); return; }
   if (t.id==='bSmart'){ const ch = BUCH.find(x=>x.id===bChapter); let cs = bookCards(ch); if (bSection) cs = cs.filter(c => c.group===bSection); return startSession(smartQueue(cs), (ch.book ? 'Linie 1 Beruf · ' : 'Linie B2 · ')+chName(ch)+' · Smarte Wiederholung', {back:'buch'}); }
   if (t.id==='bStudy'){ const ch = BUCH.find(x=>x.id===bChapter); let cs = bookCards(ch); if (bSection) cs = cs.filter(c => c.group===bSection); cs = pileFilter(cs, bStatus); startSession(cs, (ch.book ? 'Linie 1 Beruf · ' : 'Linie B2 · ')+chName(ch)+(bSection? ' · '+bSection.replace(/^(Unregelmäßige Verben|Nomen-Verb-Verbindungen) /,''):'')); return; }
-  if (t.dataset.wkind){ wkind = t.dataset.wkind; wmodel = 0; wsub = 'aufgabe'; renderWrite(); window.scrollTo(0,0); return; }
+  if (t.dataset.wkind){ wkind = t.dataset.wkind; wmodel = 0; wsub = 'redemittel'; renderWrite(); window.scrollTo(0,0); return; }
   if (t.id==='wBack'){ wkind = null; renderWrite(); return; }
   if (t.dataset.wsub){ wsub = t.dataset.wsub; renderWrite(); return; }
   const pnb = e.target.closest('[data-pn]'); if (pnb){ pnOpen = pnOpen===pnb.dataset.pn ? null : pnb.dataset.pn; renderWrite(); const el = document.querySelector('[data-pn="'+pnb.dataset.pn+'"]'); if (el && pnOpen){ const r = el.getBoundingClientRect(); window.scrollTo({top: scrollY + r.top - 80, behavior:'smooth'}); } return; }
