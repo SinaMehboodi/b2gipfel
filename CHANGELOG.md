@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.41.1 — 2026-12-18 (Build 238)
+- Farbmarkierung mitten im Wort: Der Kasten schließt jetzt direkt an den Wortstamm an. „Mein|es Erachtens“ liest sich wieder als „Meines Erachtens“, ebenso „befristet|en“ und „i|m“. Die Endung bleibt farbig.
+
 ## 2.41.0 — 2026-12-18 (Build 237)
 - „Weiterlernen“ (Heute · Wiederholung + Neu) hat jetzt immer **30 Karten**: 20 Wiederholungen + 10 neue Wörter (vorher bis zu 50).
 - Gibt es weniger als 10 neue Wörter, wird mit Wiederholungen aufgefüllt, und umgekehrt.

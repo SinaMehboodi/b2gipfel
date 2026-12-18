@@ -185,6 +185,7 @@ main.wrap{padding-top:28px;padding-bottom:120px}
 .case.AKK{background:var(--akk);border-color:var(--akk);color:#fff}.case.DAT{background:var(--dat);border-color:var(--dat);color:#fff}.case.GEN{background:var(--gen);border-color:var(--gen);color:#fff}
 .b{font-weight:700}
 .hl{padding:.02em .25em;border-radius:7px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hl.mw{padding-left:.03em;border-top-left-radius:3px;border-bottom-left-radius:3px}
 .hl.akk{background:var(--akk);color:#fff;font-weight:700}
 .hl.dat{background:var(--dat);color:#fff;font-weight:700}
 .hl.gen{background:var(--gen);color:#fff;font-weight:700}
@@ -1508,7 +1509,8 @@ function hl(h){
     if (/\s/.test(ch)){ ws += ch; continue; }
     if (color !== cc){
       closeC(); out += ws; ws = '';
-      if (color){ out += '<span class="hl '+color+'">'; cc = color; }
+      // Farbe beginnt mitten im Wort (z. B. Mein|es, befristet|en): Kasten direkt anschließen, sonst liest man „Mein es“
+      if (color){ out += '<span class="hl '+color+(!ws && /[\p{L}\d]$/u.test(out.replace(/<[^>]*>$/g,'')) ? ' mw' : '')+'">'; cc = color; }
     }
     if (bold !== cb){ closeB(); out += ws; ws = ''; if (bold){ out += '<span class="b">'; cb = true; } }
     else { out += ws; ws = ''; }
@@ -1543,7 +1545,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.41.0', APP_BUILD = 237, APP_DATE = '17. Dezember 2026';
+const APP_VERSION = '2.41.1', APP_BUILD = 238, APP_DATE = '17. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
