@@ -6,6 +6,10 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.44.0 — 2026-12-18 (Build 245)
+- Buch: **Linie B2 · Kapitel 6 „Arbeit in der Metropolregion“** mit 66 Karten in 5 Abschnitten (Eine Region in Südwestdeutschland · Eine Reportage · Haki Jelimo bewirbt sich · Haki hat die Stelle bekommen · Haki lernt die Region kennen).
+- Jede Karte mit Bedeutung, Beispielsatz, Verbformen, Übersetzungen in fünf Sprachen, Wort zerlegt & Wortfamilie und Niveau.
+
 ## 2.43.3 — 2026-12-18 (Build 244)
 - Home-Knopf: Der zusätzliche Ring um den runden Knopf auf der Heute-Seite entfällt (stand über den Rand hinaus).
 
