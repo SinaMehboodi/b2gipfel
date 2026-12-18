@@ -1,0 +1,42 @@
+{
+ "curl": {
+  "plain sf455-32132-aac-hev2-2ch-56kbps.cmfa": "HTTP/2 403 \nserver: CloudFront\ndate: Fri, 18 Dec 2026 21:46:14 GMT\ncontent-type: text/xml\ncontent-length: 146\nx-cache: Error from cloudfront\nvia: 1.1 b018e884d9d54dbc2bdfd1c81e47a3bc.cloudfront.net (CloudFront)\nx-amz-cf-pop: PHX52-P1\nalt-svc: h3=\":443\"; ma=86400\nx-amz-cf-id: LJHz36jfo4I85bnf-x0KRsT2iko7z07mkgbulf-eybmZX1-t63nsbA==\n\n",
+  "plain sf455-32132.mp3": "HTTP/2 403 \nserver: CloudFront\ndate: Fri, 18 Dec 2026 21:46:14 GMT\ncontent-type: text/xml\ncontent-length: 146\nx-cache: Error from cloudfront\nvia: 1.1 c4d7f42d2f415682487c28568bb46042.cloudfront.net (CloudFront)\nx-amz-cf-pop: PHX52-P1\nalt-svc: h3=\":443\"; ma=86400\nx-amz-cf-id: KRXt6SjJ9YXbgiZZR9DzYvDQRexDz09MAoRq--GVVNzmJi5xgfQCmw==\n\n",
+  "plain sf455-32132-mpeg-dash-playlist.mpd": "HTTP/2 403 \nserver: CloudFront\ndate: Fri, 18 Dec 2026 21:46:14 GMT\ncontent-type: text/xml\ncontent-length: 146\nx-cache: Error from cloudfront\nvia: 1.1 ad4d28e08a6faaecade15c79406941ee.cloudfront.net (CloudFront)\nx-amz-cf-pop: PHX52-P1\nalt-svc: h3=\":443\"; ma=86400\nx-amz-cf-id: MqIrgxn1-V4uT8956_8TrfMCXncvuPd0gUdnJnEoAaVtnvfThHydbQ==\n\n",
+  "ref_github sf455-32132-aac-hev2-2ch-56kbps.cmfa": "HTTP/2 403 \nserver: CloudFront\ndate: Fri, 18 Dec 2026 21:46:14 GMT\ncontent-type: text/xml\ncontent-length: 146\nx-cache: Error from cloudfront\nvia: 1.1 b5578040c14a5057e7d2499f0091efc0.cloudfront.net (CloudFront)\nx-amz-cf-pop: PHX52-P1\nalt-svc: h3=\":443\"; ma=86400\nx-amz-cf-id: FSINpkyST_dN5EGnwd2GOr2DBB45NYGdEreLvyxR5hw67ZXYc688Ig==\n\n",
+  "ref_github sf455-32132.mp3": "HTTP/2 403 \nserver: CloudFront\ndate: Fri, 18 Dec 2026 21:46:14 GMT\ncontent-type: text/xml\ncontent-length: 146\nx-cache: Error from cloudfront\nvia: 1.1 c4d7f42d2f415682487c28568bb46042.cloudfront.net (CloudFront)\nx-amz-cf-pop: PHX52-P1\nalt-svc: h3=\":443\"; ma=86400\nx-amz-cf-id: UnixXszc0iQINNP0u66iCu1eFkBJqhlWJf_91Vn7wwtgnfjKusYPlg==\n\n",
+  "ref_github sf455-32132-mpeg-dash-playlist.mpd": "HTTP/2 403 \nserver: CloudFront\ndate: Fri, 18 Dec 2026 21:46:14 GMT\ncontent-type: text/xml\ncontent-length: 146\nx-cache: Error from cloudfront\nvia: 1.1 ad61503766f4a97e317fa98996305a7a.cloudfront.net (CloudFront)\nx-amz-cf-pop: PHX52-P1\nalt-svc: h3=\":443\"; ma=86400\nx-amz-cf-id: vyEiCGiZULH6_i52mFZDSeedF7yd2M7kSLtWqMmZNS7IsgWaGfzWYA==\n\n"
+ },
+ "chromium": {
+  "a1": {
+   "ready": 0,
+   "dur": NaN,
+   "t": 0,
+   "err": 4,
+   "mime": "probably"
+  },
+  "a2": {
+   "ready": 0,
+   "dur": NaN,
+   "t": 0,
+   "err": 4,
+   "mime": "probably"
+  }
+ },
+ "webkit": {
+  "a1": {
+   "ready": 0,
+   "dur": NaN,
+   "t": 0,
+   "err": 4,
+   "mime": "probably"
+  },
+  "a2": {
+   "ready": 0,
+   "dur": NaN,
+   "t": 0,
+   "err": 4,
+   "mime": "probably"
+  }
+ }
+}
