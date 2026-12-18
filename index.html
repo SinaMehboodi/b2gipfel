@@ -1395,7 +1395,7 @@ body.hr-mini-on main.wrap{padding-bottom:calc(220px + env(safe-area-inset-bottom
   <section class="view" id="v-profil"><div id="profArea"></div></section>
   <section class="view" id="v-heute"><div id="heuteArea"></div></section>
   <section class="view" id="v-pruefung">
-    <div class="mt-ws page-box"><div class="wsh"><h2 class="wsh-t">Prüfungsvorbereitung</h2><div class="wsh-m" id="prM">Modelltest-Wortschatz, Schreiben und Sprechen für die B2-Prüfung</div></div></div>
+    <div class="mt-ws page-box"><div class="wsh"><h2 class="wsh-t">Prüfungsvorbereitung</h2></div></div>
     <div class="g-grid">
       <a class="g-tile hub" href="#schreiben"><span class="src">✉️ E-Mail · Forumsbeitrag</span><h3>Schreiben</h3></a>
       <a class="g-tile hub" href="#kurzvortrag"><span class="src">🎤 Mündliche Prüfung · 2 Minuten</span><h3>Kurzvortrag</h3></a>
@@ -1545,7 +1545,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.43.1', APP_BUILD = 242, APP_DATE = '18. Dezember 2026';
+const APP_VERSION = '2.43.2', APP_BUILD = 243, APP_DATE = '18. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2163,7 +2163,7 @@ function renderWrite(){
   if (!wkind){
     $('#writeArea').innerHTML = `<div class="g-head"><a class="btn" href="#pruefung" style="text-decoration:none">← Prüfung</a><h1>Schreiben</h1></div>
       <div class="g-grid">${[['email','✉️ E-Mail'],['forum','💬 Forumsbeitrag']].map(([k,l]) => { const d = WRITE[k];
-        return `<button class="g-tile" data-wkind="${k}"><span class="src">${l}</span><h3>${fmt(d.title)}</h3><span class="sub">${esc(d.src)}</span><span class="meta"><span>${d.steps.length} Schritte mit Redemitteln</span><span>${d.models.length} Modelltext${d.models.length>1?'e':''}</span></span></button>`; }).join('')}</div>`;
+        return `<button class="g-tile" data-wkind="${k}"><span class="src">${l}</span><h3>${fmt(d.title)}</h3><span class="meta"><span>${d.steps.length} Schritte mit Redemitteln</span><span>${d.models.length} Modelltext${d.models.length>1?'e':''}</span></span></button>`; }).join('')}</div>`;
     return;
   }
   const d = WRITE[wkind];
@@ -2175,8 +2175,8 @@ function renderWrite(){
       ? `<div class="panel"><div class="qa"><div class="lbl">Vor dem Schreiben: beim Lesen fragen</div>${d.lesen.map(([q,a]) => `<div><b>${fmt(q)}</b><span>${fmt(a)}</span></div>`).join('')}</div></div>`
       : `<div class="panel"><div class="lbl">Struktur</div><ol class="forms-list">${d.steps.filter(x=>x.n!=='0').map(x => `<li><b>${fmt(x.title)}</b>: ${fmt(x.hint)}</li>`).join('')}</ol></div>`;
     body = `<div class="w-intro">
-      <div class="panel"><div class="src">${esc(d.src)}</div>
-        <p class="task">${fmt(d.task)}</p>${d.themen ? d.themen.map(([t,src,x], i) => `<div class="thema"><b><span class="mnum">${d.themen.length-i}</span>${esc(t)}</b> <span class="src">· ${esc(src)}</span><br>${fmt(x)}</div>`).join('') : (d.thema?`<div class="thema">${fmt(d.thema)}</div>`:'')}
+      <div class="panel">
+        <p class="task">${fmt(d.task)}</p>${d.themen ? d.themen.map(([t,src,x], i) => `<div class="thema"><b><span class="mnum">${d.themen.length-i}</span>${esc(t)}</b><br>${fmt(x)}</div>`).join('') : (d.thema?`<div class="thema">${fmt(d.thema)}</div>`:'')}
         ${d.formen?`<div style="margin-top:14px"><div class="lbl">Drei mögliche Formen der Entschuldigung</div><ol class="forms-list">${d.formen.map(f=>`<li>${fmt(f)}</li>`).join('')}</ol></div>`:''}
       </div>${intro}</div>`;
   } else if (wsub==='redemittel'){
@@ -2187,7 +2187,7 @@ function renderWrite(){
         <div class="rm">${st.rm.map(r => `<div class="rm-line"><span>${fmt(r)}</span></div>`).join('')}</div>
       </div></div>`).join('')}</div>`;
   } else if (wsub==='pannen' && d.pannen){
-    const line = ([t,src]) => `<div class="pn-line"><span>${fmt(t)}</span><small>${esc(src)}</small></div>`;
+    const line = ([t,src]) => `<div class="pn-line"><span>${fmt(t)}</span><small>${esc(String(src).replace(/\s*·\s*U\d+[\d–-]*$/,''))}</small></div>`;
     body = `<div class="section-head" style="margin-top:0"><span class="hint">Tippe auf einen Grund · nur Sätze aus unseren Modelltexten · Gelb = Redemittel</span></div>
     <div class="pn-acc">${d.pannen.map((p,i) => { const on = pnOpen===p.id; return `<div class="pn ${on?'on':''}" style="--c:${p.c}">
       <button class="pn-h" data-pn="${p.id}" aria-expanded="${on}"><span class="pn-n">${i+1}</span><span class="pn-tt"><b>${esc(p.t)}</b><span class="pn-sol">→ ${esc(p.l)}</span></span><span class="pn-ch" aria-hidden="true">›</span></button>
@@ -2197,10 +2197,10 @@ function renderWrite(){
   } else {
     const m = d.models[Math.min(wmodel, d.models.length-1)];
     body = `<div class="models">
-      ${d.models.length>1 ? `<div class="model-list">${d.models.map((x,i) => `<button class="model-card" data-model="${i}" aria-pressed="${i===wmodel}"><b><span class="mnum">${d.models.length-i}</span>${esc(x.title)}</b><small>${esc(x.src)}</small></button>`).join('')}</div>`:''}
+      ${d.models.length>1 ? `<div class="model-list">${d.models.map((x,i) => `<button class="model-card" data-model="${i}" aria-pressed="${i===wmodel}"><b><span class="mnum">${d.models.length-i}</span>${esc(x.title)}</b></button>`).join('')}</div>`:''}
       <div class="model-tabs"><span class="sp"></span><button class="chip" id="gapToggle" aria-pressed="${wgaps}">Lückentext: Redemittel verstecken</button></div>
       <div class="letter ${wgaps?'gaps':''}" id="letter">${m.lines.map(l => l ? `<p>${fmt(l)}</p>` : '<div class="gap-p"></div>').join('')}</div>
-      <div class="letter-note">${esc(m.src)}${wgaps?' · Tippe auf eine gelbe Lücke, um das Redemittel zu sehen.':' · Gelb = Redemittel'}</div>
+      <div class="letter-note">${wgaps?'Tippe auf eine gelbe Lücke, um das Redemittel zu sehen.':'Gelb = Redemittel'}</div>
     </div>`;
   }
   $('#writeArea').innerHTML = `<div class="g-head"><button class="btn" id="wBack">← Schreiben</button><h1>${fmt(d.title)}</h1></div>
@@ -2213,7 +2213,7 @@ function gCards(t){
 }
 function cellHTML(c){ return fmt(c).replace(/&lt;br&gt;/g,'<br>'); }
 function gTile(t){ const cs = gCards(t); const k = cs.filter(c => st(c)==='k').length;
-  return `<button class="g-tile pt" data-topic="${t.id}"><span class="t1"><b>${fmt(t.title)}</b><small>${esc(t.src)}</small></span><span class="sub">${fmt(t.sub)}</span>
+  return `<button class="g-tile pt" data-topic="${t.id}"><span class="t1"><b>${fmt(t.title)}</b></span><span class="sub">${fmt(t.sub)}</span>
     ${tileBar(counts(cs), cs.length)}<span class="meta"><span>${cs.length} Übungskarten</span><span>${k? k+' gekonnt':'noch neu'}</span></span></button>`; }
 function renderGram(){
   if (!GRAM.length){ $('#gramArea').innerHTML = '<div class="empty">Wird geladen …</div>'; return; }
@@ -2245,11 +2245,10 @@ function renderGram(){
       ['Satzbau & Verbindungen','#5f6b7a','M4 7h16M4 12h10M4 17h13',['konnektoren','wb-objekte','negation','auf-ueber']]];
     const known = new Set(CATS.flatMap(c => c[3])), rest = GRAM.filter(t => !known.has(t.id)).map(t => t.id);
     if (rest.length) CATS.push(['Weitere Themen','#8a6d3b','M12 5v14M5 12h14',rest]);
-    const srcS = t => t.grp==='wb' ? 'Tafel' : (t.src.match(/Unterricht [\d–-]+/g)||[]).map(x => 'U'+x.slice(11)).concat(/Tafel [\d.]+/.test(t.src) ? [t.src.match(/Tafel [\d.]+/)[0]] : []).join(' · ') || t.src;
     const row = id => { if (id==='allg') return `<button class="gr-r" data-topic="allg"><span><b>Deklination (Tabellen)</b><small>Artikel · Adjektiv · Pronomen · Kasus · Nomen</small></span>${CHEV_R}</button>`;
       const t = GRAM.find(x => x.id===id); if (!t) return '';
       const cs = gCards(t), k = cs.filter(c => st(c)==='k').length;
-      return `<button class="gr-r" data-topic="${t.id}"><span><b>${fmt(t.title)}</b><small>${esc(srcS(t))} · ${cs.length} Karten · ${k ? k+' gekonnt' : 'noch neu'}</small></span>${CHEV_R}</button>`; };
+      return `<button class="gr-r" data-topic="${t.id}"><span><b>${fmt(t.title)}</b><small>${cs.length} Karten · ${k ? k+' gekonnt' : 'noch neu'}</small></span>${CHEV_R}</button>`; };
     const nT = GRAM.length + 1;
     $('#gramArea').innerHTML = `<div class="mt-ws page-box"><div class="wsh"><h2 class="wsh-t">Grammatik</h2><div class="wsh-m">${nT} Themen in ${CATS.length} Bereichen</div></div></div>
       ${CATS.map(([n,col,p,ids]) => { const rows = ids.map(row).join(''); return rows ? `<h2 class="gr-h"><i style="background:${col}">${ic(p)}</i>${n}</h2><div class="gr-g">${rows}</div>` : ''; }).join('')}`;
@@ -2262,7 +2261,7 @@ function renderGram(){
     return `<div class="rules">${b.items.map(([h,n,ex]) => `<div class="rule"><h3>${fmt(h)}</h3>${n?`<div class="note">${fmt(n)}</div>`:''}${ex&&ex.length?`<ul>${ex.map(e=>`<li>${fmt(e)}</li>`).join('')}</ul>`:''}</div>`).join('')}</div>`;
   }).join('');
   $('#gramArea').innerHTML = `<div class="g-head"><button class="btn" id="gBack">← Alle Themen</button><h1>${fmt(t.title)}</h1><button class="btn primary" id="gStudy">Üben (${t.drill.length} Karten)</button></div>
-    <div class="src" style="margin:-8px 0 14px">${esc(t.src)} · ${fmt(t.sub)}</div>${blocks}`;
+    <div class="src" style="margin:-8px 0 14px">${fmt(t.sub)}</div>${blocks}`;
 }
 
 /* ---------- Kurzvortrag ---------- */
@@ -2358,13 +2357,13 @@ function renderKV(){
   if (!kvOpen){
     $('#kvArea').innerHTML = `<div class="g-head"><a class="btn" href="#pruefung" style="text-decoration:none">← Prüfung</a><h1>Kurzvortrag</h1></div>
       <p class="hint" style="margin:-6px 0 0">Mündliche Prüfung · ca. 2 Minuten. Wähle dein Thema.</p>
-      <div class="g-grid">${KVALL.topics.map((tp,i) => [tp,i]).reverse().map(([tp,i]) => `<button class="g-tile" data-kvtopic="${i}"><span class="src">🎤 ${esc(tp.short.split(':')[0])}</span><h3>${esc((tp.short.split(':')[1]||tp.short).trim())}</h3><span class="sub">${esc(tp.src)}</span><span class="meta"><span>${tp.parts.length} Teile mit Redemitteln</span><span>${tp.model?'mit Beispiel':''}</span></span></button>`).join('')}</div>`;
+      <div class="g-grid">${KVALL.topics.map((tp,i) => [tp,i]).reverse().map(([tp,i]) => `<button class="g-tile" data-kvtopic="${i}"><span class="src">🎤 ${esc(tp.short.split(':')[0])}</span><h3>${esc((tp.short.split(':')[1]||tp.short).trim())}</h3><span class="meta"><span>${tp.parts.length} Teile mit Redemitteln</span><span>${tp.model?'mit Beispiel':''}</span></span></button>`).join('')}</div>`;
     return;
   }
   const SUBS = [['aufgabe','Aufgabe'],['redemittel','Redemittel'],['text','Mein Text']].concat(KVD.model ? [['beispiel','Beispiel']] : []);
   if (!SUBS.some(x => x[0]===kvSub)) kvSub = 'aufgabe';
   let body = '';
-  if (kvSub==='aufgabe') body = `<div class="panel"><div class="src">${esc(KVD.src)}</div><p class="task">${fmt(KVD.task)}</p>
+  if (kvSub==='aufgabe') body = `<div class="panel"><p class="task">${fmt(KVD.task)}</p>
         <div class="lbl" style="margin-top:14px">Struktur · vier Teile</div><div class="kv-bar static">${bar}</div></div>`;
   else if (kvSub==='timer') body = `<div class="panel kv-trainer">
         <div class="lbl">Probe mit Timer · ca. 2 Minuten</div>
@@ -2401,7 +2400,7 @@ function renderKV(){
   }
   else body = `<div class="model-tabs"><span class="sp"></span><button class="chip" id="kvGapToggle" aria-pressed="${kvGaps}">Lückentext: Redemittel verstecken</button></div>
     <div class="letter ${kvGaps?'gaps':''}">${KVD.model.parts.map(([id,t]) => { const p = KVD.parts.find(x=>x.id===id); return `<p class="kv-par"><span class="kv-tag">${esc(p.title)} · ${p.sec} s</span>${fmt(t)}</p>`; }).join('')}</div>
-    <div class="letter-note">${esc(KVD.model.src)} · Gelb = Redemittel${kvGaps?' · Tippe auf eine Lücke, um sie zu sehen.':''}</div>`;
+    <div class="letter-note">Gelb = Redemittel${kvGaps?' · Tippe auf eine Lücke, um sie zu sehen.':''}</div>`;
   $('#kvArea').innerHTML = `<div class="g-head"><button class="btn" id="kvBack">← Kurzvortrag</button><h1>${fmt(KVD.title)}</h1></div>
     <div class="subtabs">${SUBS.map(([id,l]) => `<button data-kvsub="${id}" aria-pressed="${kvSub===id}">${l}</button>`).join('')}</div>${body}`;
   if (kvTimer && (kvSub==='timer' || kvSub==='text')) kvTick();
@@ -2833,7 +2832,7 @@ function renderHeute(){
   const bk = BUCH.filter(b => /^k\d/.test(b.id)).sort((a, b) => b.num - a.num)[0] || null;
   const items = [];
   if (L) items.push(`<button class="li" data-ht="lesson"><i style="background:#2f8f6b">${htI('book')}</i><span><b>Unterricht ${L.num}${L.date ? ' · '+esc(L.date.replace(/ \d{4}$/,'')) : ''}</b><small>${lc.length} Karten · ${lnew ? lnew+' neu' : 'alle gesehen'}</small></span>${CHEV_R}</button>`);
-  if (g1) items.push(`<button class="li" data-ht="gram"><i style="background:#3b82c4">${htI('gram')}</i><span><b>${fmt(g1.title)}</b><small>Grammatik · ${esc(g1.src||'')}</small></span>${CHEV_R}</button>`);
+  if (g1) items.push(`<button class="li" data-ht="gram"><i style="background:#3b82c4">${htI('gram')}</i><span><b>${fmt(g1.title)}</b><small>Grammatik</small></span>${CHEV_R}</button>`);
   if (kv) items.push(`<button class="li" data-ht="kv"><i style="background:#d6336c">${htI('mic')}</i><span><b>${esc(kv.short||kv.title)}</b><small>Kurzvortrag · mein Text und Timer</small></span>${CHEV_R}</button>`);
   if (bk) items.push(`<a class="li" href="#buch"><i style="background:#c8702a">${htI('book')}</i><span><b>Linie B2 · Kapitel ${bk.num||''}</b><small>${esc(bk.title||'')} · ${(bk.cards||[]).length} Wörter</small></span>${CHEV_R}</a>`);
   const ob = !PROF.name && !PROF.ob ? `<div class="card ht-ob"><b class="ob-t">Willkommen bei B2-Gipfel 👋</b><p>Wie heißt du, und wie viel Zeit willst du täglich lernen?</p>
