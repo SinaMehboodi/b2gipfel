@@ -623,6 +623,21 @@ table.dk.mini td b{font-weight:700;color:var(--brand-700);background:color-mix(i
 .lvl-tab[aria-pressed="true"]{border-color:var(--accent);background:var(--brand-50)}
 .lvl-tab[aria-pressed="true"] .lv{background:var(--brand-gradient);color:#fff}
 @media (max-width:480px){.lvl-tab{grid-template-columns:1fr;padding:10px 12px}.lvl-tab .lv{display:none}.lvl-tab .minibar{grid-column:1}}
+.stc-list{border:1px solid var(--line);background:var(--surface);border-radius:16px;overflow:hidden}
+.stc+.stc{border-top:1px solid var(--line)}
+.stc summary{list-style:none;display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer}
+.stc summary::-webkit-details-marker{display:none}
+.stc .n{flex:none;min-width:30px;height:26px;padding:0 6px;border-radius:8px;display:grid;place-items:center;font:800 13px var(--f-body);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.stc .tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.stc b{font:700 15px/1.25 var(--f-body)}
+.stc small{font:400 14px/1.35 var(--f-word);color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stc small .hl{padding:0 .15em}
+.stc .more{flex:none;font:700 13px var(--f-body);color:var(--muted)}
+.stc[open] summary small{display:none}
+.stc[open] .more{display:none}
+.stc-all{padding:0 12px 12px 52px;display:flex;flex-direction:column;gap:6px}
+.stc-all .hint{margin:0 0 2px}
+.stc-all .rm-line{font-size:16px;padding:6px 9px}
 .seg3{display:flex;gap:4px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--muted) 14%,var(--surface));border:1px solid var(--line);margin:4px 0 16px}
 .seg3 button{flex:1 1 auto;border:0;background:none;border-radius:10px;padding:9px 6px;font:700 15px var(--f-body);color:var(--muted);white-space:nowrap;cursor:pointer}
 .seg3 button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -1557,7 +1572,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.45.0', APP_BUILD = 246, APP_DATE = '18. Dezember 2026';
+const APP_VERSION = '2.45.1', APP_BUILD = 247, APP_DATE = '18. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2164,7 +2179,7 @@ let suppressClick = false;
 /* ---------- Schreiben ---------- */
 let ALLG = '', gSub = '';
 let pnOpen = null;
-let WRITE = null, GRAM = [], wkind = null, wsub = 'redemittel', wmodel = 0, wgaps = false, gTopic = null;
+let WRITE = null, GRAM = [], wkind = null, wsub = 'modell', wmodel = 0, wgaps = false, gTopic = null;
 function rmCards(kind){
   const d = WRITE[kind]; const label = kind==='email' ? 'E-Mail' : 'Forum';
   return d.steps.map((st, i) => ({front: label+': '+st.title, def: st.hint, ex:'', list: st.rm, notes:[], key:'rm:'+kind+':'+st.n,
@@ -2180,8 +2195,8 @@ function renderWrite(){
   }
   const d = WRITE[wkind];
   if (kvSub==='timer') kvSub = 'text';
-  if (wsub==='aufgabe') wsub = 'redemittel';
-  const SUBS = [['redemittel','Struktur']].concat(d.pannen?[['pannen','Gründe & Lösungen']]:[]).concat([['modell','Modelltext'+(d.models.length>1?'e':'')]]);
+  if (wsub==='aufgabe') wsub = 'modell';
+  const SUBS = [['modell','Modelltext'+(d.models.length>1?'e':'')]].concat(d.pannen?[['pannen','Gründe & Lösungen']]:[]).concat([['redemittel','Struktur']]);
   let body = '';
   if (wsub==='aufgabe'){
     const intro = wkind==='email'
@@ -2193,12 +2208,9 @@ function renderWrite(){
         ${d.formen?`<div style="margin-top:14px"><div class="lbl">Drei mögliche Formen der Entschuldigung</div><ol class="forms-list">${d.formen.map(f=>`<li>${fmt(f)}</li>`).join('')}</ol></div>`:''}
       </div>${intro}</div>`;
   } else if (wsub==='redemittel'){
-    body = `<div class="section-head" style="margin-top:0"><span class="hint">Gelb = Redemittel aus dem Unterricht</span></div>
-    <div class="steps">${d.steps.map(st => `
-      <div class="step"><div class="num">${esc(st.n)}</div><div>
-        <h3>${fmt(st.title)}</h3><div class="hint">${fmt(st.hint)}</div>
-        <div class="rm">${st.rm.map(r => `<div class="rm-line"><span>${fmt(r)}</span></div>`).join('')}</div>
-      </div></div>`).join('')}</div>`;
+    // kompakt: pro Schritt Titel + ein Beispiel-Redemittel; antippen zeigt alle
+    body = `<div class="stc-list">${d.steps.map(st => `<details class="stc"><summary><span class="n">${esc(st.n)}</span><span class="tx"><b>${fmt(st.title)}</b><small>${fmt(st.rm[0]||st.hint)}</small></span>${st.rm.length>1?`<span class="more">+${st.rm.length-1}</span>`:''}</summary>
+      <div class="stc-all">${st.hint?`<div class="hint">${fmt(st.hint)}</div>`:''}${st.rm.map(r => `<div class="rm-line"><span>${fmt(r)}</span></div>`).join('')}</div></details>`).join('')}</div>`;
   } else if (wsub==='pannen' && d.pannen){
     const line = ([t,src]) => `<div class="pn-line"><span>${fmt(t)}</span><small>${esc(String(src).replace(/\s*·\s*U\d+[\d–-]*$/,''))}</small></div>`;
     body = `<div class="section-head" style="margin-top:0"><span class="hint">Tippe auf einen Grund · nur Sätze aus unseren Modelltexten · Gelb = Redemittel</span></div>
@@ -3494,7 +3506,7 @@ document.addEventListener('click', e => {
   if (t.id==='bNew'){ const ch = BUCH.find(x=>x.id===bChapter); let cs = bookCards(ch); if (bSection) cs = cs.filter(c => c.group===bSection); const q = newAll(cs); if (q.length) startSession(q, (ch.book ? 'Linie 1 Beruf · ' : 'Linie B2 · ')+chName(ch)+' · Neue Wörter', {back:'buch'}); return; }
   if (t.id==='bSmart'){ const ch = BUCH.find(x=>x.id===bChapter); let cs = bookCards(ch); if (bSection) cs = cs.filter(c => c.group===bSection); return startSession(smartQueue(cs), (ch.book ? 'Linie 1 Beruf · ' : 'Linie B2 · ')+chName(ch)+' · Smarte Wiederholung', {back:'buch'}); }
   if (t.id==='bStudy'){ const ch = BUCH.find(x=>x.id===bChapter); let cs = bookCards(ch); if (bSection) cs = cs.filter(c => c.group===bSection); cs = pileFilter(cs, bStatus); startSession(cs, (ch.book ? 'Linie 1 Beruf · ' : 'Linie B2 · ')+chName(ch)+(bSection? ' · '+bSection.replace(/^(Unregelmäßige Verben|Nomen-Verb-Verbindungen) /,''):'')); return; }
-  if (t.dataset.wkind){ wkind = t.dataset.wkind; wmodel = 0; wsub = 'redemittel'; renderWrite(); window.scrollTo(0,0); return; }
+  if (t.dataset.wkind){ wkind = t.dataset.wkind; wmodel = 0; wsub = 'modell'; renderWrite(); window.scrollTo(0,0); return; }
   if (t.id==='wBack'){ wkind = null; renderWrite(); return; }
   if (t.dataset.wsub){ wsub = t.dataset.wsub; renderWrite(); return; }
   const pnb = e.target.closest('[data-pn]'); if (pnb){ pnOpen = pnOpen===pnb.dataset.pn ? null : pnb.dataset.pn; renderWrite(); const el = document.querySelector('[data-pn="'+pnb.dataset.pn+'"]'); if (el && pnOpen){ const r = el.getBoundingClientRect(); window.scrollTo({top: scrollY + r.top - 80, behavior:'smooth'}); } return; }

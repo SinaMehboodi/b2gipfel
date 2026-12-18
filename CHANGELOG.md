@@ -6,6 +6,10 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.45.1 — 2026-12-18 (Build 247)
+- Schreiben: neue Reihenfolge **Modelltexte · Gründe & Lösungen · Struktur**; Modelltexte öffnet zuerst.
+- Struktur kompakt: eine Zeile pro Schritt mit Nummer, Titel und einem Beispiel-Redemittel. Antippen klappt alle Redemittel des Schritts auf.
+
 ## 2.45.0 — 2026-12-18 (Build 246)
 - Schreiben: Tab „Aufgabe“ entfällt. Die Tabs **Struktur · Gründe & Lösungen · Modelltexte** stehen jetzt als Segment-Schalter in einer Zeile.
 - Modelltexte als ausgerichtetes Raster in zwei Spalten: Nummer, kurzer Name nach dem Ort (Hotel, Mahnungen, Blumenladen, Küche, Fitnesscenter, Kiosk) und darunter der Familienname der Kundin oder des Kunden. Beim Forumsbeitrag kurze Titel (Firmengarten, Weiterbildung).
