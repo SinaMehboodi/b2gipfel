@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.41.2 — 2026-12-18 (Build 239)
+- Unterricht 41: keine neuen Wörter im Protokoll. Grammatik „werden (Transformation / Passiv / Futur)“ jetzt mit Quelle U38–41, Kurzvortrag 4 mit U37–41 (Inhalt war schon vollständig drin).
+
 ## 2.41.1 — 2026-12-18 (Build 238)
 - Farbmarkierung mitten im Wort: Der Kasten schließt jetzt direkt an den Wortstamm an. „Mein|es Erachtens“ liest sich wieder als „Meines Erachtens“, ebenso „befristet|en“ und „i|m“. Die Endung bleibt farbig.
 
