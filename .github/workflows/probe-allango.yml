@@ -7,8 +7,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install playwright && python -m playwright install --with-deps chromium
-      - run: python probe/allango.py || true
+      - run: python probe/allango2.py || true
       - run: |
           git config user.name "probe-bot"; git config user.email "noreply@github.com"
-          git add -f probe/out.json probe/shot.png || true
-          git commit -m "probe: Ergebnis" && git push || true
+          git add -f probe/out2.json probe/shot2.png || true
+          git commit -m "probe: Ergebnis 2" && git push || true
