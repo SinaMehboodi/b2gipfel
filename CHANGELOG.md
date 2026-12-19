@@ -6,6 +6,10 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.46.4 — 2026-12-19 (Build 252)
+- Home-Knopf: kein Anheben und kein „Heute“-Text mehr. Auf der Heute-Seite wird nur das Haus gefüllt.
+- Der Knopf steht immer fest an derselben Stelle, und seine Mitte liegt genau auf Höhe der Nachbar-Icons.
+
 ## 2.46.3 — 2026-12-19 (Build 251)
 - Home-Knopf auf der Heute-Seite: Das Haus wird gefüllt, darunter steht grün „Heute“ (wie bei den anderen aktiven Tabs), und der Knopf ist etwas angehoben. Die Größe bleibt gleich, und nichts ragt über den Rand.
 
