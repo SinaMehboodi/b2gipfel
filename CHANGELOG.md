@@ -6,6 +6,10 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.46.2 — 2026-12-19 (Build 250)
+- Kopfzeile, Pfad-Leiste und untere Navigation bleiben beim Ziehen oben oder unten ruhig: kein Gummiband-Effekt mehr, die Pfad-Leiste wird nicht mehr beim Scrollen nachgeführt (kein Zittern). Der Unschärfe-Effekt hinter Kopfzeile und Navigation bleibt.
+- Pfad-Leiste („Zurück“) immer einzeilig. Lange Titel sind dort kürzer, z. B. „Kapitel“, „E-Mail: Beschwerde“, „Thema 4: Vorbild“, „Verb werden“. Die Seitentitel selbst bleiben unverändert.
+
 ## 2.46.1 — 2026-12-18 (Build 249)
 - Hörtexte aus dem Buch (allango-Links) wieder entfernt: der Audio-Kasten in den Kapiteln, die Kachel „Hörtexte aus dem Buch“ und die Audioliste. Buch ist wieder wie in 2.45.1.
 

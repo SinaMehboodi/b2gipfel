@@ -1028,9 +1028,10 @@ a.g-tile.hub{text-decoration:none;color:inherit}
 .my-b{font-size:17px!important;font-weight:700!important;padding:6px 12px!important;min-height:44px;display:flex!important;align-items:center;justify-content:center;gap:8px;border-radius:14px!important;background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:0 1px 2px rgba(0,0,0,.05)!important}
 .my-b .bi{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 19px/1 system-ui;font-style:normal;color:#fff;background:linear-gradient(145deg,#a98bf0,#6d49c9);box-shadow:0 3px 8px -3px rgba(109,73,201,.7),inset 0 1px 0 rgba(255,255,255,.35)}
 .my-l .bi{background:linear-gradient(145deg,#34d399,#0f9b74);box-shadow:0 3px 8px -3px rgba(15,155,116,.7),inset 0 1px 0 rgba(255,255,255,.35);font-size:13px;padding-left:2px}
-/* v2.5.4: Titel nur noch in der Pfad-Leiste (zweizeilig erlaubt) */
-.cr-path{white-space:normal!important;align-items:center!important;line-height:1.25}
-.cr-path b{overflow:visible!important;text-overflow:clip!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+/* v2.47: Pfad-Leiste immer einzeilig – Oberbegriff darf zuerst schrumpfen, Titel endet sonst mit … */
+.cr-path{white-space:nowrap!important;align-items:center!important;line-height:1.25;overflow:hidden}
+.cr-path .cr-up{flex:0 1 auto;min-width:2.5em;overflow:hidden;text-overflow:ellipsis}
+.cr-path b{flex:0 1 auto;overflow:hidden!important;text-overflow:ellipsis!important;display:block}
 .crumb{border-radius:22px!important}
 .wsh-m:empty{display:none}
 .crumb+*{margin-top:0!important}
@@ -1236,6 +1237,7 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 .top .sx-btn{margin-left:auto}
 /* Karten-Lernen: Seite steht fest, nur die Karte scrollt (v2.35.1) */
 html:has(body.studying),body.studying{overflow:hidden;overscroll-behavior:none;height:100%}
+html,body{overscroll-behavior-y:none}   /* kein Gummiband oben/unten: Kopfzeile, Pfad-Leiste und Navigation bleiben ruhig */
 body.studying .face{overscroll-behavior:contain}
 #v-wortschatz #lvlTabs{margin-top:16px!important}.top .prof-btn{margin-left:0!important}
 .sxg-f{display:flex;align-items:center;gap:10px;height:52px;padding:0 10px 0 14px;border-radius:16px;background:var(--surface);border:2px solid #2f7fd1;color:var(--muted);box-shadow:0 6px 18px -10px rgba(47,127,209,.55)}
@@ -1572,7 +1574,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.46.1', APP_BUILD = 249, APP_DATE = '18. Dezember 2026';
+const APP_VERSION = '2.46.2', APP_BUILD = 250, APP_DATE = '18. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -1985,7 +1987,6 @@ function noteHTML(c, editing){
 /* Quellen-Farben: eine Farbe pro Herkunft – Etikett, Kartenschimmer und Lern-Leiste nutzen dieselbe */
 function crFollow(){ const h = document.querySelector('header.top'); if (!h) return; const b = Math.round(h.getBoundingClientRect().bottom);
   document.documentElement.style.setProperty('--crt', (b + 4) + 'px'); }
-addEventListener('scroll', () => { if (!crFollow.p){ crFollow.p = 1; requestAnimationFrame(() => { crFollow.p = 0; crFollow(); }); } }, {passive:true});
 addEventListener('resize', crFollow); setTimeout(crFollow, 0);
 function setHdr(){ const h = document.querySelector('header.top'); if (h) document.documentElement.style.setProperty('--hdr', Math.round(h.getBoundingClientRect().height)+'px'); }
 window.addEventListener('resize', () => { RS_H0 = 146; RS_FIT = 0; }); addEventListener('resize', setHdr); setTimeout(setHdr, 0);
@@ -3769,6 +3770,10 @@ function decoLabels(root){
 }
 /* Kopfzeile der Unterseiten (v2.5.0, Modell H2): Pfad-Leiste + Titel in der Box */
 const CHEV_L = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CR_SHORT = {'Drei Varianten des Verbs werden':'Verb werden','Perfekt mit haben oder sein?':'Perfekt: haben/sein','Reflexive Verben mit Dativ':'Reflexiv + Dativ',
+  'Modalverbersatz & Partizipien als Adjektiv':'Modalverbersatz','Konjunktiv II in der Vergangenheit':'Konj. II Vergangenheit','E-Mail: Antwort auf eine Beschwerde':'E-Mail: Beschwerde',
+  'Forumsbeitrag: Vor- und Nachteile':'Forumsbeitrag','Lernwortschatz der Kapitel':'Kapitel',
+  'Thema 1: Ein Arbeitgeber':'Thema 1: Arbeitgeber','Thema 2: Ein gutes Arbeitsumfeld':'Thema 2: Arbeitsumfeld','Thema 3: Meine Berufswahl':'Thema 3: Berufswahl','Thema 4: Ein berufliches Vorbild':'Thema 4: Vorbild'};
 function crumbs(){
   document.querySelectorAll('.g-head:not([data-cr])').forEach(gh => {
     gh.dataset.cr = '1';
@@ -3777,6 +3782,7 @@ function crumbs(){
     const label = back.textContent.replace(/^\s*←\s*/,'').replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u,'').trim();
     let cur = h1.textContent.replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u,'').trim();
     if (cur.startsWith(label+' ') && cur.length > label.length+1) cur = cur.slice(label.length).trim().replace(/^[·:–-]\s*/,'');
+    cur = CR_SHORT[cur] || cur;   // nur in der Pfad-Leiste kürzer, Titel selbst bleibt
     const bar = document.createElement('div'); bar.className = 'crumb';
     back.className = 'cr-back'; back.removeAttribute('style'); back.setAttribute('aria-label','Zurück zu '+label); back.innerHTML = CHEV_L;
     const path = document.createElement('span'); path.className = 'cr-path';
