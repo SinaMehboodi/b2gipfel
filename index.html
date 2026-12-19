@@ -895,7 +895,7 @@ a.g-tile.hub{text-decoration:none;color:inherit}
   .bottomnav .fab{text-decoration:none}
   .bottomnav .fab[aria-current="page"]{box-shadow:var(--shadow-brand)}
   /* Heute aktiv: nur das Haus wird gefüllt – Knopf bleibt fest an seiner Stelle */
-  .bottomnav .fab{position:relative;top:-4px}   /* Mitte genau auf Höhe der Nachbar-Icons */
+  .bottomnav .fab{position:relative;top:4px}   /* Mitte auf Höhe der Nachbar-Tabs (Icon + Name zusammen) */
   .bottomnav .fab .fi-f{display:none}
   .bottomnav .fab[aria-current="page"] .fi-o{display:none}
   .bottomnav .fab[aria-current="page"] .fi-f{display:block}
@@ -1579,7 +1579,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.46.4', APP_BUILD = 252, APP_DATE = '18. Dezember 2026';
+const APP_VERSION = '2.46.5', APP_BUILD = 253, APP_DATE = '18. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;

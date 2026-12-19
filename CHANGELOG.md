@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.46.5 — 2026-12-19 (Build 253)
+- Home-Knopf sitzt jetzt mittig zur ganzen Nachbar-Registerkarte (Icon + Name zusammen), nicht nur zum Icon. Dadurch wirkt er nicht mehr zu hoch.
+
 ## 2.46.4 — 2026-12-19 (Build 252)
 - Home-Knopf: kein Anheben und kein „Heute“-Text mehr. Auf der Heute-Seite wird nur das Haus gefüllt.
 - Der Knopf steht immer fest an derselben Stelle, und seine Mitte liegt genau auf Höhe der Nachbar-Icons.
