@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.46.7 — 2026-12-20 (Build 255)
+- Übersetzung für „der Klempner (-)“ fehlte (Schlüssel ohne „-“). Jetzt wird sie in allen Sprachen angezeigt. Alle anderen Karten geprüft: keine Lücken mehr.
+
 ## 2.46.6 — 2026-12-20 (Build 254)
 - Modelltests: Erklärungstext unter dem Titel entfernt.
 
