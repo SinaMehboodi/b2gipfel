@@ -1579,7 +1579,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.46.5', APP_BUILD = 253, APP_DATE = '18. Dezember 2026';
+const APP_VERSION = '2.46.6', APP_BUILD = 254, APP_DATE = '18. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -3258,7 +3258,6 @@ function renderMT(){
     return `<button class="g-tile pt" ${attr}><span class="t1"><b>${esc(title)}</b><small>${src}</small></span>${tileBar(o, o.total)}<span class="meta"><span>${cs.length} Wörter</span><span>${o.k} gekonnt</span></span></button>`; };
   if (!t){
     el.innerHTML = `<div class="g-head"><a class="btn" href="#pruefung" style="text-decoration:none">← Prüfung</a><h1>Modelltests</h1></div>
-      <p class="hint" style="margin:-6px 0 12px">Wichtige Wörter aus den Modelltests (B1 bis B2) – je tiefer du gehst, desto genauer der Wortschatz.</p>
       ${mtWsBox('', 'alle Modelltests')}
       <div id="sxResM" hidden></div>
       <div id="mtBody"><div class="g-grid">${MT.slice().reverse().map(x => tile(`data-mtt="${x.id}"`, '📝 '+esc(x.sub), x.title, x.id)).join('')}</div></div>`;
