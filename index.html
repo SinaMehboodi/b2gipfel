@@ -1579,7 +1579,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.46.10', APP_BUILD = 258, APP_DATE = '18. Dezember 2026';
+const APP_VERSION = '2.46.11', APP_BUILD = 259, APP_DATE = '18. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -3406,7 +3406,7 @@ document.addEventListener('click', e => {
 
 
 /* ===== WORT ZERLEGT – Anfang ===== */
-const zb = t => esc(t||'').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const zb = t => esc(String(t||'').replace(/[\ue000-\ue004]/g,'')).replace(/\ue005/g,'<b>').replace(/\ue006/g,'</b>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');   // Kasus-/Markierungszeichen nicht als Kästchen zeigen
 let ZER = {}, zerLoaded = false;
 function loadZER(){ if (zerLoaded) return; zerLoaded = true;
   fetch('data/zer.json').then(r => r.json()).then(d => { ZER = d; if (currentView()==='lernen' && S) renderCard(); }).catch(() => { zerLoaded = false; }); }
