@@ -6,6 +6,10 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.46.12 — 2026-12-21 (Build 260)
+- Wortliste: „zu …“ (Wortfamilie) zeigte bei manchen Wörtern Markierungszeichen als Kästchen – behoben.
+- Alle Karten (Unterricht, Buch, Modelltests, Grammatik, Redemittel, Kurzvortrag; Vorder- und Rückseite, inkl. „Wort zerlegt“) automatisch auf solche Kästchen geprüft: keine mehr.
+
 ## 2.46.11 — 2026-12-21 (Build 259)
 - „Wort zerlegt & Wortfamilie“: Markierungszeichen im Beispielsatz (z. B. Modelltest 5) erscheinen nicht mehr als Kästchen.
 

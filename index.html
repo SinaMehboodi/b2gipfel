@@ -1579,7 +1579,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.46.11', APP_BUILD = 259, APP_DATE = '18. Dezember 2026';
+const APP_VERSION = '2.46.12', APP_BUILD = 260, APP_DATE = '18. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2149,7 +2149,7 @@ function renderList(){
     const s = st(c);
     return `<div class="wl-row" data-key="${esc(c.key)}" style="--c:${STATUS[s].c}">
       <div class="bar"></div>
-      <div><div class="w">${fmtWord(c.front)}</div>${c.def?`<div class="d">${fmt(c.def)}</div>`:''}${P[c.key]&&P[c.key].note?`<div class="d note-inline" dir="auto">✎ ${esc(P[c.key].note)}</div>`:''}<div class="src">${esc(c.lessonLabel)}${c.label?' · '+esc(c.label):''}${c.parent?' · zu „'+esc(c.parent)+'“':(c.group?' · '+esc(c.group):'')}</div></div>
+      <div><div class="w">${fmtWord(c.front)}</div>${c.def?`<div class="d">${fmt(c.def)}</div>`:''}${P[c.key]&&P[c.key].note?`<div class="d note-inline" dir="auto">✎ ${esc(P[c.key].note)}</div>`:''}<div class="src">${esc(c.lessonLabel)}${c.label?' · '+esc(c.label):''}${c.parent?' · zu „'+esc(plainT(c.parent))+'“':(c.group?' · '+esc(c.group):'')}</div></div>
       <div class="wl-acts">
         <button data-set="x" class="${s==='x'?'on':''}" style="--c:var(--bad)" title="Weiß ich nicht" aria-label="Weiß ich nicht">✗</button>
         <button data-set="u" class="${s==='u'?'on':''}" style="--c:var(--mid)" title="Unsicher" aria-label="Unsicher">?</button>
