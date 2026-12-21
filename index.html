@@ -1579,7 +1579,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.46.12', APP_BUILD = 260, APP_DATE = '18. Dezember 2026';
+const APP_VERSION = '2.46.13', APP_BUILD = 261, APP_DATE = '18. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2296,7 +2296,7 @@ function renderGram(){
 }
 
 /* ---------- Kurzvortrag ---------- */
-let kvOpen = false, kvSub = 'aufgabe', kvEdit = false;
+let kvOpen = false, kvSub = 'text', kvEdit = false;
 let KVALL = null, KVD = null, kvGaps = false, kvTimer = null, kvT0 = 0, kvShowText = true;
 let kvResult = null;
 function kvTotal(){ return KVD.parts.reduce((a,p) => a + p.sec, 0); }
@@ -3503,7 +3503,7 @@ document.addEventListener('click', e => {
   if (t.id==='kvStart'){ if (kvTimer) kvStop(); else { kvT0 = Date.now(); kvTimer = setInterval(kvTick, 250); if (t.classList.contains('kvb')) t.innerHTML = KV_STOP+'Stopp'; else t.textContent = 'Stopp'; kvTick(); } return; }
   if (t.id==='kvGapToggle'){ kvGaps = !kvGaps; renderKV(); return; }
   if (t.id==='kvStudy'){ startSession(kvCards(), 'Redemittel · Kurzvortrag'); return; }
-  if (t.dataset.kvtopic!==undefined){ kvStop(); kvSetTopic(+t.dataset.kvtopic); kvOpen = true; kvSub = 'aufgabe'; persist(); renderKV(); window.scrollTo(0,0); return; }
+  if (t.dataset.kvtopic!==undefined){ kvStop(); kvSetTopic(+t.dataset.kvtopic); kvOpen = true; kvSub = 'text'; persist(); renderKV(); window.scrollTo(0,0); return; }
   if (t.id==='kvBack'){ kvStop(); kvOpen = false; renderKV(); return; }
   if (t.dataset.kvsub){ kvSub = t.dataset.kvsub; renderKV(); return; }
   if (t.dataset.kvmode){ kvEdit = t.dataset.kvmode==='edit'; if (!kvEdit){ clearTimeout(kvSave); persist(); toast('Gespeichert ✓'); } renderKV(); window.scrollTo(0,0); return; }
