@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.46.10 — 2026-12-21 (Build 258)
+- Hörtraining: Änderung aus 2.46.8 zurückgenommen. „Langsam“ zählt wieder nach der Geschwindigkeit beim Erreichen der 70 % – Umstellen auf 0,9× mitten im Durchlauf ist so gewollt.
+
 ## 2.46.9 — 2026-12-21 (Build 257)
 - Hörtraining: Der Titel gehört jetzt fest zur geladenen Sendung. Vorher wurde beim Öffnen der Seite der Titel der neuesten Sendung geholt, obwohl noch die alte lief – ein weiterer Durchlauf landete dann als neue Sendung mit „0×“.
 - Verlauf: solche falschen Einträge („0× + langsam“ direkt nach einer gehörten Sendung) werden der richtigen Sendung zugeordnet.

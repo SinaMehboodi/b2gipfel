@@ -1579,7 +1579,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.46.9', APP_BUILD = 257, APP_DATE = '18. Dezember 2026';
+const APP_VERSION = '2.46.10', APP_BUILD = 258, APP_DATE = '18. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2720,10 +2720,9 @@ function hrSnow(){
     if (el < DUR + 1400) requestAnimationFrame(step); else cv.remove();
   })(t0);
 }
-function hrNewRun(){ HR.counted = false; HR.ss = 0; HR.sf = 0; }
+function hrNewRun(){ HR.counted = false; }
 function hrDone(){ if (HR.counted) return; HR.counted = true;
-  /* langsam nur, wenn der Durchlauf überwiegend unter 1× gehört wurde – nicht nach der Geschwindigkeit im Moment der 70 % */
-  const ht = (HR.ss||0) + (HR.sf||0), half = ht > 5 ? HR.ss > HR.sf : !!(HR.a && HR.a.playbackRate < 0.95);
+  const half = !!(HR.a && HR.a.playbackRate < 0.95);   // zählt die Geschwindigkeit beim Erreichen der 70 % (Umstellen mitten im Durchlauf ist erlaubt)
   const h = hrState(); if (half) h.h = 1; else h.n = (h.n||0) + 1; h.t = hrTime() || h.t || ''; PROF.hr = h;
   const H = PROF.hrh = PROF.hrh || [], key = HR.title || ('?'+todayKey()+' '+new Date().getHours());
   let x = H.find(y => y.k===key); if (!x){ x = {k:key, b:hrDate(), t:hrTime(), n:0, at:Date.now()}; H.unshift(x); if (H.length > 200) H.length = 200; }
@@ -2732,7 +2731,6 @@ function hrDone(){ if (HR.counted) return; HR.counted = true;
   toast(hrOk(h) ? 'Minimum für heute geschafft ✓' : half ? 'Langsam gehört ✓' + ((h.n||0) < 2 ? ' – noch '+(2-(h.n||0))+'× normal' : '') : h.n===1 ? '1× gehört – jetzt noch einmal! 🎧' : h.n===2 ? '2× gehört ✓ – jetzt noch einmal langsamer (0,8× / 0,9×)' : h.n+'× gehört ✓'); }
 function hrTick(){ const a = HR.a; if (!a) return; if (currentView()!=='hoeren') { if (!HR.mt || Date.now()-HR.mt > 900){ HR.mt = Date.now(); hrMini(); } }
   if (a.loop && a.duration && HR.pt > a.duration * 0.9 && a.currentTime < Math.min(3, a.duration * 0.5)) hrNewRun();   // Wiederholung: neuer Durchlauf zählt wieder
-  const dt = a.currentTime - (HR.pt||0); if (!a.paused && !HR.counted && dt > 0 && dt < 2){ if (a.playbackRate < 0.95) HR.ss = (HR.ss||0) + dt; else HR.sf = (HR.sf||0) + dt; }
   HR.pt = a.currentTime;
   if (!HR.counted && a.duration && a.currentTime / a.duration >= 0.7){ hrDone(); if (currentView()==='hoeren') setTimeout(hrPaint, 0); else hrMini(); }
   const b = $('#hrBar'); if (!b) return; b.max = a.duration || 0; if (!HR.drag) b.value = a.currentTime;
