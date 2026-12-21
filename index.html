@@ -1579,7 +1579,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.46.8', APP_BUILD = 256, APP_DATE = '18. Dezember 2026';
+const APP_VERSION = '2.46.9', APP_BUILD = 257, APP_DATE = '18. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2681,14 +2681,14 @@ function hrRow(){ const h = hrState(), done = hrOk(h);
 function hrFmt(t){ if (!isFinite(t)) return '–:––'; t = Math.max(0, Math.round(t)); return Math.floor(t/60)+':'+String(t%60).padStart(2,'0'); }
 async function hrLoadTitle(){
   try{ const r = await fetch(HR_PAGE, {cache:'no-store'}); const t = await r.text();
-    const m = t.match(/<h1[^>]*class="headline"[^>]*>([^<]+)/); if (m){ HR.title = m[1].replace(/\s*-\s*SWR Aktuell Nachrichten\s*$/,'').replace(/&nbsp;/g,' ').trim(); }
+    const m = t.match(/<h1[^>]*class="headline"[^>]*>([^<]+)/); if (m && !HR.title){ HR.title = m[1].replace(/\s*-\s*SWR Aktuell Nachrichten\s*$/,'').replace(/&nbsp;/g,' ').trim(); }
   }catch(e){}
   if (currentView()==='hoeren') hrPaint();
 }
 function hrAudio(fresh){
   if (HR.a && !fresh) return HR.a;
   if (HR.a){ HR.a.pause(); HR.a.src = ''; }
-  const a = HR.a = new Audio(HR_MP3 + '?t=' + Math.floor(Date.now()/600000));
+  const a = HR.a = new Audio(HR_MP3 + '?t=' + Math.floor(Date.now()/600000)); HR.title = '';   // Titel gehört zur geladenen Sendung – erst danach neu holen
   a.preload = 'metadata'; a.playbackRate = HR.rate; a.loop = HR.loop; HR.err = false; hrNewRun(); HR.loaded = Date.now();
   a.addEventListener('timeupdate', hrTick); a.addEventListener('loadedmetadata', hrPaint); a.addEventListener('play', () => { HR.closed = false; HR.last = Date.now(); const m = $('#audEl'); if (m && !m.paused) m.pause(); hrPaint(); hrMini(); }); a.addEventListener('pause', () => { hrPaint(); hrMini(); });
   a.addEventListener('ended', () => { hrDone(); hrPaint(); hrMini(); });
@@ -2774,8 +2774,14 @@ document.addEventListener('click', e => {
   m.addEventListener('timeupdate', () => { if (Date.now()-t > 900){ t = Date.now(); hrMini(); } });
   m.addEventListener('play', () => { MTA.closed = false; MTA.last = Date.now(); if (HR.a && !HR.a.paused) HR.a.pause(); hrMini(); });
   ['pause','ended','loadedmetadata'].forEach(ev => m.addEventListener(ev, hrMini)); })();
+/* Reparatur (vor 2.46.9): Beim Öffnen der Seite wurde der Titel der neuesten Sendung geholt, obwohl noch die alte lief.
+   Ein langsamer Durchlauf landete so als eigene Sendung „0× + langsam“. Solche Einträge zur vorherigen Sendung zurückführen. */
+function hrFixHist(){ const H = PROF.hrh; if (!H || H.length < 2) return; const CUT = Date.UTC(2026,11,21,9,0); let ch = 0;
+  for (let i = 0; i < H.length - 1; i++){ const x = H[i], y = H[i+1];
+    if (!(x.n||0) && x.h && (y.n||0) >= 1 && x.at < CUT && x.at >= y.at && x.at - y.at < 30*60000){ y.h = 1; y.at = x.at; H.splice(i, 1); i--; ch = 1; } }
+  if (ch) persist(); }
 function hrHist(){
-  const H = PROF.hrh || []; if (!H.length) return `<div class="hr-lbl">Verlauf</div><p class="hr-empty">Noch keine Nachrichten gehört. Wenn du 70 % einer Sendung gehört hast, erscheint sie hier.</p>`;
+  hrFixHist(); const H = PROF.hrh || []; if (!H.length) return `<div class="hr-lbl">Verlauf</div><p class="hr-empty">Noch keine Nachrichten gehört. Wenn du 70 % einer Sendung gehört hast, erscheint sie hier.</p>`;
   const WD = ['So','Mo','Di','Mi','Do','Fr','Sa'];
   const when = ts => { const d = new Date(ts); return WD[d.getDay()]+', '+d.getDate()+'.'+(d.getMonth()+1)+'. · '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); };
   const shown = H.slice(0, HR.all ? H.length : 10);
