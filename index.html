@@ -1584,7 +1584,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.47.3', APP_BUILD = 265, APP_DATE = '18. Dezember 2026';
+const APP_VERSION = '2.47.4', APP_BUILD = 266, APP_DATE = '18. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2694,6 +2694,7 @@ function hrAudio(fresh){
   if (HR.a && !fresh) return HR.a;
   if (HR.a){ HR.a.pause(); HR.a.src = ''; }
   const a = HR.a = new Audio(HR_MP3 + '?t=' + Math.floor(Date.now()/600000)); HR.title = '';   // Titel gehört zur geladenen Sendung – erst danach neu holen
+  if (hrSlowDue() && !HR.auto && HR.rate >= 0.95){ HR.rate = 0.8; HR.auto = true; }   // heute schon 2× normal → gleich langsam
   a.preload = 'metadata'; a.playbackRate = HR.rate; a.loop = HR.loop; HR.err = false; hrNewRun(); HR.loaded = Date.now();
   a.addEventListener('timeupdate', hrTick); a.addEventListener('loadedmetadata', hrPaint); a.addEventListener('play', () => { HR.closed = false; HR.last = Date.now(); const m = $('#audEl'); if (m && !m.paused) m.pause(); hrPaint(); hrMini(); }); a.addEventListener('pause', () => { hrPaint(); hrMini(); });
   a.addEventListener('ended', () => { hrDone(); hrPaint(); hrMini(); });
@@ -2725,15 +2726,19 @@ function hrSnow(){
     if (el < DUR + 1400) requestAnimationFrame(step); else cv.remove();
   })(t0);
 }
-function hrNewRun(){ HR.counted = false; }
+function hrNewRun(){ HR.counted = false;
+  /* nach 2× normal: der nächste Durchlauf startet automatisch mit 0,8× (langsam); nach „langsam“ wieder 1× */
+  if (HR.autoNext){ HR.rate = HR.autoNext; HR.auto = HR.autoNext !== 1; HR.autoNext = 0; if (HR.a) HR.a.playbackRate = HR.rate; if (currentView()==='hoeren') setTimeout(hrPaint, 0); } }
+function hrSlowDue(){ const h = hrState(); return (h.n||0) >= 2 && !h.h; }
 function hrDone(){ if (HR.counted) return; HR.counted = true;
   const half = !!(HR.a && HR.a.playbackRate < 0.95);   // zählt die Geschwindigkeit beim Erreichen der 70 % (Umstellen mitten im Durchlauf ist erlaubt)
   const h = hrState(); if (half) h.h = 1; else h.n = (h.n||0) + 1; h.t = hrTime() || h.t || ''; PROF.hr = h;
   const H = PROF.hrh = PROF.hrh || [], key = HR.title || ('?'+todayKey()+' '+new Date().getHours());
   let x = H.find(y => y.k===key); if (!x){ x = {k:key, b:hrDate(), t:hrTime(), n:0, at:Date.now()}; H.unshift(x); if (H.length > 200) H.length = 200; }
   if (half) x.h = 1; else x.n++; x.at = Date.now(); PROF.t = Date.now(); persist();
+  if (!half && hrSlowDue() && HR.rate >= 0.95) HR.autoNext = 0.8; else if (half && HR.auto) HR.autoNext = 1;
   if (!half && h.n===2) hrSnow();
-  toast(hrOk(h) ? 'Minimum für heute geschafft ✓' : half ? 'Langsam gehört ✓' + ((h.n||0) < 2 ? ' – noch '+(2-(h.n||0))+'× normal' : '') : h.n===1 ? '1× gehört – jetzt noch einmal! 🎧' : h.n===2 ? '2× gehört ✓ – jetzt noch einmal langsamer (0,8× / 0,9×)' : h.n+'× gehört ✓'); }
+  toast(hrOk(h) ? 'Minimum für heute geschafft ✓' : half ? 'Langsam gehört ✓' + ((h.n||0) < 2 ? ' – noch '+(2-(h.n||0))+'× normal' : '') : h.n===1 ? '1× gehört – jetzt noch einmal! 🎧' : h.n===2 ? '2× gehört ✓ – jetzt noch einmal langsam (0,8× ist eingestellt)' : h.n+'× gehört ✓'); }
 function hrTick(){ const a = HR.a; if (!a) return; if (currentView()!=='hoeren') { if (!HR.mt || Date.now()-HR.mt > 900){ HR.mt = Date.now(); hrMini(); } }
   if (a.loop && a.duration && HR.pt > a.duration * 0.9 && a.currentTime < Math.min(3, a.duration * 0.5)) hrNewRun();   // Wiederholung: neuer Durchlauf zählt wieder
   HR.pt = a.currentTime;
@@ -2769,7 +2774,7 @@ document.addEventListener('click', e => {
   if (k==='p'){ if (a.paused) a.play().catch(() => {}); else a.pause(); }
   if (k==='b') a.currentTime = Math.max(0, a.currentTime - 10);
   if (k==='f') a.currentTime = Math.min(a.duration||0, a.currentTime + 10);
-  if (k==='r'){ const L = A.k==='hr' ? ARH : AR, n = L[(L.indexOf(Math.round((a.playbackRate||1)*10)/10)+1) % L.length]; a.playbackRate = n; if (A.k==='hr'){ HR.rate = n; } else { const rb = $('#audRate'); if (rb) rb.textContent = n+'×'; } }
+  if (k==='r'){ const L = A.k==='hr' ? ARH : AR, n = L[(L.indexOf(Math.round((a.playbackRate||1)*10)/10)+1) % L.length]; a.playbackRate = n; if (A.k==='hr'){ HR.rate = n; HR.auto = false; HR.autoNext = 0; } else { const rb = $('#audRate'); if (rb) rb.textContent = n+'×'; } }
   if (k==='x'){ a.pause(); if (A.k==='hr') HR.closed = true; else MTA.closed = true; }
   hrMini(); if (A.k==='hr') hrTick();
 });
@@ -2821,7 +2826,7 @@ function hrPaint(){
 function renderHoeren(){ if (!HR.a || Date.now() - HR.loaded > 15*60000) { if (!HR.a || HR.a.paused) hrAudio(true); } hrPaint(); hrLoadTitle(); }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-hr],[data-hrs]'); if (!b) return;
-  if (b.dataset.hrs){ HR.rate = +b.dataset.hrs; if (HR.a) HR.a.playbackRate = HR.rate; hrPaint(); return; }
+  if (b.dataset.hrs){ HR.rate = +b.dataset.hrs; HR.auto = false; HR.autoNext = 0; if (HR.a) HR.a.playbackRate = HR.rate; hrPaint(); return; }
   const k = b.dataset.hr, a = hrAudio(false);
   if (k==='p'){ if (a.paused){ if (a.ended) { a.currentTime = 0; hrNewRun(); } else if (HR.counted && a.currentTime < 1) hrNewRun(); a.playbackRate = HR.rate; a.play().catch(() => { HR.err = true; hrPaint(); }); } else a.pause(); }
   if (k==='b') hrSeek(-10); if (k==='f') hrSeek(10);
