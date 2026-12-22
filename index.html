@@ -1153,6 +1153,7 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 .rs-tbl tr[data-res]{cursor:pointer}
 /* Tabelle breiter: Rand links und rechts genutzt, Stift kleiner und ganz rechts (Modell A) */
 #profArea .panel.rs>.rs-tbl{padding-left:0!important;padding-right:0!important;width:calc(100% + 8px);margin:0 -4px}
+.rs-tbl td.dt{width:1%;white-space:nowrap;padding-right:4px}.rs-tbl tr:first-child th:not(:first-child):not(:last-child){width:33%}.rs-tbl td.dt small{max-width:96px;overflow:hidden;text-overflow:ellipsis}
 .rs-tbl td.ed{width:28px;text-align:right}.rs-tbl .rs-pen{width:28px;height:28px}.rs-tbl .rs-pen svg{width:14px;height:14px}
 .rs-tbl tr.avg td.dt{font-size:19px;line-height:1.1}.rs-tbl tr.avg td{outline:1.5px dashed color-mix(in srgb,var(--muted) 45%,transparent);outline-offset:-1.5px}.rs-tbl tr.avg td.dt,.rs-tbl tr.avg td:last-child{outline:0}
 .rs-tbl td.ed{width:34px;padding:0}.rs-pen{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);color:var(--muted);background:var(--surface)}
@@ -1583,7 +1584,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.47.2', APP_BUILD = 264, APP_DATE = '18. Dezember 2026';
+const APP_VERSION = '2.47.3', APP_BUILD = 265, APP_DATE = '18. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
