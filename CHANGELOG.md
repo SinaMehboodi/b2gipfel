@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.47.1 — 2026-12-22 (Build 263)
+- Prüfungsergebnisse (Tabelle): letzte Zeile „Ø Mittelwert“ – Durchschnitt je Teil für Kurs (A) und zu Hause (B), nur aus eingetragenen Werten; Felder gestrichelt umrandet.
+
 ## 2.47.0 — 2026-12-21 (Build 262)
 - Unterricht 42: 18 neue Karten (austrinken / aufessen / ausweinen / ausschlafen, es handelt sich bei … um …, neulich, Abgänge – Nachrücker, vormerken, nachwachsen / Nachwuchs, umgehend, einarbeiten, einerseits … andererseits, Vorgabe, Zuspruch, „Jemand liegt falsch“) mit Übersetzungen und „Wort zerlegt“.
 - Schreiben › Forumsbeitrag: neuer Modelltext 5 „Interview für die Mitarbeiterzeitung“ (Redemittel gelb).

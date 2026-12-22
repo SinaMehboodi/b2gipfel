@@ -1151,6 +1151,7 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 .rs-tbl{width:100%;border-collapse:separate;border-spacing:4px;font:700 15px var(--f-body);font-variant-numeric:tabular-nums}.rs-tbl th{font:700 15px var(--f-body);text-align:center}
 .rs-tbl td{text-align:center;border-radius:8px;padding:6px 2px}.rs-tbl td small{display:block;font:700 13px var(--f-body);opacity:.92}.rs-tbl td.dt{text-align:left;color:var(--ink)}.rs-tbl td.dt small{font-weight:400;color:var(--muted);opacity:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:80px}
 .rs-tbl tr[data-res]{cursor:pointer}
+.rs-tbl tr.avg td.dt{font-size:19px;line-height:1.1}.rs-tbl tr.avg td{outline:1.5px dashed color-mix(in srgb,var(--muted) 45%,transparent);outline-offset:-1.5px}.rs-tbl tr.avg td.dt,.rs-tbl tr.avg td:last-child{outline:0}
 .rs-tbl td.ed{width:34px;padding:0}.rs-pen{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);color:var(--muted);background:var(--surface)}
 .rs-how{margin:0 0 4px;font:400 15px/1.45 var(--f-body);color:var(--muted)}.rs-how b{color:var(--ink);font-weight:700}
 .rs-foot{margin:8px 0 0!important}
@@ -1579,7 +1580,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.47.0', APP_BUILD = 262, APP_DATE = '18. Dezember 2026';
+const APP_VERSION = '2.47.1', APP_BUILD = 263, APP_DATE = '18. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2940,8 +2941,12 @@ function resTable(list){
   const cell = (r, k) => { const a = r.a ? r.a[k] : null, b = r.b ? r.b[k] : null;
     const st = a==null ? '' : `background:color-mix(in srgb,${col(a)} 18%,transparent);color:color-mix(in srgb,${col(a)} 80%,var(--ink))`;
     return `<td style="${st}">${a==null?'–':Math.round(a)+' %'}<small>B: ${b==null?'–':Math.round(b)+' %'}</small></td>`; };
+  /* letzte Zeile: Durchschnitt je Teil (nur eingetragene Werte) */
+  const mean = (ab, k) => { const v = list.map(r => r[ab] ? r[ab][k] : null).filter(x => x != null); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null; };
+  const avg = {a:{}, b:{}}; RK.forEach(k => { avg.a[k] = mean('a', k); avg.b[k] = mean('b', k); });
   return `<table class="rs-tbl"><tr><th></th>${RK.map(k => `<th style="color:${RC[k]}">${RSH[k].replace('Sprachbaust.','Sprachb.')}</th>`).join('')}<th></th></tr>
-    ${list.map(r => `<tr data-res="edit" data-id="${r.id}"><td class="dt">${resD(r.date)}${r.name?`<small>${esc(r.name)}</small>`:''}</td>${RK.map(k => cell(r, k)).join('')}<td class="ed"><span class="rs-pen" aria-label="Bearbeiten">${PEN_SVG}</span></td></tr>`).join('')}</table>
+    ${list.map(r => `<tr data-res="edit" data-id="${r.id}"><td class="dt">${resD(r.date)}${r.name?`<small>${esc(r.name)}</small>`:''}</td>${RK.map(k => cell(r, k)).join('')}<td class="ed"><span class="rs-pen" aria-label="Bearbeiten">${PEN_SVG}</span></td></tr>`).join('')}
+    ${list.length ? `<tr class="avg"><td class="dt">Ø<small>Mittelwert</small></td>${RK.map(k => cell(avg, k)).join('')}<td></td></tr>` : ''}</table>
     <p class="hint" style="margin:8px 0 0">Zum Bearbeiten oder Löschen tippe auf ✎ (oder auf die Zeile).</p>`;
 }
 function resNorm(v){ v = (v||'').trim().replace(/\s+/g,' ').slice(0,40); const m = /^(?:modell\s*-?\s*test|mt)?\s*(\d+)$/i.exec(v); return m ? 'Modelltest ' + (+m[1]) : v; }
