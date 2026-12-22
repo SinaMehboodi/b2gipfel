@@ -1588,7 +1588,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.49.0', APP_BUILD = 272, APP_DATE = '18. Dezember 2026';
+const APP_VERSION = '2.49.1', APP_BUILD = 273, APP_DATE = '18. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2319,7 +2319,7 @@ function kvMyText(){
 }
 function kvSetTopic(i){ KVD = KVALL.topics[i] || KVALL.topics[0]; KV.topic = KVD.id; kvResult = null; }
 /* Vergleich der eigenen Vortragstexte (aus „Mein Text“) – rechnet sich bei jeder Änderung neu */
-let kvStK = 'w';
+let kvStK = 's';
 function kvTextOf(tp){ const o = KVD; KVD = tp; try{ return kvMyText(); } finally { KVD = o; } }
 function kvStat(t){ const x = String(t||'').replace(/[\ue000-\ue006]/g,'').replace(/\s+/g,' ').trim(); if (!x) return null;
   const y = x.replace(/\b(z|d|u|v|o)\. ?(B|h|a|ä|Ä)\./g,'').replace(/\b(ca|bzw|usw|evtl|ggf|etc|Nr|Dr|Hr|Fr|m\. E)\./g,'');
@@ -2329,7 +2329,7 @@ function kvStatsHTML(){ const N = Math.max(8, KVALL.topics.length);
   let rows = ''; for (let i = 0; i < N; i++){ const v = st[i];
     rows += v ? `<div class="kvs-r"><span class="n">${i+1}</span><span class="kvs-b"><i style="width:${(v[kvStK]/mx*100).toFixed(1)}%"></i></span><span class="v">${v[kvStK]}</span></div>`
               : `<div class="kvs-r e"><span class="n">${i+1}</span><span class="kvs-b"></span><span class="v">–</span></div>`; }
-  return `<div class="panel kvs"><div class="lbl">Vergleich · Länge</div><div class="kvs-seg">${[['w','Wörter'],['z','Zeichen'],['s','Sätze']].map(([k,l]) => `<button data-kvst="${k}" class="${kvStK===k?'on':''}">${l}</button>`).join('')}</div>${rows}</div>`; }
+  return `<div class="panel kvs"><div class="lbl">Vergleich · Länge</div><div class="kvs-seg">${[['s','Sätze'],['w','Wörter'],['z','Zeichen']].map(([k,l]) => `<button data-kvst="${k}" class="${kvStK===k?'on':''}">${l}</button>`).join('')}</div>${rows}</div>`; }
 function rmHTML(t){ return fmt(t).replace(/\n/g,'<br>'); }
 function kvCards(){
   return KVD.parts.map(p => ({front:'Kurzvortrag: '+p.title+' (ca. '+p.sec+' Sekunden)', def:'', ex:'', list:p.rm.map(([l,t]) => (l? l+' ':'')+t), notes:[], key:'kv:'+KVD.id+':'+p.id, level:'S', lessonLabel:'Kurzvortrag · '+KVD.short.split(':')[0], lesson:'kv', group:p.head}));
