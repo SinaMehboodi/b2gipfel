@@ -1150,6 +1150,10 @@ table.dk.mini td b{color:var(--info);background:color-mix(in srgb,var(--info) 16
 .rs-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;color:var(--muted);margin-top:10px}.rs-leg span{display:inline-flex;align-items:center;gap:6px}.rs-leg i{width:16px;height:0;border-top:2.6px solid var(--ink)}.rs-leg i.d{border-top-style:dashed}.rs-leg i.z{height:8px;border:0;background:color-mix(in srgb,var(--ok) 14%,transparent)}
 .rs-tbl{width:100%;border-collapse:separate;border-spacing:4px;font:700 15px var(--f-body);font-variant-numeric:tabular-nums}.rs-tbl th{font:700 15px var(--f-body);text-align:center}
 .rs-tbl td{text-align:center;border-radius:8px;padding:6px 2px}.rs-tbl td small{display:block;font:700 13px var(--f-body);opacity:.92}.rs-tbl td.dt{text-align:left;color:var(--ink)}.rs-tbl td.dt small{font-weight:400;color:var(--muted);opacity:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:80px}
+.kvs{padding:14px 14px 12px;margin-top:14px}.kvs .lbl{margin-bottom:8px}
+.kvs-seg{display:flex;gap:4px;background:var(--surface-2);border-radius:12px;padding:3px;margin:0 0 12px}.kvs-seg button{flex:1;border:0;background:none;font:inherit;padding:7px 0;border-radius:9px;font-size:15px;color:var(--muted);cursor:pointer}.kvs-seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.kvs-r{display:grid;grid-template-columns:22px 1fr 48px;align-items:center;gap:8px;margin:7px 0;font-size:15px}.kvs-r .n{color:var(--muted);font-weight:700;text-align:center}.kvs-r .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.kvs-b{position:relative;height:18px;border-radius:6px;background:var(--surface-2)}.kvs-b i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--brand-gradient);transition:width .35s ease}.kvs-r.e{opacity:.4}
 .rs-tbl tr[data-res]{cursor:pointer}
 /* Tabelle breiter: Rand links und rechts genutzt, Stift kleiner und ganz rechts (Modell A) */
 #profArea .panel.rs>.rs-tbl{padding-left:0!important;padding-right:0!important;width:calc(100% + 8px);margin:0 -4px}
@@ -1584,7 +1588,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.48.4', APP_BUILD = 271, APP_DATE = '18. Dezember 2026';
+const APP_VERSION = '2.49.0', APP_BUILD = 272, APP_DATE = '18. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2314,6 +2318,18 @@ function kvMyText(){
   return kvDefault();
 }
 function kvSetTopic(i){ KVD = KVALL.topics[i] || KVALL.topics[0]; KV.topic = KVD.id; kvResult = null; }
+/* Vergleich der eigenen Vortragstexte (aus „Mein Text“) – rechnet sich bei jeder Änderung neu */
+let kvStK = 'w';
+function kvTextOf(tp){ const o = KVD; KVD = tp; try{ return kvMyText(); } finally { KVD = o; } }
+function kvStat(t){ const x = String(t||'').replace(/[\ue000-\ue006]/g,'').replace(/\s+/g,' ').trim(); if (!x) return null;
+  const y = x.replace(/\b(z|d|u|v|o)\. ?(B|h|a|ä|Ä)\./g,'').replace(/\b(ca|bzw|usw|evtl|ggf|etc|Nr|Dr|Hr|Fr|m\. E)\./g,'');
+  return {w: x.split(' ').length, z: x.length, s: (y.match(/[.!?](?=\s|$)/g)||[]).length || 1}; }
+function kvStatsHTML(){ const N = Math.max(8, KVALL.topics.length);
+  const st = KVALL.topics.map(tp => kvStat(kvTextOf(tp))); const mx = Math.max(1, ...st.filter(Boolean).map(v => v[kvStK]));
+  let rows = ''; for (let i = 0; i < N; i++){ const v = st[i];
+    rows += v ? `<div class="kvs-r"><span class="n">${i+1}</span><span class="kvs-b"><i style="width:${(v[kvStK]/mx*100).toFixed(1)}%"></i></span><span class="v">${v[kvStK]}</span></div>`
+              : `<div class="kvs-r e"><span class="n">${i+1}</span><span class="kvs-b"></span><span class="v">–</span></div>`; }
+  return `<div class="panel kvs"><div class="lbl">Vergleich · Länge</div><div class="kvs-seg">${[['w','Wörter'],['z','Zeichen'],['s','Sätze']].map(([k,l]) => `<button data-kvst="${k}" class="${kvStK===k?'on':''}">${l}</button>`).join('')}</div>${rows}</div>`; }
 function rmHTML(t){ return fmt(t).replace(/\n/g,'<br>'); }
 function kvCards(){
   return KVD.parts.map(p => ({front:'Kurzvortrag: '+p.title+' (ca. '+p.sec+' Sekunden)', def:'', ex:'', list:p.rm.map(([l,t]) => (l? l+' ':'')+t), notes:[], key:'kv:'+KVD.id+':'+p.id, level:'S', lessonLabel:'Kurzvortrag · '+KVD.short.split(':')[0], lesson:'kv', group:p.head}));
@@ -2392,7 +2408,7 @@ function renderKV(){
     </div>` : '';
   if (!kvOpen){
     $('#kvArea').innerHTML = `<div class="g-head"><a class="btn" href="#pruefung" style="text-decoration:none">← Prüfung</a><h1>Kurzvortrag</h1></div>
-      <div class="g-grid">${KVALL.topics.map((tp,i) => [tp,i]).reverse().map(([tp,i]) => `<button class="g-tile" data-kvtopic="${i}"><span class="src">🎤 ${esc(tp.short.split(':')[0])}</span><h3>${esc((tp.short.split(':')[1]||tp.short).trim())}</h3></button>`).join('')}</div>`;
+      <div class="g-grid">${KVALL.topics.map((tp,i) => [tp,i]).reverse().map(([tp,i]) => `<button class="g-tile" data-kvtopic="${i}"><span class="src">🎤 ${esc(tp.short.split(':')[0])}</span><h3>${esc((tp.short.split(':')[1]||tp.short).trim())}</h3></button>`).join('')}</div>${kvStatsHTML()}`;
     return;
   }
   const SUBS = [['aufgabe','Aufgabe'],['redemittel','Redemittel'],['text','Mein Text']].concat(KVD.model ? [['beispiel','Beispiel']] : []);
@@ -3516,6 +3532,7 @@ document.addEventListener('click', e => {
   if (t.id==='kvStart'){ if (kvTimer) kvStop(); else { kvT0 = Date.now(); kvTimer = setInterval(kvTick, 250); if (t.classList.contains('kvb')) t.innerHTML = KV_STOP+'Stopp'; else t.textContent = 'Stopp'; kvTick(); } return; }
   if (t.id==='kvGapToggle'){ kvGaps = !kvGaps; renderKV(); return; }
   if (t.id==='kvStudy'){ startSession(kvCards(), 'Redemittel · Kurzvortrag'); return; }
+  if (t.dataset.kvst){ kvStK = t.dataset.kvst; renderKV(); return; }
   if (t.dataset.kvtopic!==undefined){ kvStop(); kvSetTopic(+t.dataset.kvtopic); kvOpen = true; kvSub = 'text'; persist(); renderKV(); window.scrollTo(0,0); return; }
   if (t.id==='kvBack'){ kvStop(); kvOpen = false; renderKV(); return; }
   if (t.dataset.kvsub){ kvSub = t.dataset.kvsub; renderKV(); return; }
