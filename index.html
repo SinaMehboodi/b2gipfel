@@ -1588,7 +1588,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.49.4', APP_BUILD = 276, APP_DATE = '18. Dezember 2026';
+const APP_VERSION = '2.49.5', APP_BUILD = 277, APP_DATE = '18. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2452,7 +2452,7 @@ function renderKV(){
     <div class="letter ${kvGaps?'gaps':''}">${KVD.model.parts.map(([id,t]) => { const p = KVD.parts.find(x=>x.id===id); return `<p class="kv-par"><span class="kv-tag">${esc(p.title)} · ${p.sec} s</span>${fmt(t)}</p>`; }).join('')}</div>
     <div class="letter-note">Gelb = Redemittel${kvGaps?' · Tippe auf eine Lücke, um sie zu sehen.':''}</div>`;
   $('#kvArea').innerHTML = `<div class="g-head"><button class="btn" id="kvBack">← Kurzvortrag</button><h1>${fmt(KVD.title)}</h1></div>
-    <div class="subtabs">${SUBS.map(([id,l]) => `<button data-kvsub="${id}" aria-pressed="${kvSub===id}">${l}</button>`).join('')}</div>${body}`;
+    <div class="seg3">${SUBS.map(([id,l]) => `<button data-kvsub="${id}" aria-pressed="${kvSub===id}">${l}</button>`).join('')}</div>${body}`;
   if (kvTimer && (kvSub==='timer' || kvSub==='text')) kvTick();
 }
 function kvTick(){

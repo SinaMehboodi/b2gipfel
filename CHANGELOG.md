@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.49.5 — 2026-12-22 (Build 277)
+- Kurzvortrag (Thema geöffnet): Tabs Aufgabe · Redemittel · Mein Text sehen jetzt aus wie die Tabs in Schreiben.
+
 ## 2.49.4 — 2026-12-22 (Build 276)
 - Kurzvortrag › Vergleich: Umschalter Sätze · Wörter · Zeichen sieht jetzt genau aus wie die Tabs in Schreiben (gleiche Form, Farbe, Schrift).
 
