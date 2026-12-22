@@ -6,6 +6,11 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.48.0 — 2026-12-22 (Build 267)
+- Unterricht 43: 5 neue Karten (r Stoff, r Werkstoff, r Kunststoff, outsourcen, etwas rechnet sich) mit Übersetzungen und „Wort zerlegt“.
+- Kurzvortrag: neues Thema 5 „Arbeitssuche“ (Aufgabe, Redemittel in vier Teilen, Entwurf für „Mein Text“).
+- Schreiben › E-Mail: neuer Modelltext 7 „Fahrräder“ (Kohlmann), Redemittel gelb.
+
 ## 2.47.4 — 2026-12-22 (Build 266)
 - Hörtraining: Nach 2× normal Hören startet der nächste Durchlauf automatisch mit 0,8× (für „langsam“). Auch beim Öffnen, wenn heute schon 2× gehört wurde. Nach dem langsamen Durchlauf wieder 1×. Eigene Wahl der Geschwindigkeit hat immer Vorrang.
 
