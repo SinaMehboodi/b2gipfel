@@ -664,9 +664,9 @@ table.dk.mini td b{font-weight:700;color:var(--brand-700);background:color-mix(i
 .kv-rbar .kvb.y[aria-pressed="false"]{background:color-mix(in srgb,var(--muted) 35%,var(--surface));color:var(--ink);box-shadow:none}
 .kv-rbar .kvb.p{padding:0 14px;font:700 17px var(--f-body);background:linear-gradient(145deg,#4fd1a5,#1aa37a);box-shadow:0 3px 9px -3px rgba(26,163,122,.6),inset 0 1px 0 rgba(255,255,255,.35)}
 .kv-rbar .kvb.p svg{width:13px;height:13px}
-.kv-rbar .kvfs{display:inline-flex;align-items:center;border-radius:999px;background:color-mix(in srgb,var(--muted) 35%,var(--surface));height:32px;padding:0 3px}
-.kv-rbar .kvfs button{width:30px;height:28px;border:0;background:transparent;color:var(--ink);font:700 15px var(--f-body);cursor:pointer;padding:0}
-.kv-rbar .kvfs i{width:1px;height:16px;background:color-mix(in srgb,var(--muted) 50%,transparent)}
+.kv-rbar .kvfs,.model-tabs .kvfs{display:inline-flex;align-items:center;border-radius:999px;background:color-mix(in srgb,var(--muted) 35%,var(--surface));height:32px;padding:0 3px}
+.kv-rbar .kvfs button,.model-tabs .kvfs button{width:30px;height:28px;border:0;background:transparent;color:var(--ink);font:700 15px var(--f-body);cursor:pointer;padding:0}
+.kv-rbar .kvfs i,.model-tabs .kvfs i{width:1px;height:16px;background:color-mix(in srgb,var(--muted) 50%,transparent)}
 .kv-rbar{position:sticky;top:64px;z-index:5;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin-bottom:10px}
 .kv-rbar{flex-wrap:nowrap}
 .kv-edbox{display:flex;align-items:center;gap:10px;background:color-mix(in srgb,#e2702a 12%,var(--surface));border:1.5px solid color-mix(in srgb,#e2702a 45%,transparent);border-radius:16px;padding:10px 12px;margin:0 0 10px}.kv-edbox p{margin:0;flex:1;min-width:0;font:700 15px/1.35 var(--f-body);color:var(--ink)}.kv-edbox button{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:999px;border:0;background:#e2702a;color:#fff;font:700 17px var(--f-body);flex:none;cursor:pointer}.kv-edbox svg{width:16px;height:16px}
@@ -1588,7 +1588,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.49.2', APP_BUILD = 274, APP_DATE = '18. Dezember 2026';
+const APP_VERSION = '2.49.3', APP_BUILD = 275, APP_DATE = '18. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2228,8 +2228,7 @@ function renderWrite(){
       <div class="stc-all">${st.hint?`<div class="hint">${fmt(st.hint)}</div>`:''}${st.rm.map(r => `<div class="rm-line"><span>${fmt(r)}</span></div>`).join('')}</div></details>`).join('')}</div>`;
   } else if (wsub==='pannen' && d.pannen){
     const line = ([t,src]) => `<div class="pn-line"><span>${fmt(t)}</span><small>${esc(String(src).replace(/\s*·\s*U\d+[\d–-]*$/,''))}</small></div>`;
-    body = `<div class="section-head" style="margin-top:0"><span class="hint">Tippe auf einen Grund · nur Sätze aus unseren Modelltexten · Gelb = Redemittel</span></div>
-    <div class="pn-acc">${d.pannen.map((p,i) => { const on = pnOpen===p.id; return `<div class="pn ${on?'on':''}" style="--c:${p.c}">
+    body = `<div class="pn-acc">${d.pannen.map((p,i) => { const on = pnOpen===p.id; return `<div class="pn ${on?'on':''}" style="--c:${p.c}">
       <button class="pn-h" data-pn="${p.id}" aria-expanded="${on}"><span class="pn-n">${i+1}</span><span class="pn-tt"><b>${esc(p.t)}</b><span class="pn-sol">→ ${esc(p.l)}</span></span><span class="pn-ch" aria-hidden="true">›</span></button>
       ${on ? `<div class="pn-body">${p.g.length||p.l2.length ? `<div class="pn-lbl">Grund</div>${p.g.map(line).join('')}<div class="pn-lbl">Lösung</div>${p.l2.map(line).join('')}`
         : `<p class="hint" style="margin:4px 0 0">Noch kein Modelltext aus dem Unterricht zu diesem Grund. Kommt dazu, sobald wir eine E-Mail dazu schreiben.</p>`}</div>` : ''}
@@ -2238,8 +2237,8 @@ function renderWrite(){
     const m = d.models[Math.min(wmodel, d.models.length-1)];
     body = `<div class="models">
       ${d.models.length>1 ? `<div class="mg2">${d.models.map((x,i) => `<button data-model="${i}" aria-pressed="${i===wmodel}" title="${esc(x.title)}"><span class="n">${d.models.length-i}</span><span class="tx"><b>${esc(x.short||x.title)}</b>${x.who?`<small>${esc(x.who)}</small>`:''}</span></button>`).join('')}</div>`:''}
-      <div class="model-tabs"><span class="sp"></span><button class="chip" id="gapToggle" aria-pressed="${wgaps}">Lückentext: Redemittel verstecken</button></div>
-      <div class="letter ${wgaps?'gaps':''}" id="letter">${m.lines.map(l => l ? `<p>${fmt(l)}</p>` : '<div class="gap-p"></div>').join('')}</div>
+      <div class="model-tabs"><span class="kvfs"><button data-kvfs="-1" aria-label="Schrift kleiner">A−</button><i></i><button data-kvfs="1" aria-label="Schrift größer">A+</button></span><span class="sp"></span><button class="chip" id="gapToggle" aria-pressed="${wgaps}">Lückentext: Redemittel verstecken</button></div>
+      <div class="letter ${wgaps?'gaps':''}" id="letter" style="font-size:${KV.fs||19}px">${m.lines.map(l => l ? `<p>${fmt(l)}</p>` : '<div class="gap-p"></div>').join('')}</div>
       <div class="letter-note">${wgaps?'Tippe auf eine gelbe Lücke, um das Redemittel zu sehen.':'Gelb = Redemittel'}</div>
     </div>`;
   }
@@ -3538,7 +3537,7 @@ document.addEventListener('click', e => {
   if (t.dataset.kvsub){ kvSub = t.dataset.kvsub; renderKV(); return; }
   if (t.dataset.kvmode){ kvEdit = t.dataset.kvmode==='edit'; if (!kvEdit){ clearTimeout(kvSave); persist(); toast('Gespeichert ✓'); } renderKV(); window.scrollTo(0,0); return; }
   if (t.dataset.kvhl!==undefined){ KV.hl = KV.hl===false; KV.__t = Date.now(); persist(); t.setAttribute('aria-pressed', String(KV.hl!==false)); const r = document.querySelector('.kv-read'); if (r) r.classList.toggle('nohl', KV.hl===false); return; }
-  if (t.dataset.kvfs){ KV.fs = Math.min(30, Math.max(16, (KV.fs||19) + 2*(+t.dataset.kvfs))); KV.__t = Date.now(); persist(); const r = document.querySelector('.kv-read'); if (r) r.style.fontSize = KV.fs+'px'; return; }
+  if (t.dataset.kvfs){ KV.fs = Math.min(30, Math.max(16, (KV.fs||19) + 2*(+t.dataset.kvfs))); KV.__t = Date.now(); persist(); const r = document.querySelector('.kv-read'); if (r) r.style.fontSize = KV.fs+'px'; const lt = document.getElementById('letter'); if (lt) lt.style.fontSize = KV.fs+'px'; return; }
   if (t.id==='kvReset'){ delete KV[kvKey()]; if (KVD.id==='t1'){ delete KV.text; ['einleitung','struktur','hauptteil','schluss'].forEach(k => delete KV[k]); } KV.__t = Date.now(); kvResult = null; persist(); renderKV(); return; }
   if (t.dataset.bsec!==undefined){ bSection = t.dataset.bsec || null; bStatus = ''; renderBuch(); return; }
   if (t.dataset.bstat!==undefined){ bStatus = t.dataset.bstat; renderBuch(); return; }

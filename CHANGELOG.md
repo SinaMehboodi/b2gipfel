@@ -6,6 +6,10 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.49.3 — 2026-12-22 (Build 275)
+- Schreiben › Modelltexte: Schrift mit A− / A+ kleiner/größer – gleiche Einstellung wie im Kurzvortrag („Mein Text“), Standard 19 px.
+- Gründe & Lösungen: Hinweis „Tippe auf einen Grund · … · Gelb = Redemittel“ entfernt.
+
 ## 2.49.2 — 2026-12-22 (Build 274)
 - Kurzvortrag › Vergleich: Standard ist „Wörter“ (Reihenfolge bleibt Sätze · Wörter · Zeichen).
 
