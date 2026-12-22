@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.48.2 — 2026-12-22 (Build 269)
+- Kurzvortrag: Zeile „4 Teile mit Redemitteln · mit Beispiel“ auf den Themen-Kacheln und der Hinweis „Mündliche Prüfung · ca. 2 Minuten …“ entfernt.
+
 ## 2.48.1 — 2026-12-22 (Build 268)
 - Kurzvortrag Thema 5: „Mein Text“ neu – im gleichen Muster wie die Vorträge 1–4 (gleiche Rahmensätze), damit nur die Inhalte neu zu lernen sind.
 

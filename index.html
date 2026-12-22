@@ -1584,7 +1584,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.48.1', APP_BUILD = 268, APP_DATE = '18. Dezember 2026';
+const APP_VERSION = '2.48.2', APP_BUILD = 269, APP_DATE = '18. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2392,8 +2392,7 @@ function renderKV(){
     </div>` : '';
   if (!kvOpen){
     $('#kvArea').innerHTML = `<div class="g-head"><a class="btn" href="#pruefung" style="text-decoration:none">← Prüfung</a><h1>Kurzvortrag</h1></div>
-      <p class="hint" style="margin:-6px 0 0">Mündliche Prüfung · ca. 2 Minuten. Wähle dein Thema.</p>
-      <div class="g-grid">${KVALL.topics.map((tp,i) => [tp,i]).reverse().map(([tp,i]) => `<button class="g-tile" data-kvtopic="${i}"><span class="src">🎤 ${esc(tp.short.split(':')[0])}</span><h3>${esc((tp.short.split(':')[1]||tp.short).trim())}</h3><span class="meta"><span>${tp.parts.length} Teile mit Redemitteln</span><span>${tp.model?'mit Beispiel':''}</span></span></button>`).join('')}</div>`;
+      <div class="g-grid">${KVALL.topics.map((tp,i) => [tp,i]).reverse().map(([tp,i]) => `<button class="g-tile" data-kvtopic="${i}"><span class="src">🎤 ${esc(tp.short.split(':')[0])}</span><h3>${esc((tp.short.split(':')[1]||tp.short).trim())}</h3></button>`).join('')}</div>`;
     return;
   }
   const SUBS = [['aufgabe','Aufgabe'],['redemittel','Redemittel'],['text','Mein Text']].concat(KVD.model ? [['beispiel','Beispiel']] : []);
