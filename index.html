@@ -1588,7 +1588,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.49.1', APP_BUILD = 273, APP_DATE = '18. Dezember 2026';
+const APP_VERSION = '2.49.2', APP_BUILD = 274, APP_DATE = '18. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
@@ -2319,7 +2319,7 @@ function kvMyText(){
 }
 function kvSetTopic(i){ KVD = KVALL.topics[i] || KVALL.topics[0]; KV.topic = KVD.id; kvResult = null; }
 /* Vergleich der eigenen Vortragstexte (aus „Mein Text“) – rechnet sich bei jeder Änderung neu */
-let kvStK = 's';
+let kvStK = 'w';
 function kvTextOf(tp){ const o = KVD; KVD = tp; try{ return kvMyText(); } finally { KVD = o; } }
 function kvStat(t){ const x = String(t||'').replace(/[\ue000-\ue006]/g,'').replace(/\s+/g,' ').trim(); if (!x) return null;
   const y = x.replace(/\b(z|d|u|v|o)\. ?(B|h|a|ä|Ä)\./g,'').replace(/\b(ca|bzw|usw|evtl|ggf|etc|Nr|Dr|Hr|Fr|m\. E)\./g,'');

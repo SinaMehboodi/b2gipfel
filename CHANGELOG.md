@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.49.2 — 2026-12-22 (Build 274)
+- Kurzvortrag › Vergleich: Standard ist „Wörter“ (Reihenfolge bleibt Sätze · Wörter · Zeichen).
+
 ## 2.49.1 — 2026-12-22 (Build 273)
 - Kurzvortrag › Vergleich: Reihenfolge Sätze · Wörter · Zeichen (Sätze zuerst).
 
