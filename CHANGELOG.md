@@ -6,6 +6,9 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.48.4 — 2026-12-22 (Build 271)
+- Kurzvortrag Thema 5: „Mein Text“ wieder die Deutschland-Version (2.48.3 zurückgenommen).
+
 ## 2.48.3 — 2026-12-22 (Build 270)
 - Kurzvortrag Thema 5: „Mein Text“ jetzt über die Arbeitssuche im Iran (gleiches Muster wie Vorträge 1–4).
 
