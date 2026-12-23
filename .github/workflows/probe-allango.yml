@@ -6,9 +6,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install playwright && python -m playwright install --with-deps chromium webkit
-      - run: python probe/allango3.py || true
+      - run: python probe/feeds.py || true
       - run: |
-          cp ~/work_out3.json probe/out3.json || echo '{}' > probe/out3.json
           git config user.name "probe-bot"; git config user.email "noreply@github.com"
-          git add -f probe/out3.json && git commit -m "probe: Ergebnis 3" && git push || true
+          git add -f probe/feeds_out.json && git commit -m "probe: feeds" && git push || true
