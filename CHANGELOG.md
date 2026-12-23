@@ -6,6 +6,10 @@ Schema: **MAJOR.MINOR.PATCH** · Build = Cache-Nummer in `sw.js` (steigt mit jed
 - **MINOR** (2.1.0): neue Inhalte (Unterricht, Kapitel, Modelltest) oder neue Funktion
 - **MAJOR** (3.0.0): großer Umbau
 
+## 2.50.0 — 2026-12-23 (Build 280)
+- Unterricht 44: 10 neue Karten – Anhang in der E-Mail (anhängen, r Anhang, beifügen, beilegen, beiliegen, e Anlage) und Nomen-Verb-Verbindungen (ein Angebot machen / unterbreiten, etwas in Kauf nehmen, Hilfe leisten, ein Bewerbungsgespräch führen), mit Übersetzungen und „Wort zerlegt“.
+- Forum: neues Thema „Firmenhandy für alle“ in den Daten (Modelltext folgt).
+
 ## 2.49.7 — 2026-12-23 (Build 279)
 - Kopfzeile mit Logo bleibt jetzt auch am Ende langer Seiten oben (vorher verschwand sie nach einer Bildschirmhöhe, und die Pfad-Leiste blieb allein mit Lücke darüber stehen). Ursache: body war auf Bildschirmhöhe begrenzt.
 
