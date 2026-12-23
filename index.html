@@ -55,7 +55,8 @@
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html,body{height:100%;margin:0}
+html{height:100%}body{min-height:100%;margin:0}   /* body darf mitwachsen: sonst endet die feste Kopfzeile nach einer Bildschirmhöhe */
+html{margin:0}
 body{background:var(--hero-gradient) fixed,var(--bg);color:var(--ink);font:19px/1.5 var(--f-body);-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
@@ -1588,7 +1589,7 @@ function leoTerm(front){
 }
 /* ---------- storage: account (db) with local fallback ---------- */
 const LS = 'karteikasten-v1';
-const APP_VERSION = '2.49.6', APP_BUILD = 278, APP_DATE = '18. Dezember 2026';
+const APP_VERSION = '2.49.7', APP_BUILD = 279, APP_DATE = '18. Dezember 2026';
 let PROF = {tm:{}, goal:10, name:'', t:0, lang:'none'};
 let MY = [];
 let RES = [], RES_SEEDED = false, pfNameEd = false;
