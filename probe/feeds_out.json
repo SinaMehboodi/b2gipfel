@@ -1,0 +1,98 @@
+{
+ "search_inforadio": [
+  [
+   "Nachrichten",
+   "rbb24 Inforadio",
+   "https://www.inforadio.de/podcast/feeds/nachrichten/nachrichten.xml/feed=podcast.xml"
+  ]
+ ],
+ "search_br": [
+  [
+   "BR24 Thema des Tages",
+   "Bayerischer Rundfunk",
+   "https://feeds.br.de/br24-thema-des-tages/feed.xml"
+  ]
+ ],
+ "br_lookup": "https://feeds.br.de/br24-thema-des-tages/feed.xml",
+ "search_inforadio_0_Nachrichten": {
+  "url": "https://www.inforadio.de/podcast/feeds/nachrichten/nachrichten.xml/feed=podcast.xml",
+  "status": 200,
+  "acao": null,
+  "ctype": "text/xml;charset=utf-8",
+  "items": [
+   [
+    "Inforadio Nachrichten, 23.12.2026, 08:40 Uhr",
+    "https://rbbmediapmdp-a.akamaihd.net/content/05/f0/05f0f8b3-9ae3-40a1-aeed-28a051c5a5fa/05f0f8b3-9ae3-40a1-aeed-28a051c5a",
+    "00:05:31",
+    "Wed, 23 Dec 2026 08:40:00 +0100"
+   ]
+  ],
+  "audio_err": "HTTP Error 404: Not Found"
+ },
+ "search_br_0_BR24 Thema des Tages": {
+  "url": "https://feeds.br.de/br24-thema-des-tages/feed.xml",
+  "status": 200,
+  "acao": null,
+  "ctype": "application/xml; charset=utf-8",
+  "items": [
+   [
+    "Das wichtigste am Sonntagabend",
+    "https://media.neuland.br.de/file/2125336/c/feed/das-wichtigste-am-sonntagabend-7.mp3",
+    "00:15:06",
+    "Sun, 20 Dec 2026 18:40:00 +0100"
+   ],
+   [
+    "Regionalligareform - Was sich für den Fußball in Bayern änder",
+    "https://media.neuland.br.de/file/2125306/c/feed/regionalligareform-was-sich-fuer-den-fussball-in-bayern-aender.mp3",
+    "00:12:30",
+    "Fri, 18 Dec 2026 18:20:00 +0100"
+   ],
+   [
+    "Winterpause",
+    "https://media.neuland.br.de/file/2125305/c/feed/winterpause.mp3",
+    "00:00:52",
+    "Fri, 18 Dec 2026 18:00:00 +0100"
+   ]
+  ],
+  "audio_acao": "*",
+  "audio_status": 200,
+  "audio_type": "audio/mpeg"
+ },
+ "br_lookup_feed": {
+  "url": "https://feeds.br.de/br24-thema-des-tages/feed.xml",
+  "status": 200,
+  "acao": null,
+  "ctype": "application/xml; charset=utf-8",
+  "items": [
+   [
+    "Das wichtigste am Sonntagabend",
+    "https://media.neuland.br.de/file/2125336/c/feed/das-wichtigste-am-sonntagabend-7.mp3",
+    "00:15:06",
+    "Sun, 20 Dec 2026 18:40:00 +0100"
+   ],
+   [
+    "Regionalligareform - Was sich für den Fußball in Bayern änder",
+    "https://media.neuland.br.de/file/2125306/c/feed/regionalligareform-was-sich-fuer-den-fussball-in-bayern-aender.mp3",
+    "00:12:30",
+    "Fri, 18 Dec 2026 18:20:00 +0100"
+   ],
+   [
+    "Winterpause",
+    "https://media.neuland.br.de/file/2125305/c/feed/winterpause.mp3",
+    "00:00:52",
+    "Fri, 18 Dec 2026 18:00:00 +0100"
+   ]
+  ],
+  "audio_acao": "*",
+  "audio_status": 200,
+  "audio_type": "audio/mpeg"
+ },
+ "swr adio/nachrichten-104.html": {
+  "status": 200,
+  "acao": "*"
+ },
+ "swr ell-radio/nachrichten.mp3": {
+  "status": 200,
+  "acao": "https://sinamehboodi.github.io"
+ }
+}
